@@ -1,0 +1,6 @@
+{
+  "name": "Nahr Travel | النهر للسياحة",
+  "description": "Luxury halal-friendly family and private travel agency in Kyrgyzstan tailored for Gulf (GCC) and international travelers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

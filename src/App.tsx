@@ -1,0 +1,3471 @@
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Calendar,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  Globe,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircle,
+  Mountain,
+  Phone,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
+
+type Language = 'ar' | 'en' | 'ru';
+type TourTypeChoice = 'family' | 'private';
+type PackageTierChoice = '4-star' | '5-star';
+
+interface DestinationItem {
+  id: string;
+  image: string;
+  title: string;
+  subtitle: string;
+  shortDescription: string;
+  accentColor: string;
+  programTitle: string;
+  programDuration: string;
+  programItinerary: ItineraryStep[];
+}
+
+interface ItineraryStep {
+  day: string;
+  plan: string;
+}
+
+interface PackageTierItem {
+  id: PackageTierChoice;
+  kicker: string;
+  title: string;
+  subtitle: string;
+  features: string[];
+  cta: string;
+}
+
+interface PackageItem {
+  id: string;
+  durationBadge: string;
+  title: string;
+  subtitle: string;
+  summary: string;
+  itinerary: ItineraryStep[];
+}
+
+interface PillarItem {
+  num: string;
+  title: string;
+  description: string;
+}
+
+interface TestimonialItem {
+  name: string;
+  origin: string;
+  trip: string;
+  quote: string;
+}
+
+interface TranslationDictionary {
+  dir: 'rtl' | 'ltr';
+  brand: string;
+  nav: {
+    home: string;
+    destinations: string;
+    packages: string;
+    whyUs: string;
+    contact: string;
+    bookNow: string;
+    menuOpen: string;
+    menuClose: string;
+  };
+  hero: {
+    kicker: string;
+    headline: string;
+    subheadline: string;
+    exploreCta: string;
+    whatsappCta: string;
+    whatsappMessage: string;
+    metrics: { value: string; label: string }[];
+  };
+  destinations: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    planCta: string;
+    prevLabel: string;
+    nextLabel: string;
+    dotsLabel: string;
+    modalProgramLabel: string;
+    modalBookingLabel: string;
+    modalCloseLabel: string;
+    selectedDestinationPrefix: string;
+    items: DestinationItem[];
+  };
+  packages: {
+    tiers: {
+      kicker: string;
+      heading: string;
+      subheading: string;
+      items: PackageTierItem[];
+    };
+    kicker: string;
+    heading: string;
+    subheading: string;
+    bookTourCta: string;
+    items: PackageItem[];
+  };
+  whyUs: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    emeraldPanelTitle: string;
+    emeraldPanelBody: string;
+    emeraldPanelStat: string;
+    emeraldPanelStatLabel: string;
+    pillars: PillarItem[];
+    testimonialsHeading: string;
+    testimonials: TestimonialItem[];
+  };
+  contact: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    officeTitle: string;
+    officeAddress: string;
+    hoursLabel: string;
+    hoursValue: string;
+    phoneLabel: string;
+    emailLabel: string;
+    form: {
+      nameLabel: string;
+      namePlaceholder: string;
+      contactLabel: string;
+      contactPlaceholder: string;
+      travelersLabel: string;
+      adultsLabel: string;
+      childrenLabel: string;
+      arrivalDateLabel: string;
+      departureDateLabel: string;
+      nightsLabel: string;
+      calendarDoneLabel: string;
+      packageLabel: string;
+      packageOptions: { id: PackageTierChoice; label: string }[];
+      selectionLabel: string;
+      tourTypeOptions: { id: TourTypeChoice; label: string }[];
+      notesLabel: string;
+      notesPlaceholder: string;
+      submitCta: string;
+      errorRequired: string;
+      errorContact: string;
+      errorDates: string;
+      successTitle: string;
+      successBody: string;
+      resetCta: string;
+    };
+  };
+  modal: {
+    title: string;
+    subtitle: string;
+    closeLabel: string;
+  };
+  footer: {
+    tagline: string;
+    quickLinksTitle: string;
+    contactTitle: string;
+    rights: string;
+  };
+}
+
+const WHATSAPP_NUMBER = '996555123456';
+const HERO_IMAGE = '/src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
+const DESTINATIONS_BACKDROP_IMAGE =
+  '/src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
+
+const TRANSLATIONS: Record<Language, TranslationDictionary> = {
+  ar: {
+    dir: 'rtl',
+    brand: 'Nahr Travel | النهر للسياحة',
+    nav: {
+      home: 'الرئيسية',
+      destinations: 'الوجهات',
+      packages: 'البرامج السياحية',
+      whyUs: 'لماذا نحن',
+      contact: 'تواصل معنا',
+      bookNow: 'احجز الآن',
+      menuOpen: 'فتح القائمة',
+      menuClose: 'إغلاق القائمة',
+    },
+    hero: {
+      kicker: 'بيشكك · بحيرة إيسيك كول · جبال تيان شان',
+      headline: 'اكتشف سحر الطبيعة في قيرغيزستان برفاهية تليق بعائلتك',
+      subheadline:
+        'برامج سياحية خاصة ومصممة بعناية للمسافرين والعائلات من دول الخليج والعالم، مع وجبات حلال معتمدة، سيارات دفع رباعي حديثة، ومرشدين يتحدثون العربية بطلاقة.',
+      exploreCta: 'استكشف البرامج',
+      whatsappCta: 'تواصل عبر واتساب',
+      whatsappMessage: 'مرحباً النهر للسياحة، أرغب في الاستفسار عن البرامج السياحية في قيرغيزستان.',
+      metrics: [
+        { value: '100%', label: 'مطاعم وضيافة حلال معتمدة' },
+        { value: '24/7', label: 'خدمة كونسيرج باللغة العربية' },
+        { value: '4×4', label: 'أسطول سيارات عائلية حديثة' },
+        { value: '4.9/5', label: 'تقييم العائلات الخليجية' },
+      ],
+    },
+    destinations: {
+      kicker: 'أبرز المعالم في قيرغيزستان',
+      heading: 'وجهاتنا السياحية',
+      subheading:
+        'استكشف أجمل 6 وجهات طبيعية في قيرغيزستان عبر جولة تفاعلية واختر برنامجك المثالي.',
+      planCta: 'احجز الآن',
+      prevLabel: 'الوجهة السابقة',
+      nextLabel: 'الوجهة التالية',
+      dotsLabel: 'مؤشر الوجهات',
+      modalProgramLabel: 'برنامج الجولة المقترح',
+      modalBookingLabel: 'نموذج الحجز والاستفسار',
+      modalCloseLabel: 'إغلاق نافذة تفاصيل الجولة',
+      selectedDestinationPrefix: 'الوجهة المختارة',
+      items: [
+        {
+          id: 'bishkek',
+          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          title: 'بيشكيك وضواحيها',
+          subtitle: 'ألا أرتشا · تشونكورتشاك · ألاميدين',
+          shortDescription:
+            'العاصمة الخضراء وثلاثة أودية جبلية ساحرة قريبة: ألا أرتشا، تشونكورتشاك، ووادي ألاميدين.',
+          accentColor: '#064E3B',
+          programTitle: 'برنامج بيشكيك والأودية المحيطة',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'الاستقبال الخاص في مطار مناس، التوجه إلى الفندق في بيشكيك، وجولة مسائية في المطاعم الحلال.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'رحلة عائلية في منتزه ألا أرتشا الوطني بين الأنهار الجليدية وغابات الصنوبر.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'زيارة مرتفعات تشونكورتشاك البانورامية والتمتع بشلالات وادي ألاميدين.',
+            },
+          ],
+        },
+        {
+          id: 'issyk-kul',
+          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          title: 'بحيرة إيسيك كول',
+          subtitle: 'المنتجعات الشاطئية · وادي غريغوريفسكوي',
+          shortDescription:
+            'بحيرة جبلية فيروزية تضم أرقى المنتجعات العائلية مع جولة إلى وادي غريغوريفسكوي الأخضر.',
+          accentColor: '#0E7490',
+          programTitle: 'برنامج بحيرة إيسيك كول ووادي غريغوريفسكوي',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'الانتقال إلى الساحل الشمالي لبحيرة إيسيك كول والإقامة في منتجع شاطئي عائلي هادئ.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'رحلة إلى وادي غريغوريفسكوي الخلاب بين المروج والأنهار وغداء حلال وسط الطبيعة.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'جولة بحرية خاصة في البحيرة الصافية مع وقت حر للاسترخاء والاستمتاع بالينابيع الدافئة.',
+            },
+          ],
+        },
+        {
+          id: 'karakol',
+          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          title: 'مدينة كاراكول',
+          subtitle: 'وادي أك سو · التلفريك · جبال تيان شان',
+          shortDescription:
+            'بوابة جبال تيان شان الساحرة: وادي أك سو الأخضر والينابيع الدافئة وصعود التلفريك البانورامي.',
+          accentColor: '#A16207',
+          programTitle: 'برنامج كاراكول ووادي أك سو والتلفريك',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'الوصول إلى كاراكول وجولة تعريفية هادئة مع عشاء حلال من المطبخ المحلي الأصيل.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'الصعود بالتلفريك نحو القمم الجبلية لتيان شان للاستمتاع بإطلالة ساحرة على إيسيك كول.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'زيارة وادي أك سو وسط غابات الصنوبر الكثيفة والينابيع المعدنية الدافئة.',
+            },
+          ],
+        },
+        {
+          id: 'suusamyr',
+          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          title: 'وادي سوسامير',
+          subtitle: 'المروج المرتفعة · ممر تو أشو',
+          shortDescription:
+            'مروج ألبية خضراء شاسعة خلف ممر تو أشو الجبلي الساحر، مثالية لركوب الخيل والاسترخاء.',
+          accentColor: '#047857',
+          programTitle: 'برنامج ممر تو أشو ووادي سوسامير',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'انطلاق بسيارات الدفع الرباعي 4×4 عبر ممر تو أشو الجبلي مع محطات تصوير بانورامية.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'يوم عائلي وسط مروج سوسامير الخضراء مع تجربة ركوب الخيل وغداء حلال بجانب النهر.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'نزهة صباحية في المراعي المرتفعة والعودة المريحة إلى العاصمة بيشكيك.',
+            },
+          ],
+        },
+        {
+          id: 'son-kul',
+          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          title: 'بحيرة سون كول',
+          subtitle: 'مخيمات اليورت · المراعي المرتفعة',
+          shortDescription:
+            'بحيرة مرتفعة ساحرة على علو 3,016 متراً بين المراعي الجبلية ومخيمات اليورت التقليدية المريحة.',
+          accentColor: '#1D4ED8',
+          programTitle: 'برنامج بحيرة سون كول ومخيمات اليورت',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'رحلة عبر الممرات الجبلية إلى بحيرة سون كول والإقامة في مخيم يورت عائلي مجهز ومريح.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'جولات في المراعي المرتفعة، التعرف على الضيافة البدوية الأصيلة، وتجربة ركوب الخيل.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'الاستمتاع بشروق الشمس الهادئ على ضفاف البحيرة ثم العودة المريحة.',
+            },
+          ],
+        },
+        {
+          id: 'sary-chelek',
+          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          title: 'محمية ساري تشيليك',
+          subtitle: 'البحيرات الجبلية · الغابات البكر',
+          shortDescription:
+            'محمية طبيعية ساحرة في غرب تيان شان تضم بحيرات جبلية فيروزية وغابات الجوز والصنوبر الكثيفة.',
+          accentColor: '#15803D',
+          programTitle: 'برنامج محمية ساري تشيليك الطبيعية',
+          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programItinerary: [
+            {
+              day: 'اليوم 1',
+              plan: 'الوصول إلى منطقة أركيت الهادئة والإقامة في منتجع جبلي قريب من بوابة المحمية.',
+            },
+            {
+              day: 'اليوم 2',
+              plan: 'جولة ساحرة على ضفاف بحيرة ساري تشيليك واستكشاف غابات الجوز والصنوبر الكثيفة.',
+            },
+            {
+              day: 'اليوم 3',
+              plan: 'زيارة البحيرات الجبلية الصغيرة ونقاط الإطلالة البانورامية قبل العودة.',
+            },
+          ],
+        },
+      ],
+    },
+    packages: {
+      tiers: {
+        kicker: 'فئات الباقات الفندقية',
+        heading: 'باقتان مصممتان لرحلتكم: 4 نجوم و 5 نجوم',
+        subheading:
+          'يمكنكم اختيار فئة الإقامة والخدمة التي تناسب عائلتكم — باقة 4 نجوم المريحة أو باقة 5 نجوم الفاخرة — لأي برنامج من 5 إلى 10 أيام.',
+        items: [
+          {
+            id: '4-star',
+            kicker: 'فئة 4 نجوم',
+            title: 'باقة 4 نجوم',
+            subtitle: 'فنادق 4 نجوم مختارة بعناية وخدمة عائلية متكاملة ومريحة',
+            features: [
+              'فنادق ومنتجعات 4 نجوم حديثة ونظيفة في بيشكك وإيسيك كول',
+              'سيارة عائلية حديثة ومكيفة (ميني فان أو دفع رباعي مريح) مع سائق خاص',
+              'سائق ومرشد محلي خبير بالمسارات ويتحدث العربية أو الإنجليزية',
+              'إفطار يومي في الفنادق وتنسيق كامل للمطاعم الحلال المعتمدة',
+              'استقبال وتوديع في مطار مناس ودعم متواصل عبر واتساب',
+            ],
+            cta: 'اختر باقة 4 نجوم',
+          },
+          {
+            id: '5-star',
+            kicker: 'فئة 5 نجوم الفاخرة',
+            title: 'باقة 5 نجوم',
+            subtitle: 'أفخم فنادق ومنتجعات 5 نجوم، خصوصية تامة، وخدمة كونسيرج خاصة',
+            features: [
+              'أرقى فنادق 5 نجوم وأكواخ وفيلات شاطئية فاخرة مطلة على بحيرة إيسيك كول',
+              'سيارات دفع رباعي حديثة فاخرة 4×4 (تويوتا لاندكروزر أو لكزس)',
+              'مرشد سياحي خاص يتحدث العربية بطلاقة مرافق للعائلة طوال اليوم',
+              'استقبال خاص وسريع في المطار مع ضيافة عربية ترحيبية عند الوصول',
+              'مرونة مطلقة في الجدول اليومي شاملة تذاكر الفعاليات والجولات الخاصة',
+            ],
+            cta: 'اختر باقة 5 نجوم',
+          },
+        ],
+      },
+      kicker: 'جداول يومية قابلة للتخصيص',
+      heading: 'برامجنا السياحية من 5 إلى 10 أيام',
+      subheading:
+        'برامج مرنة مصممة للعائلات والأفراد شاملة المواصلات الخاصة، السكن الفاخر، والوجبات الحلال. تواصل معنا لتفصيل جدولك اليومي.',
+      bookTourCta: 'طلب تفاصيل البرنامج',
+      items: [
+        {
+          id: 'program-5d',
+          durationBadge: '5 أيام',
+          title: 'برنامج 5 أيام',
+          subtitle: 'بيشكيك · ألا أرتشا · وادي شون كيمين',
+          summary:
+            'جولة مركزة ومريحة مثالية للعطلات القصيرة تشمل الاستقبال، الجولات الجبلية القريبة، والاستجمام.',
+          itinerary: [
+            { day: 'اليوم 1', plan: 'الوصول إلى مطار مناس والاستقبال الخاص والتوجه إلى الفندق في بيشكك.' },
+            { day: 'اليوم 2', plan: 'جولة عائلية في منتزه ألا أرتشا الوطني والتمتع بالأنهار والغابات.' },
+            { day: 'اليوم 3–4', plan: 'زيارة وادي شون كيمين أو أطراف إيسيك كول مع أنشطة عائلية خاصة.' },
+            { day: 'اليوم 5', plan: 'جولة تسوق في بيشكك ثم التوصيل الخاص إلى المطار للمغادرة.' },
+          ],
+        },
+        {
+          id: 'program-6d',
+          durationBadge: '6 أيام',
+          title: 'برنامج 6 أيام',
+          subtitle: 'بيشكيك · ألا أرتشا · بحيرة إيسيك كول',
+          summary:
+            'رحلة متوازنة تمنح العائلة وقتاً أطول بين الطبيعة الجبلية وشواطئ بحيرة إيسيك كول الهادئة.',
+          itinerary: [
+            { day: 'اليوم 1', plan: 'الوصول إلى بيشكك والاستقبال الخاص والراحة في الفندق.' },
+            { day: 'اليوم 2', plan: 'رحلة نهارية إلى منتزه ألا أرتشا الوطني وجلسات قهوة وسط الغابات.' },
+            { day: 'اليوم 3–4', plan: 'التوجه إلى بحيرة إيسيك كول والإقامة في منتجع عائلي مطل على المياه.' },
+            { day: 'اليوم 5–6', plan: 'جولة بحرية هادئة ثم العودة إلى بيشكك والتوصيل إلى المطار.' },
+          ],
+        },
+        {
+          id: 'program-7d',
+          durationBadge: '7 أيام',
+          title: 'برنامج 7 أيام',
+          subtitle: 'بيشكيك · ألا أرتشا · بحيرة إيسيك كول',
+          summary:
+            'البرنامج الأكثر طلباً للعائلات الخليجية، يجمع بين راحة المدينة، سحر الجبال، ومنتجعات بحيرة إيسيك كول.',
+          itinerary: [
+            { day: 'اليوم 1–2', plan: 'الاستقبال في بيشكك وجولة شاملة في منتزه ألا أرتشا الوطني.' },
+            { day: 'اليوم 3–4', plan: 'الانتقال إلى بحيرة إيسيك كول والإقامة في منتجع مطل على البحيرة.' },
+            { day: 'اليوم 5–6', plan: 'زيارة وادي جيتي أوغوز وشلالات بارسكوون مع غداء حلال وسط الطبيعة.' },
+            { day: 'اليوم 7', plan: 'العودة المريحة إلى بيشكك والتوصيل الخاص إلى مطار مناس الدولي.' },
+          ],
+        },
+        {
+          id: 'program-8d',
+          durationBadge: '8 أيام',
+          title: 'برنامج 8 أيام',
+          subtitle: 'بيشكيك · إيسيك كول · كاراكول',
+          summary:
+            'جولة موسعة تصل إلى شرق إيسيك كول ووديان كاراكول الخضراء والشلالات مع إيقاع مريح للعائلة.',
+          itinerary: [
+            { day: 'اليوم 1–2', plan: 'الاستقبال في بيشكك وجولة ألا أرتشا وبرج بورانا التاريخي.' },
+            { day: 'اليوم 3–4', plan: 'إقامة على ضفاف بحيرة إيسيك كول وزيارة الينابيع المعدنية الدافئة.' },
+            { day: 'اليوم 5–6', plan: 'استكشاف وادي جيتي أوغوز وكاراكول وشلالات بارسكوون.' },
+            { day: 'اليوم 7–8', plan: 'العودة عبر وادي شون كيمين إلى بيشكك ثم التوصيل للمطار.' },
+          ],
+        },
+        {
+          id: 'program-9d',
+          durationBadge: '9 أيام',
+          title: 'برنامج 9 أيام',
+          subtitle: 'بيشكيك · إيسيك كول · وادي سوسامير',
+          summary:
+            'تنوع طبيعي استثنائي يربط بين بحيرة إيسيك كول الزرقاء والمروج المرتفعة في وادي سوسامير.',
+          itinerary: [
+            { day: 'اليوم 1–2', plan: 'الوصول إلى بيشكك وجولة منتزه ألا أرتشا الوطني.' },
+            { day: 'اليوم 3–5', plan: 'الإقامة في إيسيك كول وجولات كاراكول ووديان الصنوبر الخضراء.' },
+            { day: 'اليوم 6–8', plan: 'رحلة إلى وادي سوسامير للاستمتاع بالمروج الخضراء والأنهار والخيول.' },
+            { day: 'اليوم 9', plan: 'العودة إلى بيشكك والتوصيل الخاص إلى مطار مناس الدولي.' },
+          ],
+        },
+        {
+          id: 'program-10d',
+          durationBadge: '10 أيام',
+          title: 'برنامج 10 أيام',
+          subtitle: 'بيشكيك · إيسيك كول · وادي سوسامير',
+          summary:
+            'تجربة متكاملة لاستكشاف أروع معالم قيرغيزستان الخضراء من البحيرات الفيروزية إلى مروج وادي سوسامير.',
+          itinerary: [
+            { day: 'اليوم 1–3', plan: 'الوصول إلى بيشكك واستكشاف منتزه ألا أرتشا وبرج بورانا التاريخي.' },
+            { day: 'اليوم 4–6', plan: 'إقامة مميزة في بحيرة إيسيك كول وجولات شلالات كاراكول وجيتي أوغوز.' },
+            { day: 'اليوم 7–9', plan: 'عبور الممرات الجبلية إلى وادي سوسامير الأخضر والتمتع بالطبيعة البكر.' },
+            { day: 'اليوم 10', plan: 'العودة إلى بيشكك وتوديع العائلة في مطار مناس الدولي.' },
+          ],
+        },
+      ],
+    },
+    whyUs: {
+      kicker: 'معايير النهر للسياحة',
+      heading: 'ضيافة عربية أصيلة في قلب آسيا الوسطى',
+      subheading:
+        'نفهم تطلعات العائلة الخليجية والمسافر الدولي: الخصوصية، الأمان، الطعام الحلال الموثوق، والالتزام الدقيق بالمواعيد.',
+      emeraldPanelTitle: 'مكتبنا في قلب بيشكك يرافقكم خطوة بخطوة',
+      emeraldPanelBody:
+        'من لحظة هبوط طائرتكم في مطار مناس الدولي وحتى المغادرة، يتولى فريقنا الميداني في قيرغيزستان كافة الترتيبات دون وسطاء، لنضمن لكم رحلة سلسة وخالية من أي مفاجآت.',
+      emeraldPanelStat: '+1,200',
+      emeraldPanelStatLabel: 'عائلة من دول الخليج والعالم سافرت معنا منذ 2019',
+      pillars: [
+        {
+          num: '01.',
+          title: 'بيئة حلال 100% ومراعاة الخصوصية',
+          description:
+            'نختار بعناية الفنادق والمنتجعات والمطاعم التي تلتزم تماماً بالمعايير الإسلامية والخصوصية العائلية في الإقامة والجولات.',
+        },
+        {
+          num: '02.',
+          title: 'سائقون ومرشدون يتحدثون العربية',
+          description:
+            'طاقمنا المحلي يتقن اللغة العربية والإنجليزية والروسية، ويعرف أدق الطرق الجبلية والوجهات العائلية الهادئة.',
+        },
+        {
+          num: '03.',
+          title: 'أسطول دفع رباعي مهيأ للجبال',
+          description:
+            'سيارات حديثة ومكيفة بمقاعد عائلية مريحة تخضع لصيانة دورية شاملة قبل كل رحلة عبر الممرات الجبلية.',
+        },
+        {
+          num: '04.',
+          title: 'برامج مرنة دون رسوم خفية',
+          description:
+            'أسعار واضحة تشمل السكن والمواصلات الخاصة والإفطار والاستقبال، مع إمكانية تعديل المسار اليومي بكل سهولة.',
+        },
+      ],
+      testimonialsHeading: 'تجارب مسافرين وثقوا في النهر للسياحة',
+      testimonials: [
+        {
+          name: 'فهد القحطاني',
+          origin: 'الرياض، المملكة العربية السعودية',
+          trip: 'البرنامج الملكي للعائلات · 7 أيام',
+          quote:
+            'سافرت مع زوجتي وأطفالي الثلاثة في يوليو. التنظيم كان دقيقاً للغاية، السائق يتحدث العربية بطلاقة، وكل المطاعم المختارة كانت حلال ونظيفة تماماً.',
+        },
+        {
+          name: 'مريم المنصوري',
+          origin: 'دبي، الإمارات العربية المتحدة',
+          trip: 'الرحلة الكبرى · 9 أيام',
+          quote:
+            'أكواخ إيسيك كول والمروج الخضراء في وادي سوسامير فاقت توقعاتنا. وجود فريق محلي متاح على الواتساب في أي وقت منحنا شعوراً كاملاً بالأمان.',
+        },
+      ],
+    },
+    contact: {
+      kicker: 'صمم رحلتك الآن',
+      heading: 'دعنا نخطط لرحلتك القادمة إلى قيرغيزستان',
+      subheading:
+        'أرسل لنا تفاصيل رحلتك وسيتواصل معك مستشار السفر لدينا خلال ساعتين بخطة مقترحة وسعر واضح.',
+      officeTitle: 'المقر الرئيسي — بيشكك',
+      officeAddress: 'شارع تشوي 114، بيشكك 720001، جمهورية قيرغيزستان',
+      hoursLabel: 'ساعات العمل',
+      hoursValue: 'يومياً من 09:00 صباحاً حتى 09:00 مساءً (بتوقيت بيشكك)',
+      phoneLabel: 'الهاتف والواتساب المباشر',
+      emailLabel: 'البريد الإلكتروني',
+      form: {
+        nameLabel: 'الاسم الكامل',
+        namePlaceholder: 'مثال: عبد الله السبيعي',
+        contactLabel: 'رقم الواتساب أو البريد الإلكتروني',
+        contactPlaceholder: '+966 5X XXX XXXX',
+        travelersLabel: 'عدد المسافرين',
+        adultsLabel: 'عدد البالغين',
+        childrenLabel: 'عدد الأطفال',
+        arrivalDateLabel: 'تاريخ الوصول',
+        departureDateLabel: 'تاريخ المغادرة',
+        nightsLabel: 'ليالٍ',
+        calendarDoneLabel: 'تم',
+        packageLabel: 'باقة الرحلة',
+        packageOptions: [
+          { id: '4-star', label: '4 نجوم' },
+          { id: '5-star', label: '5 نجوم' },
+        ],
+        selectionLabel: 'نوع الجولة',
+        tourTypeOptions: [
+          { id: 'family', label: 'رحلة عائلية' },
+          { id: 'private', label: 'جولة خاصة' },
+        ],
+        notesLabel: 'ملاحظات إضافية (اختياري)',
+        notesPlaceholder: 'أخبرنا عن عدد الأطفال، نوع الإقامة المفضلة، أو أي طلب خاص...',
+        submitCta: 'إرسال طلب الحجز',
+        errorRequired: 'يرجى إدخال الاسم الكامل وتحديد وسيلة التواصل.',
+        errorContact: 'يرجى إدخال رقم واتساب أو بريد إلكتروني صحيح.',
+        errorDates: 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
+        successTitle: 'تم استلام طلبك بنجاح',
+        successBody:
+          'شكراً لتواصلك مع النهر للسياحة. سيقوم مستشار السفر المخصص لك بمراجعة التفاصيل والرد عليك قريباً.',
+        resetCta: 'إرسال طلب آخر',
+      },
+    },
+    modal: {
+      title: 'حجز واستشارة سياحية خاصة',
+      subtitle: 'املأ البيانات التالية وسنعد لك عرضاً مفصلاً يناسب عائلتك.',
+      closeLabel: 'إغلاق نافذة الحجز',
+    },
+    footer: {
+      tagline: 'شريككم الموثوق للسياحة الفاخرة والعائلية في جبال وبحيرات قيرغيزستان.',
+      quickLinksTitle: 'روابط سريعة',
+      contactTitle: 'معلومات التواصل',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. جميع الحقوق محفوظة.',
+    },
+  },
+  en: {
+    dir: 'ltr',
+    brand: 'Nahr Travel | النهر للسياحة',
+    nav: {
+      home: 'Home',
+      destinations: 'Destinations',
+      packages: 'Packages',
+      whyUs: 'Why Us',
+      contact: 'Contact',
+      bookNow: 'Book Now',
+      menuOpen: 'Open menu',
+      menuClose: 'Close menu',
+    },
+    hero: {
+      kicker: 'Bishkek · Issyk-Kul · Tien Shan Mountains',
+      headline: 'Experience Kyrgyzstan’s Alpine Serenity in Tailored Luxury',
+      subheadline:
+        'Private, halal-friendly journeys crafted for Gulf families and discerning international travelers—featuring luxury 4×4 SUVs, boutique mountain resorts, and Arabic, English & Russian-speaking guides.',
+      exploreCta: 'Explore Tours',
+      whatsappCta: 'WhatsApp Us',
+      whatsappMessage:
+        'Hello Nahr Travel, I would like to inquire about luxury tours in Kyrgyzstan.',
+      metrics: [
+        { value: '100%', label: 'Certified Halal Dining' },
+        { value: '24/7', label: 'Multilingual Concierge' },
+        { value: '4×4', label: 'Private Mountain Fleet' },
+        { value: '4.9/5', label: 'GCC Family Rating' },
+      ],
+    },
+    destinations: {
+      kicker: 'Signature Landscapes',
+      heading: 'Top Destinations',
+      subheading:
+        'Explore six iconic Kyrgyz landscapes in an interactive 3D orbit and open the itinerary that fits your journey.',
+      planCta: 'Tour Details & Book',
+      prevLabel: 'Previous destination',
+      nextLabel: 'Next destination',
+      dotsLabel: 'Destination slide selector',
+      modalProgramLabel: 'Featured Tour Itinerary',
+      modalBookingLabel: 'Quick Reservation Request',
+      modalCloseLabel: 'Close tour details dialog',
+      selectedDestinationPrefix: 'Selected destination',
+      items: [
+        {
+          id: 'bishkek',
+          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          title: 'Bishkek & Surroundings',
+          subtitle: 'Ala-Archa · Chunkurchak · Alamedin',
+          shortDescription:
+            'Leafy alpine capital paired with three scenic mountain gorges nearby: Ala-Archa, Chunkurchak, and Alamedin.',
+          accentColor: '#064E3B',
+          programTitle: 'Bishkek & Tien Shan Gorges Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'VIP arrival at Manas Airport, hotel check-in in Bishkek, and certified halal welcome dinner.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Guided family excursion through Ala-Archa National Park’s glacial river and spruce trails.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Panoramic drive to Chunkurchak plateau and afternoon nature walk in Alamedin Gorge.',
+            },
+          ],
+        },
+        {
+          id: 'issyk-kul',
+          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          title: 'Issyk-Kul Lake',
+          subtitle: 'Shoreline Resorts · Grigoryevskoye Gorge',
+          shortDescription:
+            'Crystal turquoise alpine lake lined with private resorts and scenic drives into Grigoryevskoye Gorge.',
+          accentColor: '#0E7490',
+          programTitle: 'Lake Issyk-Kul & Grigoryevskoye Gorge Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'Private transfer to Lake Issyk-Kul’s northern shore and check-in at a serene lakefront resort.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Full-day excursion to lush Grigoryevskoye Gorge with riverside meadows and halal lunch.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Relaxing private lake cruise, beach leisure, and optional mineral thermal spring visit.',
+            },
+          ],
+        },
+        {
+          id: 'karakol',
+          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          title: 'Karakol City',
+          subtitle: 'Ak-Suu Gorge · Cable Car · Tien Shan',
+          shortDescription:
+            'Gateway to the Tien Shan peaks featuring evergreen Ak-Suu Gorge, hot springs, and panoramic cable car rides.',
+          accentColor: '#A16207',
+          programTitle: 'Karakol, Ak-Suu & Cable Car Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'Arrival in Karakol, charming heritage tour, and regional certified halal dinner.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Scenic cable car ascent into the Tien Shan ridges overlooking snow peaks and Lake Issyk-Kul.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Relaxing excursion into lush Ak-Suu Gorge with towering spruce forests and thermal springs.',
+            },
+          ],
+        },
+        {
+          id: 'suusamyr',
+          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          title: 'Suusamyr Valley',
+          subtitle: 'Highland Meadows · Too-Ashuu Pass',
+          shortDescription:
+            'Sweeping emerald summer pastures beyond dramatic Too-Ashuu Pass, wildflower rivers, and gentle rides.',
+          accentColor: '#047857',
+          programTitle: 'Too-Ashuu Pass & Suusamyr Valley Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'Private 4×4 ascent over Too-Ashuu Mountain Pass with panoramic Tien Shan photo stops.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Unhurried family day across Suusamyr’s green pastures with horseback rides and riverside lunch.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Morning nature walk through wildflower meadows and scenic return drive to Bishkek.',
+            },
+          ],
+        },
+        {
+          id: 'son-kul',
+          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          title: 'Son-Kul Lake',
+          subtitle: 'Yurt Camps · High-Altitude Pastures',
+          shortDescription:
+            'Mirror-like highland lake at 3,016 m framed by alpine pastures and warm traditional yurt camps.',
+          accentColor: '#1D4ED8',
+          programTitle: 'Son-Kul Lake & Yurt Experience Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'Scenic mountain pass crossing to Son-Kul Lake and check-in at a comfortable private yurt camp.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Explore sweeping 3,016 m jailoo pastures, experience nomadic hospitality, and ride horses.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Sunrise reflection walk along the tranquil alpine shore before descending back toward the valley.',
+            },
+          ],
+        },
+        {
+          id: 'sary-chelek',
+          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          title: 'Sary-Chelek Reserve',
+          subtitle: 'Alpine Lakes · Ancient Forests',
+          shortDescription:
+            'Biosphere reserve of emerald mountain lakes surrounded by dense wild walnut and spruce forests.',
+          accentColor: '#15803D',
+          programTitle: 'Sary-Chelek Biosphere Reserve Itinerary',
+          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programItinerary: [
+            {
+              day: 'Day 1',
+              plan: 'Scenic arrival in the Arkit foothills and check-in at a peaceful mountain lodge near the reserve.',
+            },
+            {
+              day: 'Day 2',
+              plan: 'Guided nature exploration along Sary-Chelek Lake surrounded by ancient walnut and spruce forests.',
+            },
+            {
+              day: 'Day 3',
+              plan: 'Visit the chain of smaller alpine lakes and ridge viewpoints before the return transfer.',
+            },
+          ],
+        },
+      ],
+    },
+    packages: {
+      tiers: {
+        kicker: 'Tour Package Tiers',
+        heading: 'Two Tour Packages: 4-Star & 5-Star',
+        subheading:
+          'Pair any 5 to 10-day Kyrgyzstan itinerary with our vetted 4-Star comfort hotels or flagship 5-Star luxury resorts.',
+        items: [
+          {
+            id: '4-star',
+            kicker: '4-Star Collection',
+            title: '4-Star Package',
+            subtitle: 'Handpicked 4-star hotels, comfortable private vehicles, and seamless logistics',
+            features: [
+              'Carefully selected 4-star family hotels and clean alpine stays in Bishkek & Issyk-Kul',
+              'Modern air-conditioned family minivan or comfortable SUV with private driver',
+              'Experienced local driver-guide speaking Arabic or English',
+              'Daily hotel breakfast and curated certified halal restaurant stops',
+              'Manas Airport arrival & departure transfers with 24/7 WhatsApp support',
+            ],
+            cta: 'Select 4-Star Package',
+          },
+          {
+            id: '5-star',
+            kicker: '5-Star Luxury Collection',
+            title: '5-Star Package',
+            subtitle: 'Premier 5-star hotels, flagship 4×4 SUVs, and white-glove concierge care',
+            features: [
+              'Premier 5-star hotels, private Issyk-Kul lakefront villas, and boutique chalets',
+              'Flagship luxury 4×4 SUVs (Toyota Land Cruiser or Lexus series)',
+              'Dedicated fluent Arabic-speaking private guide and chauffeur all day',
+              'Priority airport meet & greet fast-track with warm Arabian hospitality',
+              'Full schedule flexibility including private excursions and activity passes',
+            ],
+            cta: 'Select 5-Star Package',
+          },
+        ],
+      },
+      kicker: 'Tailored Day-by-Day Routes',
+      heading: 'Tour Programs (5 to 10 Days)',
+      subheading:
+        'Flexible private and family itineraries including dedicated 4×4 transport, luxury accommodation, and halal dining. Contact us for a bespoke day-by-day plan.',
+      bookTourCta: 'Request Program Details',
+      items: [
+        {
+          id: 'program-5d',
+          durationBadge: '5 Days',
+          title: '5-Day Program',
+          subtitle: 'Bishkek · Ala-Archa · Chon-Kemin',
+          summary:
+            'An unhurried short alpine escape featuring airport VIP meet & greet, scenic mountain drives, and boutique stays.',
+          itinerary: [
+            { day: 'Day 1', plan: 'Arrival at Manas Airport, private VIP transfer, and hotel check-in in Bishkek.' },
+            { day: 'Day 2', plan: 'Full-day private excursion to Ala-Archa National Park & pine river trails.' },
+            { day: 'Day 3–4', plan: 'Scenic escape to Chon-Kemin Valley or Issyk-Kul foothills with family activities.' },
+            { day: 'Day 5', plan: 'Morning city tour in Bishkek and private transfer to Manas Airport.' },
+          ],
+        },
+        {
+          id: 'program-6d',
+          durationBadge: '6 Days',
+          title: '6-Day Program',
+          subtitle: 'Bishkek · Ala-Archa · Issyk-Kul Lake',
+          summary:
+            'A balanced six-day journey pairing Bishkek’s green boulevards with Ala-Archa gorge and Issyk-Kul’s calm shores.',
+          itinerary: [
+            { day: 'Day 1', plan: 'Arrival at Manas Airport, VIP welcome, and leisure evening in Bishkek.' },
+            { day: 'Day 2', plan: 'Private family excursion to Ala-Archa National Park and pine forest trails.' },
+            { day: 'Day 3–4', plan: 'Transfer to Lake Issyk-Kul with relaxing stays at a private lakefront resort.' },
+            { day: 'Day 5–6', plan: 'Scenic shoreline cruise, return drive to Bishkek, and airport departure.' },
+          ],
+        },
+        {
+          id: 'program-7d',
+          durationBadge: '7 Days',
+          title: '7-Day Program',
+          subtitle: 'Bishkek · Ala-Archa · Issyk-Kul Lake',
+          summary:
+            'Our signature week-long family route balancing Bishkek comfort, alpine gorges, and serene Issyk-Kul lakefront resorts.',
+          itinerary: [
+            { day: 'Day 1–2', plan: 'Bishkek arrival and guided family exploration of Ala-Archa National Park.' },
+            { day: 'Day 3–4', plan: 'Transfer to Lake Issyk-Kul with stays at private lakefront resorts.' },
+            { day: 'Day 5–6', plan: 'Day trips to Jeti-Oguz canyon and Barskoon waterfalls with halal lunch.' },
+            { day: 'Day 7', plan: 'Relaxed return drive to Bishkek and private airport departure transfer.' },
+          ],
+        },
+        {
+          id: 'program-8d',
+          durationBadge: '8 Days',
+          title: '8-Day Program',
+          subtitle: 'Bishkek · Issyk-Kul · Karakol',
+          summary:
+            'An extended mountain loop reaching eastern Lake Issyk-Kul, natural hot springs, and lush Karakol alpine valleys.',
+          itinerary: [
+            { day: 'Day 1–2', plan: 'Bishkek welcome, Ala-Archa gorge excursion, and historical Burana Tower.' },
+            { day: 'Day 3–4', plan: 'Stay along Lake Issyk-Kul with relaxing thermal mineral spring visits.' },
+            { day: 'Day 5–6', plan: 'Explore Jeti-Oguz red canyons, Karakol valleys, and Barskoon waterfalls.' },
+            { day: 'Day 7–8', plan: 'Return through Chon-Kemin Valley to Bishkek and private airport transfer.' },
+          ],
+        },
+        {
+          id: 'program-9d',
+          durationBadge: '9 Days',
+          title: '9-Day Program',
+          subtitle: 'Bishkek · Issyk-Kul · Suusamyr Valley',
+          summary:
+            'A richly varied itinerary uniting Issyk-Kul’s turquoise lakefront with the sweeping emerald meadows of Suusamyr Valley.',
+          itinerary: [
+            { day: 'Day 1–2', plan: 'Bishkek arrival and guided family tour of Ala-Archa National Park.' },
+            { day: 'Day 3–5', plan: 'Lake Issyk-Kul resort stay with scenic drives to Karakol and pine canyons.' },
+            { day: 'Day 6–8', plan: 'Mountain journey into Suusamyr Valley’s lush pastures, rivers, and horses.' },
+            { day: 'Day 9', plan: 'Return to Bishkek and private VIP transfer to Manas International Airport.' },
+          ],
+        },
+        {
+          id: 'program-10d',
+          durationBadge: '10 Days',
+          title: '10-Day Program',
+          subtitle: 'Bishkek · Issyk-Kul · Suusamyr Valley',
+          summary:
+            'A complete grand journey connecting Kyrgyzstan’s premier cities, turquoise lakes, and the lush meadows of Suusamyr Valley.',
+          itinerary: [
+            { day: 'Day 1–3', plan: 'Bishkek arrival, Ala-Archa National Park, and historical Burana Tower.' },
+            { day: 'Day 4–6', plan: 'Extended Lake Issyk-Kul stay with Karakol, Jeti-Oguz & mountain valleys.' },
+            { day: 'Day 7–9', plan: 'High-mountain crossing into Suusamyr Valley’s emerald pastures and rivers.' },
+            { day: 'Day 10', plan: 'Return to Bishkek for farewell leisure and private airport transfer.' },
+          ],
+        },
+      ],
+    },
+    whyUs: {
+      kicker: 'The Nahr Standard',
+      heading: 'Warm Hospitality Backed by Local Precision',
+      subheading:
+        'We bridge Gulf family expectations with deep Kyrgyz mountain expertise—delivering complete privacy, halal dining assurance, and dependable logistics.',
+      emeraldPanelTitle: 'On-the-ground specialists in Bishkek',
+      emeraldPanelBody:
+        'From your arrival at Manas Airport until your final departure, our dedicated local operations team manages every driver, hotel, and mountain pass directly without third-party brokers.',
+      emeraldPanelStat: '1,200+',
+      emeraldPanelStatLabel: 'GCC & international families hosted since 2019',
+      pillars: [
+        {
+          num: '01.',
+          title: '100% Halal Dining & Family Privacy',
+          description:
+            'Every hotel, chalet, and mountain restaurant is vetted for certified halal food and family-friendly privacy.',
+        },
+        {
+          num: '02.',
+          title: 'Trilingual Chauffeurs & Guides',
+          description:
+            'Fluent Arabic, English, and Russian guides who know Kyrgyzstan’s scenic routes and quiet viewpoints intimately.',
+        },
+        {
+          num: '03.',
+          title: 'Mountain-Ready 4×4 Fleet',
+          description:
+            'Modern, climate-controlled SUVs and executive vans inspected before every alpine departure.',
+        },
+        {
+          num: '04.',
+          title: 'Transparent All-Clear Pricing',
+          description:
+            'Detailed itineraries with clear inclusions, zero hidden park fees, and direct WhatsApp coordination.',
+        },
+      ],
+      testimonialsHeading: 'Verified Stories from Recent Guests',
+      testimonials: [
+        {
+          name: 'Fahad Al-Qahtani',
+          origin: 'Riyadh, Saudi Arabia',
+          trip: 'Royal GCC Family Tour · 7 Days',
+          quote:
+            'Traveled with my wife and three children in July. Every transfer ran on time, our guide spoke fluent Arabic, and every restaurant was clean and strictly halal.',
+        },
+        {
+          name: 'Mariam Al-Mansoori',
+          origin: 'Dubai, United Arab Emirates',
+          trip: 'Grand Mountain Loop · 9 Days',
+          quote:
+            'The lakefront villas at Issyk-Kul and the green meadows of Suusamyr Valley exceeded expectations. Having 24/7 local WhatsApp support gave our family complete peace of mind.',
+        },
+      ],
+    },
+    contact: {
+      kicker: 'Plan Your Journey',
+      heading: 'Request a Tailor-Made Kyrgyzstan Itinerary',
+      subheading:
+        'Share your preferred travel dates and group size. Our Bishkek travel concierge will reply within two hours with a custom proposal.',
+      officeTitle: 'Head Office — Bishkek',
+      officeAddress: '114 Chuy Avenue, Bishkek 720001, Kyrgyz Republic',
+      hoursLabel: 'Concierge Hours',
+      hoursValue: 'Daily 09:00 – 21:00 (Bishkek Time, GMT+6)',
+      phoneLabel: 'Direct Phone & WhatsApp',
+      emailLabel: 'Email',
+      form: {
+        nameLabel: 'Full Name',
+        namePlaceholder: 'e.g. Abdullah Al-Subaie',
+        contactLabel: 'WhatsApp Number or Email',
+        contactPlaceholder: '+971 5X XXX XXXX',
+        travelersLabel: 'Number of Travelers',
+        adultsLabel: 'Number of Adults',
+        childrenLabel: 'Number of Children',
+        arrivalDateLabel: 'Arrival Date',
+        departureDateLabel: 'Departure Date',
+        nightsLabel: 'nights',
+        calendarDoneLabel: 'Done',
+        packageLabel: 'Tour Package',
+        packageOptions: [
+          { id: '4-star', label: '4-Star' },
+          { id: '5-star', label: '5-Star' },
+        ],
+        selectionLabel: 'Tour Type',
+        tourTypeOptions: [
+          { id: 'family', label: 'Family Tour' },
+          { id: 'private', label: 'Private Tour' },
+        ],
+        notesLabel: 'Additional Notes (Optional)',
+        notesPlaceholder: 'Let us know about children, room preferences, or special requests...',
+        submitCta: 'Send Booking Request',
+        errorRequired: 'Please enter your full name and contact details.',
+        errorContact: 'Please provide a valid WhatsApp number or email address.',
+        errorDates: 'Departure date must be after the arrival date.',
+        successTitle: 'Booking Request Received',
+        successBody:
+          'Thank you for choosing Nahr Travel. Your dedicated concierge will review your details and contact you shortly.',
+        resetCta: 'Submit Another Request',
+      },
+    },
+    modal: {
+      title: 'Private Tour Inquiry',
+      subtitle: 'Complete the form below to receive a customized 4-Star or 5-Star itinerary.',
+      closeLabel: 'Close booking dialog',
+    },
+    footer: {
+      tagline:
+        'Your trusted partner for luxury halal-friendly family and private travel across Kyrgyzstan.',
+      quickLinksTitle: 'Explore',
+      contactTitle: 'Reach Us',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. All rights reserved.',
+    },
+  },
+  ru: {
+    dir: 'ltr',
+    brand: 'Nahr Travel | النهر للسياحة',
+    nav: {
+      home: 'Главная',
+      destinations: 'Направления',
+      packages: 'Туры',
+      whyUs: 'О нас',
+      contact: 'Контакты',
+      bookNow: 'Забронировать',
+      menuOpen: 'Открыть меню',
+      menuClose: 'Закрыть меню',
+    },
+    hero: {
+      kicker: 'Бишкек · Иссык-Куль · Горы Тянь-Шаня',
+      headline: 'Откройте первозданную красоту Кыргызстана в безупречном комфорте',
+      subheadline:
+        'Индивидуальные и семейные туры премиум-класса для гостей из стран Персидского залива и международных путешественников: халяль-сервис, внедорожники 4×4 и гиды со знанием арабского, английского и русского языков.',
+      exploreCta: 'Смотреть туры',
+      whatsappCta: 'Написать в WhatsApp',
+      whatsappMessage:
+        'Здравствуйте, Nahr Travel! Хотел бы узнать подробнее о турах по Кыргызстану.',
+      metrics: [
+        { value: '100%', label: 'Сертифицированное халяль-питание' },
+        { value: '24/7', label: 'Персональный консьерж-сервис' },
+        { value: '4×4', label: 'Премиальный горный автопарк' },
+        { value: '4.9/5', label: 'Оценка семейных гостей' },
+      ],
+    },
+    destinations: {
+      kicker: 'Ключевые регионы Кыргызстана',
+      heading: 'Наши направления',
+      subheading:
+        'Вращайте 3D-орбиту из 6 главных жемчужин Кыргызстана и откройте программу выбранного путешествия.',
+      planCta: 'Подробнее о туре',
+      prevLabel: 'Предыдущее направление',
+      nextLabel: 'Следующее направление',
+      dotsLabel: 'Выбор направления',
+      modalProgramLabel: 'Программа тура',
+      modalBookingLabel: 'Бронирование маршрута',
+      modalCloseLabel: 'Закрыть окно тура',
+      selectedDestinationPrefix: 'Выбранное направление',
+      items: [
+        {
+          id: 'bishkek',
+          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          title: 'Бишкек и окрестности',
+          subtitle: 'Ала-Арча · Чункурчак · Аламедин',
+          shortDescription:
+            'Уютная столица у подножия снежных вершин и три горных ущелья рядом: Ала-Арча, Чункурчак и Аламедин.',
+          accentColor: '#064E3B',
+          programTitle: 'Программа тура: Бишкек и горные ущелья',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Встреча в аэропорту Манас, размещение в отеле Бишкека и прогулка по паркам и халяль-ресторанам.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Экскурсия в Национальный парк Ала-Арча вдоль ледниковой реки и вековых тянь-шаньских елей.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Выезд на панорамное плато Чункурчак и отдых в прохладном ущелье Аламедин с водопадами.',
+            },
+          ],
+        },
+        {
+          id: 'issyk-kul',
+          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          title: 'Озеро Иссык-Куль',
+          subtitle: 'Курорты побережья · Ущелье Григорьевское',
+          shortDescription:
+            'Бирюзовое высокогорное озеро с комфортными курортами и выездом в зелёное Григорьевское ущелье.',
+          accentColor: '#0E7490',
+          programTitle: 'Программа тура: Иссык-Куль и Григорьевское ущелье',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Переезд на северное побережье Иссык-Куля и размещение на закрытом семейном курорте у воды.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Поездка в Григорьевское ущелье: альпийские луга, горная река и халяль-пикник среди елей.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Прогулка на катере по бирюзовому озеру, отдых на пляже и посещение термальных источников.',
+            },
+          ],
+        },
+        {
+          id: 'karakol',
+          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          title: 'Город Каракол',
+          subtitle: 'Ущелье Ак-Суу · Канатная дорога · Тянь-Шань',
+          shortDescription:
+            'Ворота в горы Тянь-Шаня: ущелье Ак-Суу с тёплыми источниками и подъём на панорамной канатной дороге.',
+          accentColor: '#A16207',
+          programTitle: 'Программа тура: Каракол, Ак-Суу и канатная дорога',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Прибытие в Каракол, обзорная прогулка по городу и ужин из фирменных халяль-блюд региона.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Подъём на канатной дороге на панорамные вершины Тянь-Шаня с видами на Иссык-Куль.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Поездка в живописное ущелье Ак-Суу, еловые леса и отдых в целебных термальных ваннах.',
+            },
+          ],
+        },
+        {
+          id: 'suusamyr',
+          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          title: 'Долина Суусамыр',
+          subtitle: 'Высокогорные луга · Перевал Тоо-Ашуу',
+          shortDescription:
+            'Изумрудные высокогорные луга за живописным перевалом Тоо-Ашуу, чистые реки и конные прогулки.',
+          accentColor: '#047857',
+          programTitle: 'Программа тура: Перевал Тоо-Ашуу и долина Суусамыр',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Выезд на внедорожниках 4×4 через перевал Тоо-Ашуу с фотоостановками на панорамных высотах.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Отдых среди бескрайних лугов Суусамыра, катание на лошадях и семейный пикник у реки.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Утренние прогулки по альпийским пастбищам и комфортное возвращение в Бишкек.',
+            },
+          ],
+        },
+        {
+          id: 'son-kul',
+          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          title: 'Озеро Сон-Куль',
+          subtitle: 'Юрточные лагеря · Высокогорные пастбища',
+          shortDescription:
+            'Заповедное озеро на высоте 3 016 м среди альпийских пастбищ с комфортными юрточными лагерями.',
+          accentColor: '#1D4ED8',
+          programTitle: 'Программа тура: Высокогорное озеро Сон-Куль',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Живописная дорога через горный перевал к озеру Сон-Куль и размещение в уютном юрточном лагере.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Прогулки по высокогорным пастбищам, знакомство с традициями кочевников и конные маршруты.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Встреча рассвета у зеркальной глади озера на высоте 3 016 м и выезд обратно в долину.',
+            },
+          ],
+        },
+        {
+          id: 'sary-chelek',
+          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          title: 'Заповедник Сары-Челек',
+          subtitle: 'Горные озёра · Реликтовые леса',
+          shortDescription:
+            'Биосферный заповедник западного Тянь-Шаня с изумрудными горными озёрами и ореховыми лесами.',
+          accentColor: '#15803D',
+          programTitle: 'Программа тура: Биосферный заповедник Сары-Челек',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programItinerary: [
+            {
+              day: 'День 1',
+              plan: 'Переезд в живописный регион Аркит и размещение в уютном гостевом комплексе у границ заповедника.',
+            },
+            {
+              day: 'День 2',
+              plan: 'Прогулка вдоль горного озера Сары-Челек, осмотр реликтовых ореховых и еловых лесов.',
+            },
+            {
+              day: 'День 3',
+              plan: 'Посещение каскада малых горных озёр и панорамных смотровых площадок, обратная дорога.',
+            },
+          ],
+        },
+      ],
+    },
+    packages: {
+      tiers: {
+        kicker: 'Категории турпакетов',
+        heading: 'Два турпакета: 4-звёздочный и 5-звёздочный',
+        subheading:
+          'Любой маршрут от 5 до 10 дней можно оформить с проживанием в проверенных отелях 4★ или в премиальных отелях и виллах 5★.',
+        items: [
+          {
+            id: '4-star',
+            kicker: 'Категория 4 звезды',
+            title: '4-звёздочный турпакет',
+            subtitle: 'Комфортабельные отели 4★, удобный транспорт и чёткая логистика',
+            features: [
+              'Проверенные семейные отели 4 звезды и уютные курорты в Бишкеке и на Иссык-Куле',
+              'Современный минивэн или комфортный кроссовер с кондиционером и водителем',
+              'Опытный местный водитель-гид (арабский, английский или русский язык)',
+              'Ежедневные завтраки в отелях и подбор сертифицированных халяль-ресторанов',
+              'Встреча и проводы в аэропорту Манас и поддержка в WhatsApp 24/7',
+            ],
+            cta: 'Выбрать 4-звёздочный пакет',
+          },
+          {
+            id: '5-star',
+            kicker: 'Категория 5 звёзд',
+            title: '5-звёздочный турпакет',
+            subtitle: 'Лучшие отели 5★, люксовые внедорожники и персональный консьерж 24/7',
+            features: [
+              'Премиальные отели 5 звёзд, люксы и приватные виллы на берегу Иссык-Куля',
+              'Флагманские внедорожники 4×4 бизнес-класса (Toyota Land Cruiser / Lexus)',
+              'Персональный гид со свободным арабским, английским и русским языками',
+              'Ускоренная встреча в аэропорту Манас и особое гостеприимство по прилёте',
+              'Полная свобода графика дня, индивидуальные экскурсии и входные билеты',
+            ],
+            cta: 'Выбрать 5-звёздочный пакет',
+          },
+        ],
+      },
+      kicker: 'Гибкие маршруты по дням',
+      heading: 'Туры от 5 до 10 дней',
+      subheading:
+        'Продуманные семейные и индивидуальные программы с личным транспортом 4×4, отелями высокого класса и халяль-сервисом. Оставьте заявку для расчёта вашего маршрута.',
+      bookTourCta: 'Запросить детали тура',
+      items: [
+        {
+          id: 'program-5d',
+          durationBadge: '5 дней',
+          title: 'Программа на 5 дней',
+          subtitle: 'Бишкек · Ала-Арча · Чон-Кемин',
+          summary:
+            'Короткое и комфортное горное путешествие с VIP-встречей, близкими альпийскими ущельями и безмятежным отдыхом.',
+          itinerary: [
+            { day: 'День 1', plan: 'Прилёт в аэропорт Манас, VIP-встреча и размещение в отеле Бишкека.' },
+            { day: 'День 2', plan: 'Семейная поездка в национальный парк Ала-Арча и прогулка вдоль реки.' },
+            { day: 'День 3–4', plan: 'Выезд в живописную долину Чон-Кемин или предгорья Иссык-Куля.' },
+            { day: 'День 5', plan: 'Прогулка по Бишкеку и индивидуальный трансфер в аэропорт к вылету.' },
+          ],
+        },
+        {
+          id: 'program-6d',
+          durationBadge: '6 дней',
+          title: 'Программа на 6 дней',
+          subtitle: 'Бишкек · Ала-Арча · Озеро Иссык-Куль',
+          summary:
+            'Сбалансированный 6-дневный маршрут, объединяющий уют Бишкека, ущелье Ала-Арча и курорты озера Иссык-Куль.',
+          itinerary: [
+            { day: 'День 1', plan: 'Прилёт в Бишкек, VIP-трансфер и спокойный отдых в отеле.' },
+            { day: 'День 2', plan: 'Экскурсия в национальный парк Ала-Арча среди тянь-шаньских елей.' },
+            { day: 'День 3–4', plan: 'Переезд на Иссык-Куль и проживание в приватном курорте у озера.' },
+            { day: 'День 5–6', plan: 'Водная прогулка, возвращение в Бишкек и трансфер в аэропорт.' },
+          ],
+        },
+        {
+          id: 'program-7d',
+          durationBadge: '7 дней',
+          title: 'Программа на 7 дней',
+          subtitle: 'Бишкек · Ала-Арча · Озеро Иссык-Куль',
+          summary:
+            'Самый популярный семейный маршрут на неделю: гармония городского уюта, горных пейзажей и курортов Иссык-Куля.',
+          itinerary: [
+            { day: 'День 1–2', plan: 'Встреча в Бишкеке и насыщенная экскурсия в ущелье Ала-Арча.' },
+            { day: 'День 3–4', plan: 'Переезд на озеро Иссык-Куль и отдых на закрытом прибрежном курорте.' },
+            { day: 'День 5–6', plan: 'Поездки к скалам Джеты-Огуз и водопадам Барскоон с халяль-обедом.' },
+            { day: 'День 7', plan: 'Комфортное возвращение в Бишкек и трансфер в аэропорт Манас.' },
+          ],
+        },
+        {
+          id: 'program-8d',
+          durationBadge: '8 дней',
+          title: 'Программа на 8 дней',
+          subtitle: 'Бишкек · Иссык-Куль · Каракол',
+          summary:
+            'Расширенный горный маршрут до восточного побережья Иссык-Куля, термальных источников и долин Каракола.',
+          itinerary: [
+            { day: 'День 1–2', plan: 'Встреча в Бишкеке, поездка в Ала-Арчу и башня Бурана.' },
+            { day: 'День 3–4', plan: 'Отдых на Иссык-Куле и посещение горячих минеральных источников.' },
+            { day: 'День 5–6', plan: 'Ущелье Джеты-Огуз, окрестности Каракола и водопады Барскоон.' },
+            { day: 'День 7–8', plan: 'Возвращение через долину Чон-Кемин в Бишкек и вылет.' },
+          ],
+        },
+        {
+          id: 'program-9d',
+          durationBadge: '9 дней',
+          title: 'Программа на 9 дней',
+          subtitle: 'Бишкек · Иссык-Куль · Долина Суусамыр',
+          summary:
+            'Разнообразное 9-дневное путешествие от бирюзового Иссык-Куля к изумрудным альпийским лугам долины Суусамыр.',
+          itinerary: [
+            { day: 'День 1–2', plan: 'Прилёт в Бишкек и семейная прогулка в парке Ала-Арча.' },
+            { day: 'День 3–5', plan: 'Отдых на озере Иссык-Куль, выезды в горные ущелья Каракола.' },
+            { day: 'День 6–8', plan: 'Переезд в долину Суусамыр среди цветущих лугов и чистых рек.' },
+            { day: 'День 9', plan: 'Возвращение в Бишкек и индивидуальный трансфер в аэропорт Манас.' },
+          ],
+        },
+        {
+          id: 'program-10d',
+          durationBadge: '10 дней',
+          title: 'Программа на 10 дней',
+          subtitle: 'Бишкек · Иссык-Куль · Долина Суусамыр',
+          summary:
+            'Большое путешествие по главным красотам Кыргызстана: от столицы и бирюзового Иссык-Куля до лугов долины Суусамыр.',
+          itinerary: [
+            { day: 'День 1–3', plan: 'Прилёт в Бишкек, парк Ала-Арча и историческая башня Бурана.' },
+            { day: 'День 4–6', plan: 'Отдых на Иссык-Куле с посещением Каракола и ущелья Джеты-Огуз.' },
+            { day: 'День 7–9', plan: 'Живописный переезд в долину Суусамыр среди изумрудных горных лугов.' },
+            { day: 'День 10', plan: 'Возвращение в Бишкек и индивидуальный трансфер в аэропорт Манас.' },
+          ],
+        },
+      ],
+    },
+    whyUs: {
+      kicker: 'Стандарты Nahr Travel',
+      heading: 'Гостеприимство Востока и точность местного сервиса',
+      subheading:
+        'Мы объединяем высокие ожидания гостей из стран Залива и международных путешественников с безупречной логистикой в горах Кыргызстана.',
+      emeraldPanelTitle: 'Собственный офис в центре Бишкека',
+      emeraldPanelBody:
+        'С момента прилёта в аэропорт Манас и до вылета наша команда напрямую координирует транспорт, отели и горные маршруты без посредников.',
+      emeraldPanelStat: '1 200+',
+      emeraldPanelStatLabel: 'Семей из стран Залива и мира приняли с 2019 года',
+      pillars: [
+        {
+          num: '01.',
+          title: '100% халяль и семейная приватность',
+          description:
+            'Мы проверяем каждый отель, шале и ресторан на соответствие стандартам халяль и требованиям семейного уединения.',
+        },
+        {
+          num: '02.',
+          title: 'Водители и гиды со знанием 3 языков',
+          description:
+            'Свободное владение арабским, английским и русским языками, а также глубокое знание горных маршрутов.',
+        },
+        {
+          num: '03.',
+          title: 'Надёжный автопарк 4×4',
+          description:
+            'Современные просторные внедорожники с климат-контролем, проходящие техосмотр перед каждым выездом в горы.',
+        },
+        {
+          num: '04.',
+          title: 'Прозрачные условия без скрытых доплат',
+          description:
+            'Чёткая смета с включённым проживанием, трансферами и поддержкой в WhatsApp на протяжении всей поездки.',
+        },
+      ],
+      testimonialsHeading: 'Отзывы наших путешественников',
+      testimonials: [
+        {
+          name: 'Фахад Аль-Кахтани',
+          origin: 'Эр-Рияд, Саудовская Аравия',
+          trip: 'Королевский семейный тур · 7 дней',
+          quote:
+            'Путешествовали с женой и тремя детьми в июле. Идеальная пунктуальность, гид свободно говорил по-арабски, а все рестораны были чистыми и строго халяльными.',
+        },
+        {
+          name: 'Мариам Аль-Мансури',
+          origin: 'Дубай, ОАЭ',
+          trip: 'Большой горный маршрут · 9 дней',
+          quote:
+            'Виллы на берегу Иссык-Куля и зелёные луга долины Суусамыр превзошли все ожидания. Поддержка команды в WhatsApp 24/7 дарила полное спокойствие.',
+        },
+      ],
+    },
+    contact: {
+      kicker: 'Создайте свой маршрут',
+      heading: 'Запросите персональную программу по Кыргызстану',
+      subheading:
+        'Укажите желаемые даты и состав группы — наш специалист в Бишкеке подготовит детальное предложение в течение двух часов.',
+      officeTitle: 'Главный офис — Бишкек',
+      officeAddress: 'проспект Чуй, 114, Бишкек 720001, Кыргызская Республика',
+      hoursLabel: 'Часы работы',
+      hoursValue: 'Ежедневно с 09:00 до 21:00 (время Бишкека, GMT+6)',
+      phoneLabel: 'Телефон и WhatsApp',
+      emailLabel: 'Электронная почта',
+      form: {
+        nameLabel: 'Ваше имя',
+        namePlaceholder: 'Например: Тимур Ахметов',
+        contactLabel: 'Номер WhatsApp или Email',
+        contactPlaceholder: '+996 555 XXX XXX',
+        travelersLabel: 'Количество гостей',
+        adultsLabel: 'Количество взрослых',
+        childrenLabel: 'Количество детей',
+        arrivalDateLabel: 'Дата прилёта',
+        departureDateLabel: 'Дата отъезда',
+        nightsLabel: 'ночей',
+        calendarDoneLabel: 'Готово',
+        packageLabel: 'Турпакет',
+        packageOptions: [
+          { id: '4-star', label: '4 звезды' },
+          { id: '5-star', label: '5 звёзд' },
+        ],
+        selectionLabel: 'Тип тура',
+        tourTypeOptions: [
+          { id: 'family', label: 'Семейный тур' },
+          { id: 'private', label: 'Частный тур' },
+        ],
+        notesLabel: 'Пожелания (необязательно)',
+        notesPlaceholder: 'Расскажите о детях, предпочтениях по отелям или особых запросах...',
+        submitCta: 'Отправить заявку',
+        errorRequired: 'Пожалуйста, укажите ваше имя и контакт для связи.',
+        errorContact: 'Пожалуйста, введите корректный номер WhatsApp или email.',
+        errorDates: 'Дата отъезда должна быть позже даты прилёта.',
+        successTitle: 'Заявка успешно отправлена',
+        successBody:
+          'Благодарим за обращение в Nahr Travel. Ваш персональный менеджер свяжется с вами в ближайшее время.',
+        resetCta: 'Отправить ещё одну заявку',
+      },
+    },
+    modal: {
+      title: 'Запрос на индивидуальный тур',
+      subtitle: 'Заполните форму, и мы подготовим маршрут с учётом всех ваших пожеланий.',
+      closeLabel: 'Закрыть окно бронирования',
+    },
+    footer: {
+      tagline:
+        'Ваш надёжный партнёр по премиальному и халяль-дружелюбному туризму в Кыргызстане.',
+      quickLinksTitle: 'Навигация',
+      contactTitle: 'Контакты',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. Все права защищены.',
+    },
+  },
+};
+
+function BrandEmblem() {
+  return (
+    <svg
+      width="30"
+      height="30"
+      viewBox="0 0 32 32"
+      fill="none"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <rect width="32" height="32" rx="8" fill="#064E3B" />
+      <path
+        d="M6 21.5L12.5 11.5L17.5 18L21 13.5L26 21.5"
+        stroke="#D4AF37"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M7 24.5C10.5 22.8 14 25.8 17.5 24.2C20.5 22.8 23 24.8 25.5 23.8"
+        stroke="#F9FAFB"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+interface ResilientImageProps {
+  src: string;
+  alt: string;
+  className?: string;
+  fallbackTitle: string;
+}
+
+function ResilientImage({ src, alt, className = '', fallbackTitle }: ResilientImageProps) {
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#064E3B] via-[#042F24] to-slate-900 text-white p-6 ${className}`}
+        role="img"
+        aria-label={alt}
+      >
+        <Mountain className="w-10 h-10 text-[#D4AF37] mb-3" aria-hidden="true" />
+        <span className="text-sm font-semibold tracking-wide text-center text-white/90">
+          {fallbackTitle}
+        </span>
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={src}
+      alt={alt}
+      referrerPolicy="no-referrer"
+      onError={() => setHasError(true)}
+      className={className}
+    />
+  );
+}
+
+const EN_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const EN_SHORT_MONTHS = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+];
+
+const EN_WEEKDAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+
+function parseIsoDate(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y || 2026, (m || 1) - 1, d || 1);
+}
+
+function toIsoDate(year: number, monthIndex: number, day: number): string {
+  const mm = String(monthIndex + 1).padStart(2, '0');
+  const dd = String(day).padStart(2, '0');
+  return `${year}-${mm}-${dd}`;
+}
+
+function formatEnglishDisplay(iso: string): string {
+  if (!iso) return 'Select date';
+  const [y, m, d] = iso.split('-').map(Number);
+  if (!y || !m || !d) return iso;
+  return `${String(d).padStart(2, '0')} ${EN_SHORT_MONTHS[m - 1]} ${y}`;
+}
+
+function addDaysIso(iso: string, days: number): string {
+  const dt = parseIsoDate(iso);
+  dt.setDate(dt.getDate() + days);
+  return toIsoDate(dt.getFullYear(), dt.getMonth(), dt.getDate());
+}
+
+function diffDaysIso(startIso: string, endIso: string): number {
+  const s = parseIsoDate(startIso);
+  const e = parseIsoDate(endIso);
+  return Math.max(0, Math.round((e.getTime() - s.getTime()) / (1000 * 60 * 60 * 24)));
+}
+
+function getTodayIso(): string {
+  const now = new Date();
+  return toIsoDate(now.getFullYear(), now.getMonth(), now.getDate());
+}
+
+interface EnglishDateRangePickerProps {
+  arrivalLabel: string;
+  departureLabel: string;
+  nightsWord: string;
+  doneLabel: string;
+  arrivalDate: string;
+  departureDate: string;
+  onChangeArrival: (iso: string) => void;
+  onChangeDeparture: (iso: string) => void;
+}
+
+function EnglishDateRangePicker({
+  arrivalLabel,
+  departureLabel,
+  nightsWord,
+  doneLabel,
+  arrivalDate,
+  departureDate,
+  onChangeArrival,
+  onChangeDeparture,
+}: EnglishDateRangePickerProps) {
+  const [open, setOpen] = useState(false);
+  const [activeField, setActiveField] = useState<'arrival' | 'departure'>('arrival');
+  const [hoverIso, setHoverIso] = useState<string | null>(null);
+  const todayIso = getTodayIso();
+  const baseYear = parseIsoDate(todayIso).getFullYear();
+  const yearOptions = [baseYear, baseYear + 1, baseYear + 2];
+
+  const initial = parseIsoDate(arrivalDate);
+  const [viewYear, setViewYear] = useState(initial.getFullYear());
+  const [viewMonth, setViewMonth] = useState(initial.getMonth());
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleEsc);
+    };
+  }, [open]);
+
+  const openForField = (field: 'arrival' | 'departure') => {
+    if (open && activeField === field) {
+      setOpen(false);
+      return;
+    }
+    const target = parseIsoDate(field === 'arrival' ? arrivalDate : departureDate);
+    setViewYear(target.getFullYear());
+    setViewMonth(target.getMonth());
+    setActiveField(field);
+    setOpen(true);
+  };
+
+  const firstDayOfWeek = new Date(viewYear, viewMonth, 1).getDay();
+  const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+  const prevMonth = () => {
+    if (viewMonth === 0) {
+      if (viewYear > yearOptions[0]) {
+        setViewMonth(11);
+        setViewYear((y) => y - 1);
+      }
+    } else {
+      setViewMonth((m) => m - 1);
+    }
+  };
+
+  const nextMonth = () => {
+    if (viewMonth === 11) {
+      if (viewYear < yearOptions[yearOptions.length - 1]) {
+        setViewMonth(0);
+        setViewYear((y) => y + 1);
+      }
+    } else {
+      setViewMonth((m) => m + 1);
+    }
+  };
+
+  const cells: (number | null)[] = [];
+  for (let i = 0; i < firstDayOfWeek; i += 1) {
+    cells.push(null);
+  }
+  for (let d = 1; d <= daysInMonth; d += 1) {
+    cells.push(d);
+  }
+
+  const nightsCount = diffDaysIso(arrivalDate, departureDate);
+  const minForActive = activeField === 'arrival' ? todayIso : addDaysIso(arrivalDate, 1);
+
+  const handleDayClick = (iso: string) => {
+    if (activeField === 'arrival') {
+      onChangeArrival(iso);
+      if (iso >= departureDate) {
+        onChangeDeparture(addDaysIso(iso, 7));
+      }
+      setActiveField('departure');
+      const nextView = parseIsoDate(iso >= departureDate ? addDaysIso(iso, 7) : departureDate);
+      setViewYear(nextView.getFullYear());
+      setViewMonth(nextView.getMonth());
+    } else {
+      if (iso <= arrivalDate) {
+        onChangeArrival(iso);
+        onChangeDeparture(addDaysIso(iso, 7));
+      } else {
+        onChangeDeparture(iso);
+        setOpen(false);
+      }
+    }
+  };
+
+  const applyQuickDuration = (nights: number) => {
+    const nextDep = addDaysIso(arrivalDate, nights);
+    onChangeDeparture(nextDep);
+    const parsed = parseIsoDate(nextDep);
+    setViewYear(parsed.getFullYear());
+    setViewMonth(parsed.getMonth());
+    setOpen(false);
+  };
+
+  const effectiveEnd =
+    activeField === 'departure' && hoverIso && hoverIso > arrivalDate ? hoverIso : departureDate;
+
+  return (
+    <div ref={containerRef} className="space-y-3">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {arrivalLabel}
+          </label>
+          <button
+            type="button"
+            dir="ltr"
+            onClick={() => openForField('arrival')}
+            aria-expanded={open && activeField === 'arrival'}
+            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 ${
+              open && activeField === 'arrival'
+                ? 'border-[#064E3B] ring-2 ring-[#064E3B]/20'
+                : 'border-slate-300 hover:border-[#064E3B]'
+            }`}
+          >
+            <span className="font-semibold">{formatEnglishDisplay(arrivalDate)}</span>
+            <Calendar className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+
+        <div>
+          <div className="flex items-center justify-between mb-1.5 gap-2">
+            <label className="block text-sm font-medium text-slate-700">
+              {departureLabel}
+            </label>
+            <span className="text-xs font-semibold text-[#064E3B] tabular-nums">
+              {nightsCount} {nightsWord}
+            </span>
+          </div>
+          <button
+            type="button"
+            dir="ltr"
+            onClick={() => openForField('departure')}
+            aria-expanded={open && activeField === 'departure'}
+            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 ${
+              open && activeField === 'departure'
+                ? 'border-[#064E3B] ring-2 ring-[#064E3B]/20'
+                : 'border-slate-300 hover:border-[#064E3B]'
+            }`}
+          >
+            <span className="font-semibold">{formatEnglishDisplay(departureDate)}</span>
+            <Calendar className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {open && (
+        <div
+          dir="ltr"
+          lang="en"
+          className="rounded-xl border border-slate-200 bg-white p-4 sm:p-5 shadow-lg"
+        >
+          {/* Step Indicator & Quick Duration Shortcuts */}
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-100">
+            <div className="inline-flex items-center bg-slate-100 rounded-lg p-0.5 text-xs font-semibold">
+              <button
+                type="button"
+                onClick={() => openForField('arrival')}
+                className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
+                  activeField === 'arrival'
+                    ? 'bg-[#064E3B] text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Arrival
+              </button>
+              <button
+                type="button"
+                onClick={() => openForField('departure')}
+                className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
+                  activeField === 'departure'
+                    ? 'bg-[#064E3B] text-white'
+                    : 'text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Departure
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1.5">
+              {[5, 7, 9, 14].map((n) => (
+                <button
+                  key={n}
+                  type="button"
+                  onClick={() => applyQuickDuration(n)}
+                  className={`px-2 py-1 rounded-md text-xs font-semibold border transition-colors tabular-nums whitespace-nowrap ${
+                    nightsCount === n
+                      ? 'bg-emerald-50 border-[#064E3B] text-[#064E3B]'
+                      : 'border-slate-200 text-slate-600 hover:border-[#064E3B] hover:text-[#064E3B]'
+                  }`}
+                >
+                  {n}N
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Month & Year Navigation */}
+          <div className="flex items-center justify-between gap-2 mb-3">
+            <button
+              type="button"
+              onClick={prevMonth}
+              aria-label="Previous month"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 shrink-0"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              <select
+                aria-label="Select month"
+                value={viewMonth}
+                onChange={(e) => setViewMonth(Number(e.target.value))}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#064E3B] focus:outline-none"
+              >
+                {EN_MONTHS.map((mName, idx) => (
+                  <option key={mName} value={idx}>
+                    {mName}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                aria-label="Select year"
+                value={viewYear}
+                onChange={(e) => setViewYear(Number(e.target.value))}
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#064E3B] focus:outline-none tabular-nums"
+              >
+                {yearOptions.map((yr) => (
+                  <option key={yr} value={yr}>
+                    {yr}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={nextMonth}
+              aria-label="Next month"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 shrink-0"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Weekdays */}
+          <div className="grid grid-cols-7 gap-1 mb-1.5 text-center">
+            {EN_WEEKDAYS.map((wd) => (
+              <span key={wd} className="text-xs font-semibold text-slate-500 py-1">
+                {wd}
+              </span>
+            ))}
+          </div>
+
+          {/* Days Grid */}
+          <div
+            className="grid grid-cols-7 gap-y-1 text-center tabular-nums"
+            onMouseLeave={() => setHoverIso(null)}
+          >
+            {cells.map((day, idx) => {
+              if (day === null) {
+                return <span key={`empty-${idx}`} />;
+              }
+              const iso = toIsoDate(viewYear, viewMonth, day);
+              const isDisabled = iso < minForActive;
+              const isStart = iso === arrivalDate;
+              const isEnd = iso === effectiveEnd;
+              const isInRange = iso > arrivalDate && iso < effectiveEnd;
+
+              return (
+                <button
+                  key={iso}
+                  type="button"
+                  disabled={isDisabled}
+                  onMouseEnter={() => {
+                    if (!isDisabled && activeField === 'departure') setHoverIso(iso);
+                  }}
+                  onClick={() => handleDayClick(iso)}
+                  className={`h-9 w-full rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center ${
+                    isStart || isEnd
+                      ? 'bg-[#064E3B] text-white font-bold ring-2 ring-[#D4AF37]/70'
+                      : isInRange
+                      ? 'bg-emerald-50 text-[#064E3B] font-semibold'
+                      : isDisabled
+                      ? 'text-slate-300 cursor-not-allowed'
+                      : 'text-slate-700 hover:bg-emerald-50 hover:text-[#064E3B]'
+                  }`}
+                >
+                  {day}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="flex items-center justify-between pt-3 mt-3 border-t border-slate-100 text-xs text-slate-500">
+            <span className="tabular-nums font-medium">
+              {formatEnglishDisplay(arrivalDate)} → {formatEnglishDisplay(departureDate)} (
+              {nightsCount} {nightsWord})
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold transition-colors whitespace-nowrap"
+            >
+              {doneLabel}
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+interface InquiryFormProps {
+  t: TranslationDictionary;
+  preselectedTourType: TourTypeChoice;
+  preselectedPackageTier: PackageTierChoice;
+  selectedDestinationLabel?: string;
+  onSuccessReset?: () => void;
+}
+
+function InquiryForm({
+  t,
+  preselectedTourType,
+  preselectedPackageTier,
+  selectedDestinationLabel,
+  onSuccessReset,
+}: InquiryFormProps) {
+  const defaultArrival = addDaysIso(getTodayIso(), 14);
+  const defaultDeparture = addDaysIso(defaultArrival, 7);
+
+  const [name, setName] = useState('');
+  const [contact, setContact] = useState('');
+  const [travelers, setTravelers] = useState('4');
+  const [adults, setAdults] = useState('2');
+  const [children, setChildren] = useState('2');
+  const [arrivalDate, setArrivalDate] = useState(defaultArrival);
+  const [departureDate, setDepartureDate] = useState(defaultDeparture);
+  const [packageTier, setPackageTier] = useState<PackageTierChoice>(preselectedPackageTier);
+  const [tourType, setTourType] = useState<TourTypeChoice>(preselectedTourType);
+  const [notes, setNotes] = useState(selectedDestinationLabel || '');
+  const [error, setError] = useState('');
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (selectedDestinationLabel) {
+      setNotes(selectedDestinationLabel);
+    }
+  }, [selectedDestinationLabel]);
+
+  useEffect(() => {
+    setTourType(preselectedTourType);
+  }, [preselectedTourType]);
+
+  useEffect(() => {
+    setPackageTier(preselectedPackageTier);
+  }, [preselectedPackageTier]);
+
+  const handleArrivalChange = (newArrival: string) => {
+    setArrivalDate(newArrival);
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmedName = name.trim();
+    const trimmedContact = contact.trim();
+
+    if (!trimmedName || !trimmedContact) {
+      setError(t.contact.form.errorRequired);
+      return;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneDigits = trimmedContact.replace(/[^\d]/g, '');
+    if (!emailRegex.test(trimmedContact) && phoneDigits.length < 7) {
+      setError(t.contact.form.errorContact);
+      return;
+    }
+
+    if (arrivalDate && departureDate && departureDate <= arrivalDate) {
+      setError(t.contact.form.errorDates);
+      return;
+    }
+
+    setError('');
+    setSubmitted(true);
+  };
+
+  if (submitted) {
+    return (
+      <div className="bg-[#064E3B] text-white rounded-2xl p-8 text-center">
+        <div className="w-12 h-12 rounded-full bg-[#D4AF37] text-[#042F24] flex items-center justify-center mx-auto mb-4">
+          <Check className="w-6 h-6" aria-hidden="true" />
+        </div>
+        <h4 className="text-xl font-bold mb-2">{t.contact.form.successTitle}</h4>
+        <p className="text-sm text-emerald-100/90 leading-relaxed max-w-md mx-auto mb-6">
+          {t.contact.form.successBody}
+        </p>
+        <button
+          type="button"
+          onClick={() => {
+            setSubmitted(false);
+            setName('');
+            setContact('');
+            setNotes('');
+            if (onSuccessReset) onSuccessReset();
+          }}
+          className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
+        >
+          {t.contact.form.resetCta}
+        </button>
+      </div>
+    );
+  }
+
+  return (
+    <form onSubmit={handleSubmit} noValidate className="space-y-4">
+      {error && (
+        <div
+          role="alert"
+          className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+        >
+          {error}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {t.contact.form.nameLabel}
+          </label>
+          <input
+            type="text"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder={t.contact.form.namePlaceholder}
+            required
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+          />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {t.contact.form.contactLabel}
+          </label>
+          <input
+            type="text"
+            value={contact}
+            onChange={(e) => setContact(e.target.value)}
+            placeholder={t.contact.form.contactPlaceholder}
+            required
+            dir="ltr"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+          />
+        </div>
+      </div>
+
+      <EnglishDateRangePicker
+        arrivalLabel={t.contact.form.arrivalDateLabel}
+        departureLabel={t.contact.form.departureDateLabel}
+        nightsWord={t.contact.form.nightsLabel}
+        doneLabel={t.contact.form.calendarDoneLabel}
+        arrivalDate={arrivalDate}
+        departureDate={departureDate}
+        onChangeArrival={handleArrivalChange}
+        onChangeDeparture={setDepartureDate}
+      />
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {t.contact.form.packageLabel}
+          </label>
+          <div
+            role="radiogroup"
+            aria-label={t.contact.form.packageLabel}
+            className="grid grid-cols-2 gap-2"
+          >
+            {t.contact.form.packageOptions.map((opt) => {
+              const isSelected = packageTier === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => setPackageTier(opt.id)}
+                    className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                      isSelected
+                        ? opt.id === '5-star'
+                          ? 'bg-[#D4AF37] border-[#D4AF37] text-[#042F24]'
+                          : 'bg-[#064E3B] border-[#064E3B] text-white'
+                        : 'bg-white border-slate-300 text-slate-700 hover:border-[#064E3B]'
+                    }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {t.contact.form.selectionLabel}
+          </label>
+          <div
+            role="radiogroup"
+            aria-label={t.contact.form.selectionLabel}
+            className="grid grid-cols-2 gap-2"
+          >
+            {t.contact.form.tourTypeOptions.map((opt) => {
+              const isSelected = tourType === opt.id;
+              return (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="radio"
+                  aria-checked={isSelected}
+                  onClick={() => setTourType(opt.id)}
+                  className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                    isSelected
+                      ? 'bg-[#064E3B] border-[#064E3B] text-white'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-[#064E3B]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {tourType === 'family' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              {t.contact.form.adultsLabel}
+            </label>
+            <select
+              value={adults}
+              onChange={(e) => setAdults(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+            >
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="8">8</option>
+              <option value="10+">10+</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-slate-700 mb-1.5">
+              {t.contact.form.childrenLabel}
+            </label>
+            <select
+              value={children}
+              onChange={(e) => setChildren(e.target.value)}
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+            >
+              <option value="0">0</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6+">6+</option>
+            </select>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <label className="block text-sm font-medium text-slate-700 mb-1.5">
+            {t.contact.form.travelersLabel}
+          </label>
+          <select
+            value={travelers}
+            onChange={(e) => setTravelers(e.target.value)}
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+          >
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="4">4</option>
+            <option value="6">6</option>
+            <option value="8">8</option>
+            <option value="10+">10+</option>
+          </select>
+        </div>
+      )}
+
+      <div>
+        <label className="block text-sm font-medium text-slate-700 mb-1.5">
+          {t.contact.form.notesLabel}
+        </label>
+        <textarea
+          rows={3}
+          value={notes}
+          onChange={(e) => setNotes(e.target.value)}
+          placeholder={t.contact.form.notesPlaceholder}
+          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+        />
+      </div>
+
+      <button
+        type="submit"
+        className="w-full sm:w-auto px-7 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] whitespace-nowrap"
+      >
+        {t.contact.form.submitCta}
+      </button>
+    </form>
+  );
+}
+
+interface DestinationsOrbitCarouselProps {
+  t: TranslationDictionary;
+  onSelectTour: (dest: DestinationItem) => void;
+}
+
+function DestinationsOrbitCarousel({ t, onSelectTour }: DestinationsOrbitCarouselProps) {
+  const items = t.destinations.items;
+  const total = items.length;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [viewportWidth, setViewportWidth] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth : 1280
+  );
+
+  const dragStartXRef = useRef<number | null>(null);
+  const didDragRef = useRef(false);
+
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  const stepBy = (delta: number) => {
+    setActiveIndex((prev) => (prev + delta + total) % total);
+  };
+
+  const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    dragStartXRef.current = e.clientX;
+    didDragRef.current = false;
+  };
+
+  const handlePointerUp = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (dragStartXRef.current === null) return;
+    const dx = e.clientX - dragStartXRef.current;
+    dragStartXRef.current = null;
+    if (Math.abs(dx) > 36) {
+      didDragRef.current = true;
+      if (dx < 0) {
+        stepBy(1);
+      } else {
+        stepBy(-1);
+      }
+    }
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      stepBy(-1);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      stepBy(1);
+    }
+  };
+
+  const isMobile = viewportWidth < 640;
+  const isTablet = viewportWidth >= 640 && viewportWidth < 1024;
+
+  const cardWidth = isMobile ? 250 : isTablet ? 310 : 370;
+  const rx = isMobile ? 145 : isTablet ? 235 : 340;
+  const rz = isMobile ? 145 : isTablet ? 190 : 235;
+  const stageHeight = isMobile ? 250 : isTablet ? 305 : 355;
+
+  const activeDest = items[activeIndex] ?? items[0];
+
+  return (
+    <div
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-roledescription="carousel"
+      aria-label={t.destinations.heading}
+      className="focus-visible:outline-none"
+    >
+      {/* 3D Orbital Stage */}
+      <div
+        dir="ltr"
+        onPointerDown={handlePointerDown}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={() => {
+          dragStartXRef.current = null;
+        }}
+        style={{
+          height: `${stageHeight}px`,
+          perspective: '1200px',
+          perspectiveOrigin: '50% 24%',
+          touchAction: 'pan-y',
+        }}
+        className="relative w-full mx-auto select-none cursor-grab active:cursor-grabbing overflow-visible"
+      >
+        <div
+          style={{ transformStyle: 'preserve-3d' }}
+          className="relative w-full h-full"
+        >
+          {items.map((dest, idx) => {
+            const rawDiff = (idx - activeIndex + total) % total;
+            const offset = rawDiff > total / 2 ? rawDiff - total : rawDiff;
+            const absOffset = Math.abs(offset);
+            const isActive = offset === 0;
+
+            const angleRad = (offset * 60 * Math.PI) / 180;
+            const x = Math.sin(angleRad) * rx;
+            const z = (Math.cos(angleRad) - 1) * rz;
+
+            const scale = isActive
+              ? 1
+              : absOffset === 1
+              ? 0.84
+              : absOffset === 2
+              ? 0.7
+              : 0.58;
+
+            const rotateY =
+              offset === 0 || absOffset === 3
+                ? 0
+                : offset > 0
+                ? absOffset === 1
+                  ? -22
+                  : -34
+                : absOffset === 1
+                ? 22
+                : 34;
+
+            const opacity = isActive
+              ? 1
+              : absOffset === 1
+              ? 0.75
+              : absOffset === 2
+              ? 0.54
+              : 0.4;
+
+            const blurPx = isActive
+              ? 0
+              : absOffset === 1
+              ? 1
+              : absOffset === 2
+              ? 2.2
+              : 3.5;
+
+            const zIndex = isActive
+              ? 40
+              : absOffset === 1
+              ? 30
+              : absOffset === 2
+              ? 20
+              : 10;
+
+            return (
+              <div
+                key={dest.id}
+                role="button"
+                tabIndex={isActive ? 0 : -1}
+                aria-label={dest.title}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => {
+                  if (didDragRef.current) {
+                    didDragRef.current = false;
+                    return;
+                  }
+                  if (!isActive) {
+                    setActiveIndex(idx);
+                  } else {
+                    onSelectTour(dest);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    if (!isActive) {
+                      setActiveIndex(idx);
+                    } else {
+                      onSelectTour(dest);
+                    }
+                  }
+                }}
+                style={{
+                  width: `${cardWidth}px`,
+                  left: '50%',
+                  top: '50%',
+                  transform: `translate3d(calc(-50% + ${x.toFixed(1)}px), -50%, ${z.toFixed(
+                    1
+                  )}px) rotateY(${rotateY}deg) scale(${scale})`,
+                  opacity,
+                  filter: blurPx > 0 ? `blur(${blurPx}px)` : 'none',
+                  zIndex,
+                  transition:
+                    'transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.7s cubic-bezier(0.22, 1, 0.36, 1)',
+                  boxShadow: isActive
+                    ? '0 24px 50px -12px rgba(6, 78, 59, 0.24), 0 12px 24px -8px rgba(15, 23, 42, 0.14)'
+                    : '0 10px 25px -8px rgba(15, 23, 42, 0.14)',
+                }}
+                className="absolute rounded-2xl overflow-hidden bg-white border border-slate-200/80 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+              >
+                <div className="relative aspect-[4/3] w-full overflow-hidden bg-slate-100">
+                  <img
+                    src={dest.image}
+                    alt={dest.title}
+                    referrerPolicy="no-referrer"
+                    draggable={false}
+                    className="w-full h-full object-cover pointer-events-none"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"
+                  />
+                  <div
+                    dir={t.dir}
+                    className="absolute inset-x-0 bottom-0 p-4 sm:p-5 text-white"
+                  >
+                    <p className="text-[11px] sm:text-xs font-medium text-white/80 mb-0.5 truncate">
+                      {dest.subtitle}
+                    </p>
+                    <h3 className="text-base sm:text-lg font-bold tracking-tight truncate">
+                      {dest.title}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Info & Controls Block Strictly Centered Below the Active Card */}
+      <div className="max-w-xl mx-auto text-center mt-5 sm:mt-6 px-2">
+        <h3
+          style={{ color: activeDest.accentColor }}
+          className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight transition-colors duration-500 mb-2.5"
+        >
+          {activeDest.title}
+        </h3>
+
+        <p className="text-sm sm:text-base text-slate-600 leading-relaxed min-h-[2.75rem] mb-5">
+          {activeDest.shortDescription}
+        </p>
+
+        {/* Slide Indicator Dots (Active slide highlighted as elongated accent capsule) */}
+        <div
+          role="tablist"
+          aria-label={t.destinations.dotsLabel}
+          className="flex items-center justify-center gap-2 mb-6"
+        >
+          {items.map((dest, idx) => {
+            const isCurrent = idx === activeIndex;
+            return (
+              <button
+                key={dest.id}
+                type="button"
+                role="tab"
+                aria-selected={isCurrent}
+                aria-label={dest.title}
+                onClick={() => setActiveIndex(idx)}
+                style={isCurrent ? { backgroundColor: activeDest.accentColor } : undefined}
+                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                  isCurrent ? 'w-7' : 'w-2 bg-slate-300 hover:bg-slate-400'
+                }`}
+              />
+            );
+          })}
+        </div>
+
+        {/* Bronze-Gold Capsule CTA Button */}
+        <div className="flex justify-center mb-5">
+          <button
+            type="button"
+            onClick={() => onSelectTour(activeDest)}
+            className="inline-flex items-center justify-center px-9 py-3.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#D4AF37] to-[#B8860B] hover:brightness-105 text-[#042F24] text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+          >
+            {t.destinations.planCta}
+          </button>
+        </div>
+
+        {/* Circular Prev / Next Arrow Buttons */}
+        <div dir="ltr" className="flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => stepBy(-1)}
+            aria-label={t.destinations.prevLabel}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#064E3B] hover:text-[#064E3B] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+          >
+            <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => stepBy(1)}
+            aria-label={t.destinations.nextLabel}
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#064E3B] hover:text-[#064E3B] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+          >
+            <ChevronRight className="w-5 h-5" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function App() {
+  const [lang, setLang] = useState<Language>('ar');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bookingModalOpen, setBookingModalOpen] = useState(false);
+  const [activeModalDestId, setActiveModalDestId] = useState<string | null>(null);
+  const [selectedTourType, setSelectedTourType] = useState<TourTypeChoice>('family');
+  const [selectedPackageTier, setSelectedPackageTier] = useState<PackageTierChoice>('4-star');
+
+  const t = TRANSLATIONS[lang];
+  const isRtl = t.dir === 'rtl';
+  const activeModalDest = activeModalDestId
+    ? t.destinations.items.find((d) => d.id === activeModalDestId) ?? null
+    : null;
+
+  useEffect(() => {
+    document.documentElement.dir = t.dir;
+    document.documentElement.lang = lang;
+    document.title = t.brand;
+  }, [lang, t.dir, t.brand]);
+
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setBookingModalOpen(false);
+        setActiveModalDestId(null);
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  const openBookingWithType = (type: TourTypeChoice = 'family') => {
+    setSelectedTourType(type);
+    setBookingModalOpen(true);
+    setMobileMenuOpen(false);
+  };
+
+  const scrollToContact = () => {
+    const el = document.getElementById('contact');
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
+  const selectPackageTierAndScroll = (tier: PackageTierChoice) => {
+    setSelectedPackageTier(tier);
+    scrollToContact();
+  };
+
+  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    t.hero.whatsappMessage
+  )}`;
+
+  const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
+
+  return (
+    <div
+      dir={t.dir}
+      className={`min-h-screen bg-[#F9FAFB] text-slate-900 ${
+        lang === 'ar'
+          ? "font-['Cairo','Tajawal',sans-serif]"
+          : "font-['Plus_Jakarta_Sans','Manrope',sans-serif]"
+      }`}
+    >
+      {/* Sticky Navigation Bar */}
+      <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
+          {/* Zone 1: Brand Logo */}
+          <a
+            href="#home"
+            className="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-[#064E3B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md py-1"
+          >
+            <BrandEmblem />
+            <span>{t.brand}</span>
+          </a>
+
+          {/* Zone 2: Primary Navigation Links (Desktop) */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700"
+          >
+            {[
+              { href: '#home', label: t.nav.home },
+              { href: '#destinations', label: t.nav.destinations },
+              { href: '#packages', label: t.nav.packages },
+              { href: '#why-us', label: t.nav.whyUs },
+              { href: '#contact', label: t.nav.contact },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative py-2 text-slate-700 hover:text-[#064E3B] transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-[#D4AF37] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Zone 3: Language Switcher & Gold Primary CTA */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            <div
+              role="group"
+              aria-label="Language selector"
+              className="inline-flex items-center bg-slate-100 border border-slate-200/80 rounded-lg p-1"
+            >
+              {(
+                [
+                  { code: 'ru', label: 'RU' },
+                  { code: 'en', label: 'EN' },
+                  { code: 'ar', label: 'العربية' },
+                ] as { code: Language; label: string }[]
+              ).map((item) => {
+                const isActive = lang === item.code;
+                return (
+                  <button
+                    key={item.code}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setLang(item.code)}
+                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                      isActive
+                        ? 'bg-[#064E3B] text-white shadow-xs'
+                        : 'text-slate-600 hover:text-slate-900'
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => openBookingWithType('family')}
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            >
+              {t.nav.bookNow}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? t.nav.menuClose : t.nav.menuOpen}
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            >
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
+            {[
+              { href: '#home', label: t.nav.home },
+              { href: '#destinations', label: t.nav.destinations },
+              { href: '#packages', label: t.nav.packages },
+              { href: '#why-us', label: t.nav.whyUs },
+              { href: '#contact', label: t.nav.contact },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-slate-100 hover:text-[#064E3B]"
+              >
+                {link.label}
+              </a>
+            ))}
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => openBookingWithType('family')}
+                className="w-full py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors"
+              >
+                {t.nav.bookNow}
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main>
+        {/* Hero Section */}
+        <section id="home" className="relative isolate overflow-hidden bg-[#042F24]">
+          <div className="relative min-h-[82vh] lg:min-h-[88vh] flex items-center">
+            <ResilientImage
+              src={HERO_IMAGE}
+              alt={t.hero.headline}
+              fallbackTitle={t.brand}
+              className="absolute inset-0 w-full h-full object-cover object-center"
+            />
+
+            {/* Measured Contrast Scrim */}
+            <div
+              aria-hidden="true"
+              className={`absolute inset-0 ${
+                isRtl
+                  ? 'bg-gradient-to-l from-[#021E17]/95 via-[#03281E]/85 to-[#042F24]/45'
+                  : 'bg-gradient-to-r from-[#021E17]/95 via-[#03281E]/85 to-[#042F24]/45'
+              }`}
+            />
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-t from-[#021E17]/90 via-transparent to-[#021E17]/40"
+            />
+
+            <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div className="max-w-3xl">
+                {/* Clean unboxed editorial kicker (Zero-Pill Rule) */}
+                <p className="text-sm sm:text-base font-medium text-[#D4AF37] tracking-wide mb-4 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
+                  {t.hero.kicker}
+                </p>
+
+                <h1
+                  style={{ fontSize: 'clamp(2.25rem, 4.4vw, 3.85rem)', textWrap: 'balance' }}
+                  className="font-bold text-white leading-[1.16] tracking-tight mb-6 drop-shadow-[0_2px_10px_rgba(0,0,0,0.55)]"
+                >
+                  {t.hero.headline}
+                </h1>
+
+                <p className="text-base sm:text-lg font-medium text-[#FDE68A] leading-relaxed max-w-2xl mb-9 drop-shadow-[0_2px_6px_rgba(0,0,0,0.75)]">
+                  {t.hero.subheadline}
+                </p>
+
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href="#packages"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm sm:text-base font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <span>{t.hero.exploreCta}</span>
+                    <DirectionalArrow className="w-4 h-4" aria-hidden="true" />
+                  </a>
+
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                  >
+                    <MessageCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>{t.hero.whatsappCta}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Full-width Architectural Highlights Strip */}
+          <div className="relative z-10 bg-[#042F24] border-t border-white/15">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                {t.hero.metrics.map((metric) => (
+                  <div
+                    key={metric.label}
+                    className="flex flex-col border-white/15 sm:border-e last:border-e-0 pe-4"
+                  >
+                    <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37] tabular-nums">
+                      {metric.value}
+                    </span>
+                    <span className="text-xs sm:text-sm text-emerald-100/85 mt-1">
+                      {metric.label}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Top Destinations — Interactive 3D Orbit Carousel */}
+        <section
+          id="destinations"
+          className="relative isolate py-20 lg:py-24 bg-[#F9FAFB] overflow-x-clip"
+        >
+          {/* Atmospheric Tian Shan Mountain & Orbital Backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+          >
+            <img
+              src={DESTINATIONS_BACKDROP_IMAGE}
+              alt=""
+              referrerPolicy="no-referrer"
+              className="w-full h-full object-cover object-center opacity-50"
+            />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#F9FAFB] via-[#F9FAFB]/55 to-[#F9FAFB]" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgba(255,255,255,0.68),transparent_78%)]" />
+            <svg
+              viewBox="0 0 1200 520"
+              fill="none"
+              preserveAspectRatio="xMidYMid slice"
+              className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[460px] opacity-70"
+            >
+              <ellipse
+                cx="600"
+                cy="260"
+                rx="470"
+                ry="120"
+                stroke="#064E3B"
+                strokeOpacity="0.09"
+                strokeWidth="1"
+              />
+              <ellipse
+                cx="600"
+                cy="260"
+                rx="360"
+                ry="88"
+                stroke="#B8860B"
+                strokeOpacity="0.11"
+                strokeWidth="1"
+                strokeDasharray="4 6"
+              />
+            </svg>
+          </div>
+
+          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+              <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                {t.destinations.kicker}
+              </p>
+              <h2
+                style={{ textWrap: 'balance' }}
+                className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
+              >
+                {t.destinations.heading}
+              </h2>
+              <p className="text-base text-slate-700 leading-relaxed">
+                {t.destinations.subheading}
+              </p>
+            </div>
+
+            <DestinationsOrbitCarousel
+              t={t}
+              onSelectTour={(dest) => setActiveModalDestId(dest.id)}
+            />
+          </div>
+        </section>
+
+        {/* Tour Packages (4-Star & 5-Star) & Tour Programs (5 to 10 Days) — No Prices */}
+        <section id="packages" className="py-20 lg:py-24 bg-white border-t border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Two Tour Packages: 4-Star & 5-Star */}
+            <div className="mb-16 pb-16 border-b border-slate-200/80">
+              <div className="max-w-2xl mb-10">
+                <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                  {t.packages.tiers.kicker}
+                </p>
+                <h2
+                  style={{ textWrap: 'balance' }}
+                  className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
+                >
+                  {t.packages.tiers.heading}
+                </h2>
+                <p className="text-base text-slate-600 leading-relaxed">
+                  {t.packages.tiers.subheading}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                {t.packages.tiers.items.map((tier) => {
+                  const isFiveStar = tier.id === '5-star';
+                  return (
+                    <article
+                      key={tier.id}
+                      className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
+                        isFiveStar
+                          ? 'bg-[#064E3B] border-[#064E3B] text-white'
+                          : 'bg-[#F9FAFB] border-slate-200/90 text-slate-900'
+                      }`}
+                    >
+                      <div>
+                        <p
+                          className={`text-xs font-semibold mb-2 ${
+                            isFiveStar ? 'text-[#D4AF37]' : 'text-[#064E3B]'
+                          }`}
+                        >
+                          {tier.kicker}
+                        </p>
+                        <h3 className="text-2xl sm:text-3xl font-bold mb-2">
+                          {tier.title}
+                        </h3>
+                        <p
+                          className={`text-sm leading-relaxed pb-6 mb-6 border-b ${
+                            isFiveStar
+                              ? 'text-emerald-100/90 border-white/15'
+                              : 'text-slate-600 border-slate-200'
+                          }`}
+                        >
+                          {tier.subtitle}
+                        </p>
+
+                        <ul className="space-y-3.5 mb-8">
+                          {tier.features.map((feat) => (
+                            <li
+                              key={feat}
+                              className={`flex items-start gap-3 text-sm leading-relaxed ${
+                                isFiveStar ? 'text-emerald-50' : 'text-slate-700'
+                              }`}
+                            >
+                              <Check
+                                className={`w-4 h-4 shrink-0 mt-1 ${
+                                  isFiveStar ? 'text-[#D4AF37]' : 'text-[#064E3B]'
+                                }`}
+                                aria-hidden="true"
+                              />
+                              <span>{feat}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => selectPackageTierAndScroll(tier.id)}
+                        className={`w-full py-3.5 px-5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 ${
+                          isFiveStar
+                            ? 'bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] focus-visible:ring-white'
+                            : 'bg-[#064E3B] hover:bg-[#042F24] text-white focus-visible:ring-[#064E3B]'
+                        }`}
+                      >
+                        {tier.cta}
+                      </button>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="max-w-2xl mb-12">
+              <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                {t.packages.kicker}
+              </p>
+              <h2
+                style={{ textWrap: 'balance' }}
+                className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
+              >
+                {t.packages.heading}
+              </h2>
+              <p className="text-base text-slate-600 leading-relaxed">
+                {t.packages.subheading}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {t.packages.items.map((pkg) => (
+                <article
+                  key={pkg.id}
+                  className="bg-[#F9FAFB] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between"
+                >
+                  <div>
+                    <div className="mb-4">
+                      <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#064E3B] text-[#D4AF37] text-xs font-bold tabular-nums">
+                        {pkg.durationBadge}
+                      </span>
+                    </div>
+
+                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
+                      {pkg.title}
+                    </h3>
+                    <p className="text-xs font-medium text-slate-500 mb-4">
+                      {pkg.subtitle}
+                    </p>
+
+                    <p className="text-sm text-slate-600 leading-relaxed pb-5 mb-5 border-b border-slate-200">
+                      {pkg.summary}
+                    </p>
+
+                    <ul className="space-y-3.5 mb-8">
+                      {pkg.itinerary.map((step) => (
+                        <li
+                          key={step.day}
+                          className="text-sm text-slate-700 leading-relaxed"
+                        >
+                          <span className="font-bold text-[#064E3B] tabular-nums">
+                            {step.day}:
+                          </span>{' '}
+                          <span>{step.plan}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={scrollToContact}
+                    className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                  >
+                    {t.packages.bookTourCta}
+                  </button>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Why Us & Verified Guest Voices */}
+        <section
+          id="why-us"
+          className="py-20 lg:py-24 bg-[#F9FAFB] border-t border-slate-200/70"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mb-16">
+              {/* Architectural Emerald Panel */}
+              <div className="lg:col-span-5 bg-[#064E3B] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-[#D4AF37] mb-3">
+                    {t.whyUs.kicker}
+                  </p>
+                  <h2
+                    style={{ textWrap: 'balance' }}
+                    className="text-2xl sm:text-3xl font-bold leading-snug mb-4"
+                  >
+                    {t.whyUs.emeraldPanelTitle}
+                  </h2>
+                  <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                    {t.whyUs.emeraldPanelBody}
+                  </p>
+                </div>
+
+                <div className="pt-8 mt-8 border-t border-white/15">
+                  <div className="text-4xl font-bold text-[#D4AF37] tabular-nums">
+                    {t.whyUs.emeraldPanelStat}
+                  </div>
+                  <p className="text-sm text-emerald-100/85 mt-1.5">
+                    {t.whyUs.emeraldPanelStatLabel}
+                  </p>
+                </div>
+              </div>
+
+              {/* Clean Numbered Editorial Pillars */}
+              <div className="lg:col-span-7 flex flex-col justify-center">
+                <h2
+                  style={{ textWrap: 'balance' }}
+                  className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
+                >
+                  {t.whyUs.heading}
+                </h2>
+                <p className="text-base text-slate-600 leading-relaxed mb-8">
+                  {t.whyUs.subheading}
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
+                  {t.whyUs.pillars.map((pillar) => (
+                    <div key={pillar.num} className="pt-4 border-t border-slate-200">
+                      <span className="block text-sm font-bold text-[#064E3B] tabular-nums mb-1.5">
+                        {pillar.num}
+                      </span>
+                      <h3 className="text-lg font-bold text-slate-900 mb-1.5">
+                        {pillar.title}
+                      </h3>
+                      <p className="text-sm text-slate-600 leading-relaxed">
+                        {pillar.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Adjacent Attributable Guest Proof */}
+            <div className="pt-12 border-t border-slate-200">
+              <h3 className="text-xl font-bold text-slate-900 mb-6">
+                {t.whyUs.testimonialsHeading}
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                {t.whyUs.testimonials.map((item) => (
+                  <blockquote
+                    key={item.name}
+                    className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between"
+                  >
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      “{item.quote}”
+                    </p>
+                    <footer className="pt-4 border-t border-slate-100">
+                      <div className="font-bold text-slate-900 text-sm">{item.name}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">
+                        {item.origin} · {item.trip}
+                      </div>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Contact & Tailor-Made Itinerary Section */}
+        <section id="contact" className="py-20 lg:py-24 bg-white border-t border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                  {t.contact.kicker}
+                </p>
+                <h2
+                  style={{ textWrap: 'balance' }}
+                  className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-4"
+                >
+                  {t.contact.heading}
+                </h2>
+                <p className="text-base text-slate-600 leading-relaxed mb-8">
+                  {t.contact.subheading}
+                </p>
+
+                <div className="space-y-5 pt-6 border-t border-slate-200 text-sm">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="font-semibold text-slate-900">{t.contact.officeTitle}</div>
+                      <div className="text-slate-600 mt-0.5">{t.contact.officeAddress}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Calendar
+                      className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div>
+                      <div className="font-semibold text-slate-900">{t.contact.hoursLabel}</div>
+                      <div className="text-slate-600 mt-0.5">{t.contact.hoursValue}</div>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Phone className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="font-semibold text-slate-900">{t.contact.phoneLabel}</div>
+                      <a
+                        href={whatsappUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        dir="ltr"
+                        className="inline-block text-[#064E3B] font-semibold hover:underline mt-0.5 tabular-nums"
+                      >
+                        +996 555 123 456
+                      </a>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <Mail className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <div>
+                      <div className="font-semibold text-slate-900">{t.contact.emailLabel}</div>
+                      <a
+                        href="mailto:concierge@nahrtravel.kg"
+                        dir="ltr"
+                        className="inline-block text-[#064E3B] font-semibold hover:underline mt-0.5"
+                      >
+                        concierge@nahrtravel.kg
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 bg-[#F9FAFB] rounded-2xl border border-slate-200/80 p-6 sm:p-10">
+                <InquiryForm
+                  t={t}
+                  preselectedTourType={selectedTourType}
+                  preselectedPackageTier={selectedPackageTier}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Quiet Luxury Footer */}
+      <footer className="bg-[#042F24] text-emerald-100/85 border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
+            <div className="md:col-span-5">
+              <div className="flex items-center gap-2.5 text-lg font-bold text-white mb-3">
+                <BrandEmblem />
+                <span>{t.brand}</span>
+              </div>
+              <p className="text-sm text-emerald-100/80 leading-relaxed max-w-sm">
+                {t.footer.tagline}
+              </p>
+            </div>
+
+            <div className="md:col-span-4">
+              <h4 className="text-sm font-bold text-white mb-3">{t.footer.quickLinksTitle}</h4>
+              <ul className="space-y-2 text-sm">
+                <li>
+                  <a href="#home" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.home}
+                  </a>
+                </li>
+                <li>
+                  <a href="#destinations" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.destinations}
+                  </a>
+                </li>
+                <li>
+                  <a href="#packages" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.packages}
+                  </a>
+                </li>
+                <li>
+                  <a href="#why-us" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.whyUs}
+                  </a>
+                </li>
+                <li>
+                  <a href="#contact" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.contact}
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-3">
+              <h4 className="text-sm font-bold text-white mb-3">{t.footer.contactTitle}</h4>
+              <ul className="space-y-2 text-sm">
+                <li dir="ltr" className="tabular-nums">
+                  +996 555 123 456
+                </li>
+                <li dir="ltr">concierge@nahrtravel.kg</li>
+                <li className="pt-2 flex items-center gap-2 text-xs text-emerald-100/75">
+                  <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
+                  <span>{t.hero.metrics[0].label}</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
+            <p>{t.footer.rights}</p>
+            <div className="flex items-center gap-4">
+              <span className="inline-flex items-center gap-1.5">
+                <Globe className="w-3.5 h-3.5 text-[#D4AF37]" aria-hidden="true" />
+                <button
+                  type="button"
+                  onClick={() => setLang('ru')}
+                  className={`hover:text-white ${lang === 'ru' ? 'text-[#D4AF37] font-bold' : ''}`}
+                >
+                  RU
+                </button>
+                <span aria-hidden="true">/</span>
+                <button
+                  type="button"
+                  onClick={() => setLang('en')}
+                  className={`hover:text-white ${lang === 'en' ? 'text-[#D4AF37] font-bold' : ''}`}
+                >
+                  EN
+                </button>
+                <span aria-hidden="true">/</span>
+                <button
+                  type="button"
+                  onClick={() => setLang('ar')}
+                  className={`hover:text-white ${lang === 'ar' ? 'text-[#D4AF37] font-bold' : ''}`}
+                >
+                  العربية
+                </button>
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      {/* Destination Tour Program + Booking Modal Dialog */}
+      {activeModalDest && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dest-tour-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setActiveModalDestId(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-4xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
+            <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 bg-[#F9FAFB]">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#064E3B] truncate">
+                  {activeModalDest.subtitle}
+                </p>
+                <h3
+                  id="dest-tour-modal-title"
+                  style={{ color: activeModalDest.accentColor }}
+                  className="text-xl sm:text-2xl font-bold truncate"
+                >
+                  {activeModalDest.programTitle}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setActiveModalDestId(null)}
+                aria-label={t.destinations.modalCloseLabel}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto p-6 sm:p-8">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                {/* Tour Program Column */}
+                <div className="lg:col-span-5 space-y-5">
+                  <div className="relative aspect-[4/3] w-full rounded-xl overflow-hidden bg-slate-100 border border-slate-200/80">
+                    <ResilientImage
+                      src={activeModalDest.image}
+                      alt={activeModalDest.title}
+                      fallbackTitle={activeModalDest.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-semibold text-[#064E3B] mb-1">
+                      {t.destinations.modalProgramLabel}
+                    </p>
+                    <p className="text-xs font-medium text-slate-500 mb-3">
+                      {activeModalDest.programDuration}
+                    </p>
+                    <p className="text-sm text-slate-600 leading-relaxed mb-4">
+                      {activeModalDest.shortDescription}
+                    </p>
+
+                    <ul className="space-y-3 pt-4 border-t border-slate-200">
+                      {activeModalDest.programItinerary.map((step) => (
+                        <li key={step.day} className="text-sm text-slate-700 leading-relaxed">
+                          <span className="font-bold text-[#064E3B] tabular-nums">
+                            {step.day}:
+                          </span>{' '}
+                          <span>{step.plan}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Booking Form Column */}
+                <div className="lg:col-span-7 bg-[#F9FAFB] rounded-xl border border-slate-200/80 p-5 sm:p-6">
+                  <h4 className="text-base font-bold text-slate-900 mb-4">
+                    {t.destinations.modalBookingLabel}
+                  </h4>
+                  <InquiryForm
+                    key={`${activeModalDest.id}-${lang}`}
+                    t={t}
+                    preselectedTourType={selectedTourType}
+                    preselectedPackageTier={selectedPackageTier}
+                    selectedDestinationLabel={`${t.destinations.selectedDestinationPrefix}: ${activeModalDest.title}`}
+                    onSuccessReset={() => setActiveModalDestId(null)}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Booking Modal Dialog */}
+      {bookingModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="booking-modal-title"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/65 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-xl bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 sm:p-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-start justify-between gap-4 mb-6">
+              <div>
+                <h3 id="booking-modal-title" className="text-xl sm:text-2xl font-bold text-slate-900">
+                  {t.modal.title}
+                </h3>
+                <p className="text-sm text-slate-600 mt-1">{t.modal.subtitle}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBookingModalOpen(false)}
+                aria-label={t.modal.closeLabel}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <InquiryForm
+              t={t}
+              preselectedTourType={selectedTourType}
+              preselectedPackageTier={selectedPackageTier}
+              onSuccessReset={() => setBookingModalOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
