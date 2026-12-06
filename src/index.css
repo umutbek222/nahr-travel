@@ -6,6 +6,12 @@
     scroll-padding-top: 5rem;
   }
 
+  @media (min-width: 1024px) {
+    html {
+      scroll-padding-top: 6.5rem;
+    }
+  }
+
   html[lang="ar"] {
     font-family: 'Cairo', 'Tajawal', sans-serif;
   }

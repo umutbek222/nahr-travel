@@ -197,6 +197,7 @@ function buildWhatsAppUrl(message: string): string {
     `S.browser_fallback_url=${encodeURIComponent(waMe)};end`
   );
 }
+const LOGO_IMAGE = 'src/assets/images/nahr_logo.png';
 const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
@@ -1507,34 +1508,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   },
 };
 
-function BrandEmblem() {
-  return (
-    <svg
-      width="30"
-      height="30"
-      viewBox="0 0 32 32"
-      fill="none"
-      aria-hidden="true"
-      className="shrink-0"
-    >
-      <rect width="32" height="32" rx="8" fill="#064E3B" />
-      <path
-        d="M6 21.5L12.5 11.5L17.5 18L21 13.5L26 21.5"
-        stroke="#D4AF37"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M7 24.5C10.5 22.8 14 25.8 17.5 24.2C20.5 22.8 23 24.8 25.5 23.8"
-        stroke="#F9FAFB"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
 interface ResilientImageProps {
   src: string;
   alt: string;
@@ -2695,18 +2668,13 @@ export default function App() {
     >
       {/* Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-3 sm:gap-6">
-          {/* Zone 1: Brand Logo (short name in the current language on phones) */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-24 flex items-center justify-between gap-3 sm:gap-6">
+          {/* Zone 1: Brand Logo */}
           <a
             href="#home"
-            aria-label={t.brand}
-            className="flex items-center gap-2 sm:gap-2.5 min-w-0 text-base sm:text-lg font-bold tracking-tight text-[#064E3B] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md py-1"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md"
           >
-            <BrandEmblem />
-            <span className="sm:hidden truncate">
-              {lang === 'ar' ? t.brand.split(' | ')[1] ?? t.brand : t.brand.split(' | ')[0]}
-            </span>
-            <span className="hidden sm:inline">{t.brand}</span>
+            <img src={LOGO_IMAGE} alt={t.brand} className="h-14 lg:h-20 w-auto" />
           </a>
 
           {/* Zone 2: Primary Navigation Links (Desktop) */}
@@ -3314,9 +3282,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
-              <div className="flex items-center gap-2.5 text-lg font-bold text-white mb-3">
-                <BrandEmblem />
-                <span>{t.brand}</span>
+              <div className="inline-flex rounded-xl bg-[#FAF7F0] px-4 py-3 mb-4">
+                <img src={LOGO_IMAGE} alt={t.brand} className="h-24 w-auto" />
               </div>
               <p className="text-sm text-emerald-100/80 leading-relaxed max-w-sm">
                 {t.footer.tagline}
