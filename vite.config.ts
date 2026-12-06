@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // Relative base so the build works under a sub-path (GitHub Pages) and at the root (Vercel).
+    base: './',
     plugins: [
       react(),
       tailwindcss(),

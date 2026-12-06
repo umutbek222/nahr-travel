@@ -181,9 +181,9 @@ interface TranslationDictionary {
 }
 
 const WHATSAPP_NUMBER = '996555123456';
-const HERO_IMAGE = '/src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
+const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
-  '/src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
+  'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
 
 const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   ar: {
@@ -230,7 +230,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
           title: 'بيشكيك وضواحيها',
           subtitle: 'ألا أرتشا · تشونكورتشاك · ألاميدين',
           shortDescription:
@@ -255,7 +255,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'issyk-kul',
-          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
           title: 'بحيرة إيسيك كول',
           subtitle: 'المنتجعات الشاطئية · وادي غريغوريفسكوي',
           shortDescription:
@@ -280,7 +280,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'karakol',
-          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
           title: 'مدينة كاراكول',
           subtitle: 'وادي أك سو · التلفريك · جبال تيان شان',
           shortDescription:
@@ -305,7 +305,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'suusamyr',
-          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
           title: 'وادي سوسامير',
           subtitle: 'المروج المرتفعة · ممر تو أشو',
           shortDescription:
@@ -330,7 +330,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'son-kul',
-          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
           title: 'بحيرة سون كول',
           subtitle: 'مخيمات اليورت · المراعي المرتفعة',
           shortDescription:
@@ -355,7 +355,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'sary-chelek',
-          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
           title: 'محمية ساري تشيليك',
           subtitle: 'البحيرات الجبلية · الغابات البكر',
           shortDescription:
@@ -665,7 +665,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
           title: 'Bishkek & Surroundings',
           subtitle: 'Ala-Archa · Chunkurchak · Alamedin',
           shortDescription:
@@ -690,7 +690,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'issyk-kul',
-          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
           title: 'Issyk-Kul Lake',
           subtitle: 'Shoreline Resorts · Grigoryevskoye Gorge',
           shortDescription:
@@ -715,7 +715,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'karakol',
-          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
           title: 'Karakol City',
           subtitle: 'Ak-Suu Gorge · Cable Car · Tien Shan',
           shortDescription:
@@ -740,7 +740,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'suusamyr',
-          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
           title: 'Suusamyr Valley',
           subtitle: 'Highland Meadows · Too-Ashuu Pass',
           shortDescription:
@@ -765,7 +765,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'son-kul',
-          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
           title: 'Son-Kul Lake',
           subtitle: 'Yurt Camps · High-Altitude Pastures',
           shortDescription:
@@ -790,7 +790,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'sary-chelek',
-          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
           title: 'Sary-Chelek Reserve',
           subtitle: 'Alpine Lakes · Ancient Forests',
           shortDescription:
@@ -1101,7 +1101,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: '/src/assets/images/dest_bishkek_city_1796381477000.jpg',
+          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
           title: 'Бишкек и окрестности',
           subtitle: 'Ала-Арча · Чункурчак · Аламедин',
           shortDescription:
@@ -1126,7 +1126,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'issyk-kul',
-          image: '/src/assets/images/dest_issyk_kul_1796377771853.jpg',
+          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
           title: 'Озеро Иссык-Куль',
           subtitle: 'Курорты побережья · Ущелье Григорьевское',
           shortDescription:
@@ -1151,7 +1151,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'karakol',
-          image: '/src/assets/images/dest_karakol_valley_1796377771896.jpg',
+          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
           title: 'Город Каракол',
           subtitle: 'Ущелье Ак-Суу · Канатная дорога · Тянь-Шань',
           shortDescription:
@@ -1176,7 +1176,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'suusamyr',
-          image: '/src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
+          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
           title: 'Долина Суусамыр',
           subtitle: 'Высокогорные луга · Перевал Тоо-Ашуу',
           shortDescription:
@@ -1201,7 +1201,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'son-kul',
-          image: '/src/assets/images/dest_son_kul_1796377771225.jpg',
+          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
           title: 'Озеро Сон-Куль',
           subtitle: 'Юрточные лагеря · Высокогорные пастбища',
           shortDescription:
@@ -1226,7 +1226,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
         {
           id: 'sary-chelek',
-          image: '/src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
+          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
           title: 'Заповедник Сары-Челек',
           subtitle: 'Горные озёра · Реликтовые леса',
           shortDescription:
