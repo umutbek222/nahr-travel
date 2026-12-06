@@ -235,7 +235,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappMessage: 'مرحباً النهر للسياحة، أرغب في الاستفسار عن البرامج السياحية في قيرغيزستان.',
       metrics: [
         { value: '100%', label: 'مطاعم وضيافة حلال معتمدة' },
-        { value: '24/7', label: 'خدمة كونسيرج باللغة العربية' },
         { value: '4×4', label: 'أسطول سيارات عائلية حديثة' },
         { value: '4.9/5', label: 'تقييم العائلات الخليجية' },
       ],
@@ -423,7 +422,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
               'سيارة عائلية حديثة ومكيفة (ميني فان أو دفع رباعي مريح) مع سائق خاص',
               'سائق ومرشد محلي خبير بالمسارات ويتحدث العربية أو الإنجليزية',
               'إفطار يومي في الفنادق وتنسيق كامل للمطاعم الحلال المعتمدة',
-              'استقبال وتوديع في مطار مناس ودعم متواصل عبر واتساب',
+              'استقبال وتوديع في مطار مناس ودعم عبر واتساب',
             ],
             cta: 'اختر باقة 4 نجوم',
           },
@@ -585,7 +584,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           origin: 'دبي، الإمارات العربية المتحدة',
           trip: 'الرحلة الكبرى · 9 أيام',
           quote:
-            'أكواخ إيسيك كول والمروج الخضراء في وادي سوسامير فاقت توقعاتنا. وجود فريق محلي متاح على الواتساب في أي وقت منحنا شعوراً كاملاً بالأمان.',
+            'أكواخ إيسيك كول والمروج الخضراء في وادي سوسامير فاقت توقعاتنا. وجود فريق محلي متاح على الواتساب منحنا شعوراً كاملاً بالأمان.',
         },
       ],
     },
@@ -667,7 +666,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Hello Nahr Travel, I would like to inquire about luxury tours in Kyrgyzstan.',
       metrics: [
         { value: '100%', label: 'Certified Halal Dining' },
-        { value: '24/7', label: 'Multilingual Concierge' },
         { value: '4×4', label: 'Private Mountain Fleet' },
         { value: '4.9/5', label: 'GCC Family Rating' },
       ],
@@ -855,7 +853,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
               'Modern air-conditioned family minivan or comfortable SUV with private driver',
               'Experienced local driver-guide speaking Arabic or English',
               'Daily hotel breakfast and curated certified halal restaurant stops',
-              'Manas Airport arrival & departure transfers with 24/7 WhatsApp support',
+              'Manas Airport arrival & departure transfers with WhatsApp support',
             ],
             cta: 'Select 4-Star Package',
           },
@@ -1017,7 +1015,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           origin: 'Dubai, United Arab Emirates',
           trip: 'Grand Mountain Loop · 9 Days',
           quote:
-            'The lakefront villas at Issyk-Kul and the green meadows of Suusamyr Valley exceeded expectations. Having 24/7 local WhatsApp support gave our family complete peace of mind.',
+            'The lakefront villas at Issyk-Kul and the green meadows of Suusamyr Valley exceeded expectations. Having local WhatsApp support gave our family complete peace of mind.',
         },
       ],
     },
@@ -1100,7 +1098,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Здравствуйте, Nahr Travel! Хотел бы узнать подробнее о турах по Кыргызстану.',
       metrics: [
         { value: '100%', label: 'Сертифицированное халяль-питание' },
-        { value: '24/7', label: 'Персональный консьерж-сервис' },
         { value: '4×4', label: 'Премиальный горный автопарк' },
         { value: '4.9/5', label: 'Оценка семейных гостей' },
       ],
@@ -1288,7 +1285,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
               'Современный минивэн или комфортный кроссовер с кондиционером и водителем',
               'Опытный местный водитель-гид (арабский, английский или русский язык)',
               'Ежедневные завтраки в отелях и подбор сертифицированных халяль-ресторанов',
-              'Встреча и проводы в аэропорту Манас и поддержка в WhatsApp 24/7',
+              'Встреча и проводы в аэропорту Манас и поддержка в WhatsApp',
             ],
             cta: 'Выбрать 4-звёздочный пакет',
           },
@@ -1296,7 +1293,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
             id: '5-star',
             kicker: 'Категория 5 звёзд',
             title: '5-звёздочный турпакет',
-            subtitle: 'Лучшие отели 5★, люксовые внедорожники и персональный консьерж 24/7',
+            subtitle: 'Лучшие отели 5★, люксовые внедорожники и персональный консьерж',
             features: [
               'Премиальные отели 5 звёзд, люксы и приватные виллы на берегу Иссык-Куля',
               'Флагманские внедорожники 4×4 бизнес-класса (Toyota Land Cruiser / Lexus)',
@@ -1450,7 +1447,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           origin: 'Дубай, ОАЭ',
           trip: 'Большой горный маршрут · 9 дней',
           quote:
-            'Виллы на берегу Иссык-Куля и зелёные луга долины Суусамыр превзошли все ожидания. Поддержка команды в WhatsApp 24/7 дарила полное спокойствие.',
+            'Виллы на берегу Иссык-Куля и зелёные луга долины Суусамыр превзошли все ожидания. Поддержка команды в WhatsApp дарила полное спокойствие.',
         },
       ],
     },
@@ -2866,7 +2863,7 @@ export default function App() {
           {/* Full-width Architectural Highlights Strip */}
           <div className="relative z-10 bg-[#042F24] border-t border-white/15">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+              <div className="grid grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
                 {t.hero.metrics.map((metric) => (
                   <div
                     key={metric.label}
