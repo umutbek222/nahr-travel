@@ -134,8 +134,6 @@ interface TranslationDictionary {
     kicker: string;
     heading: string;
     subheading: string;
-    hoursLabel: string;
-    hoursValue: string;
     phoneLabel: string;
     form: {
       nameLabel: string;
@@ -596,8 +594,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'دعنا نخطط لرحلتك القادمة إلى قيرغيزستان',
       subheading:
         'أرسل لنا تفاصيل رحلتك وسيتواصل معك مستشار السفر لدينا خلال ساعتين بخطة مقترحة وسعر واضح.',
-      hoursLabel: 'ساعات العمل',
-      hoursValue: 'يومياً من 09:00 صباحاً حتى 09:00 مساءً (بتوقيت بيشكك)',
       phoneLabel: 'الهاتف والواتساب المباشر',
       form: {
         nameLabel: 'الاسم الكامل',
@@ -1030,8 +1026,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'Request a Tailor-Made Kyrgyzstan Itinerary',
       subheading:
         'Share your preferred travel dates and group size. Our Bishkek travel concierge will reply within two hours with a custom proposal.',
-      hoursLabel: 'Concierge Hours',
-      hoursValue: 'Daily 09:00 – 21:00 (Bishkek Time, GMT+6)',
       phoneLabel: 'Direct Phone & WhatsApp',
       form: {
         nameLabel: 'Full Name',
@@ -1465,8 +1459,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'Запросите персональную программу по Кыргызстану',
       subheading:
         'Укажите желаемые даты и состав группы — наш специалист в Бишкеке подготовит детальное предложение в течение двух часов.',
-      hoursLabel: 'Часы работы',
-      hoursValue: 'Ежедневно с 09:00 до 21:00 (время Бишкека, GMT+6)',
       phoneLabel: 'Телефон и WhatsApp',
       form: {
         nameLabel: 'Ваше имя',
@@ -3229,17 +3221,6 @@ export default function App() {
                 </p>
 
                 <div className="space-y-5 pt-6 border-t border-slate-200 text-sm">
-                  <div className="flex items-start gap-3">
-                    <Calendar
-                      className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <div className="font-semibold text-slate-900">{t.contact.hoursLabel}</div>
-                      <div className="text-slate-600 mt-0.5">{t.contact.hoursValue}</div>
-                    </div>
-                  </div>
-
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
