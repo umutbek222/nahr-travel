@@ -2645,14 +2645,18 @@ export default function App() {
     >
       {/* Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-6">
-          {/* Zone 1: Brand Logo */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-3 sm:gap-6">
+          {/* Zone 1: Brand Logo (short name in the current language on phones) */}
           <a
             href="#home"
-            className="flex items-center gap-2.5 text-base sm:text-lg font-bold tracking-tight text-[#064E3B] whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md py-1"
+            aria-label={t.brand}
+            className="flex items-center gap-2 sm:gap-2.5 min-w-0 text-base sm:text-lg font-bold tracking-tight text-[#064E3B] whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md py-1"
           >
             <BrandEmblem />
-            <span>{t.brand}</span>
+            <span className="sm:hidden truncate">
+              {lang === 'ar' ? t.brand.split(' | ')[1] ?? t.brand : t.brand.split(' | ')[0]}
+            </span>
+            <span className="hidden sm:inline">{t.brand}</span>
           </a>
 
           {/* Zone 2: Primary Navigation Links (Desktop) */}
@@ -2678,7 +2682,7 @@ export default function App() {
           </nav>
 
           {/* Zone 3: Language Switcher & Gold Primary CTA */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <div
               role="group"
               aria-label="Language selector"
@@ -2698,7 +2702,7 @@ export default function App() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setLang(item.code)}
-                    className={`px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                    className={`px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
                       isActive
                         ? 'bg-[#064E3B] text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
@@ -3330,7 +3334,7 @@ export default function App() {
                     {PHONE_DISPLAY}
                   </a>
                 </li>
-                <li className="flex items-center gap-4">
+                <li className="flex flex-wrap items-center gap-x-4 gap-y-2">
                   <a
                     href={whatsappUrl}
                     target="_blank"
