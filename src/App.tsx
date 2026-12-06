@@ -7,8 +7,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Globe,
-  Mail,
-  MapPin,
   Menu,
   MessageCircle,
   Mountain,
@@ -135,12 +133,9 @@ interface TranslationDictionary {
     kicker: string;
     heading: string;
     subheading: string;
-    officeTitle: string;
-    officeAddress: string;
     hoursLabel: string;
     hoursValue: string;
     phoneLabel: string;
-    emailLabel: string;
     form: {
       nameLabel: string;
       namePlaceholder: string;
@@ -589,12 +584,9 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'دعنا نخطط لرحلتك القادمة إلى قيرغيزستان',
       subheading:
         'أرسل لنا تفاصيل رحلتك وسيتواصل معك مستشار السفر لدينا خلال ساعتين بخطة مقترحة وسعر واضح.',
-      officeTitle: 'المقر الرئيسي — بيشكك',
-      officeAddress: 'شارع تشوي 114، بيشكك 720001، جمهورية قيرغيزستان',
       hoursLabel: 'ساعات العمل',
       hoursValue: 'يومياً من 09:00 صباحاً حتى 09:00 مساءً (بتوقيت بيشكك)',
       phoneLabel: 'الهاتف والواتساب المباشر',
-      emailLabel: 'البريد الإلكتروني',
       form: {
         nameLabel: 'الاسم الكامل',
         namePlaceholder: 'مثال: عبد الله السبيعي',
@@ -1026,12 +1018,9 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'Request a Tailor-Made Kyrgyzstan Itinerary',
       subheading:
         'Share your preferred travel dates and group size. Our Bishkek travel concierge will reply within two hours with a custom proposal.',
-      officeTitle: 'Head Office — Bishkek',
-      officeAddress: '114 Chuy Avenue, Bishkek 720001, Kyrgyz Republic',
       hoursLabel: 'Concierge Hours',
       hoursValue: 'Daily 09:00 – 21:00 (Bishkek Time, GMT+6)',
       phoneLabel: 'Direct Phone & WhatsApp',
-      emailLabel: 'Email',
       form: {
         nameLabel: 'Full Name',
         namePlaceholder: 'e.g. Abdullah Al-Subaie',
@@ -1464,12 +1453,9 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'Запросите персональную программу по Кыргызстану',
       subheading:
         'Укажите желаемые даты и состав группы — наш специалист в Бишкеке подготовит детальное предложение в течение двух часов.',
-      officeTitle: 'Главный офис — Бишкек',
-      officeAddress: 'проспект Чуй, 114, Бишкек 720001, Кыргызская Республика',
       hoursLabel: 'Часы работы',
       hoursValue: 'Ежедневно с 09:00 до 21:00 (время Бишкека, GMT+6)',
       phoneLabel: 'Телефон и WhatsApp',
-      emailLabel: 'Электронная почта',
       form: {
         nameLabel: 'Ваше имя',
         namePlaceholder: 'Например: Тимур Ахметов',
@@ -3265,14 +3251,6 @@ export default function App() {
 
                 <div className="space-y-5 pt-6 border-t border-slate-200 text-sm">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <div className="font-semibold text-slate-900">{t.contact.officeTitle}</div>
-                      <div className="text-slate-600 mt-0.5">{t.contact.officeAddress}</div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
                     <Calendar
                       className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5"
                       aria-hidden="true"
@@ -3314,20 +3292,6 @@ export default function App() {
                           <span>Telegram</span>
                         </a>
                       </div>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
-                    <div>
-                      <div className="font-semibold text-slate-900">{t.contact.emailLabel}</div>
-                      <a
-                        href="mailto:concierge@nahrtravel.kg"
-                        dir="ltr"
-                        className="inline-block text-[#064E3B] font-semibold hover:underline mt-0.5"
-                      >
-                        concierge@nahrtravel.kg
-                      </a>
                     </div>
                   </div>
                 </div>
@@ -3418,7 +3382,6 @@ export default function App() {
                     <span>Telegram</span>
                   </a>
                 </li>
-                <li dir="ltr">concierge@nahrtravel.kg</li>
                 <li className="pt-2 flex items-center gap-2 text-xs text-emerald-100/75">
                   <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
                   <span>{t.hero.metrics[0].label}</span>
