@@ -13,6 +13,7 @@ import {
   MessageCircle,
   Mountain,
   Phone,
+  Send,
   ShieldCheck,
   X,
 } from 'lucide-react';
@@ -180,7 +181,10 @@ interface TranslationDictionary {
   };
 }
 
-const WHATSAPP_NUMBER = '996555123456';
+const PHONE_NUMBER = '996700433334';
+const PHONE_DISPLAY = '+996 700 433 334';
+const WHATSAPP_NUMBER = PHONE_NUMBER;
+const TELEGRAM_URL = `https://t.me/+${PHONE_NUMBER}`;
 const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
@@ -2819,6 +2823,16 @@ export default function App() {
                     <MessageCircle className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
                     <span>{t.hero.whatsappCta}</span>
                   </a>
+
+                  <a
+                    href={TELEGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg border border-white/45 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white text-sm sm:text-base font-semibold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                  >
+                    <Send className="w-4 h-4 text-[#D4AF37]" aria-hidden="true" />
+                    <span>Telegram</span>
+                  </a>
                 </div>
               </div>
             </div>
@@ -3206,14 +3220,32 @@ export default function App() {
                     <div>
                       <div className="font-semibold text-slate-900">{t.contact.phoneLabel}</div>
                       <a
-                        href={whatsappUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        href={`tel:+${PHONE_NUMBER}`}
                         dir="ltr"
                         className="inline-block text-[#064E3B] font-semibold hover:underline mt-0.5 tabular-nums"
                       >
-                        +996 555 123 456
+                        {PHONE_DISPLAY}
                       </a>
+                      <div className="flex flex-wrap items-center gap-2 mt-2">
+                        <a
+                          href={whatsappUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                        >
+                          <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                          <span>WhatsApp</span>
+                        </a>
+                        <a
+                          href={TELEGRAM_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                        >
+                          <Send className="w-4 h-4" aria-hidden="true" />
+                          <span>Telegram</span>
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -3294,7 +3326,29 @@ export default function App() {
               <h4 className="text-sm font-bold text-white mb-3">{t.footer.contactTitle}</h4>
               <ul className="space-y-2 text-sm">
                 <li dir="ltr" className="tabular-nums">
-                  +996 555 123 456
+                  <a href={`tel:+${PHONE_NUMBER}`} className="hover:text-[#D4AF37] transition-colors">
+                    {PHONE_DISPLAY}
+                  </a>
+                </li>
+                <li className="flex items-center gap-4">
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
+                  >
+                    <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                    <span>WhatsApp</span>
+                  </a>
+                  <a
+                    href={TELEGRAM_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 hover:text-[#D4AF37] transition-colors"
+                  >
+                    <Send className="w-4 h-4" aria-hidden="true" />
+                    <span>Telegram</span>
+                  </a>
                 </li>
                 <li dir="ltr">concierge@nahrtravel.kg</li>
                 <li className="pt-2 flex items-center gap-2 text-xs text-emerald-100/75">
