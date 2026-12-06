@@ -129,6 +129,24 @@ interface TranslationDictionary {
     pillars: PillarItem[];
     testimonialsHeading: string;
     testimonials: TestimonialItem[];
+    reviews: {
+      emptyTitle: string;
+      emptyBody: string;
+      formTitle: string;
+      nameLabel: string;
+      namePlaceholder: string;
+      originLabel: string;
+      originPlaceholder: string;
+      ratingLabel: string;
+      textLabel: string;
+      textPlaceholder: string;
+      submitCta: string;
+      whatsappIntro: string;
+      errorRequired: string;
+      successTitle: string;
+      successBody: string;
+      anotherCta: string;
+    };
   };
   contact: {
     kicker: string;
@@ -195,6 +213,16 @@ function TikTokIcon({ className }: { className?: string }) {
 // On Android, open the regular WhatsApp app (com.whatsapp) rather than
 // WhatsApp Business; if it is not installed, Chrome falls back to wa.me.
 // Other platforms get the standard wa.me link.
+// Phones open the WhatsApp app in place; desktop opens WhatsApp Web in a new tab.
+function openWhatsApp(url: string) {
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (isMobile) {
+    window.location.href = url;
+  } else {
+    window.open(url, '_blank', 'noopener,noreferrer');
+  }
+}
+
 function buildWhatsAppUrl(message: string): string {
   const text = encodeURIComponent(message);
   const waMe = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
@@ -236,7 +264,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       metrics: [
         { value: '100%', label: 'مطاعم وضيافة حلال معتمدة' },
         { value: '4×4', label: 'أسطول سيارات عائلية حديثة' },
-        { value: '4.9/5', label: 'تقييم العائلات الخليجية' },
       ],
     },
     destinations: {
@@ -571,22 +598,27 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
       ],
       testimonialsHeading: 'تجارب مسافرين وثقوا في النهر للسياحة',
-      testimonials: [
-        {
-          name: 'فهد القحطاني',
-          origin: 'الرياض، المملكة العربية السعودية',
-          trip: 'البرنامج الملكي للعائلات · 7 أيام',
-          quote:
-            'سافرت مع زوجتي وأطفالي الثلاثة في يوليو. التنظيم كان دقيقاً للغاية، السائق يتحدث العربية بطلاقة، وكل المطاعم المختارة كانت حلال ونظيفة تماماً.',
-        },
-        {
-          name: 'مريم المنصوري',
-          origin: 'دبي، الإمارات العربية المتحدة',
-          trip: 'الرحلة الكبرى · 9 أيام',
-          quote:
-            'أكواخ إيسيك كول والمروج الخضراء في وادي سوسامير فاقت توقعاتنا. وجود فريق محلي متاح على الواتساب منحنا شعوراً كاملاً بالأمان.',
-        },
-      ],
+      testimonials: [],
+      reviews: {
+        emptyTitle: 'لا توجد تقييمات بعد — كن أول من يشاركنا تجربته!',
+        emptyBody:
+          'هل سافرت مع النهر للسياحة؟ شاركنا تجربتك، فرأيك يساعد العائلات الأخرى على اختيار رحلتها.',
+        formTitle: 'أضف تقييمك',
+        nameLabel: 'الاسم',
+        namePlaceholder: 'مثال: أحمد',
+        originLabel: 'من أين أنت؟ (اختياري)',
+        originPlaceholder: 'مثال: دبي، الإمارات',
+        ratingLabel: 'التقييم',
+        textLabel: 'تقييمك',
+        textPlaceholder: 'ما الذي أعجبك في الرحلة؟',
+        submitCta: 'إرسال التقييم',
+        whatsappIntro: 'مرحباً النهر للسياحة، أود إضافة تقييم للموقع:',
+        errorRequired: 'يرجى إدخال الاسم والتقييم ونص المراجعة.',
+        successTitle: 'خطوة أخيرة: أرسل تقييمك عبر واتساب',
+        successBody:
+          'جهّزنا رسالة بتقييمك في واتساب. اضغط «إرسال» في واتساب، وسيظهر تقييمك على الموقع بعد المراجعة. شكراً لك!',
+        anotherCta: 'إضافة تقييم آخر',
+      },
     },
     contact: {
       kicker: 'صمم رحلتك الآن',
@@ -667,7 +699,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       metrics: [
         { value: '100%', label: 'Certified Halal Dining' },
         { value: '4×4', label: 'Private Mountain Fleet' },
-        { value: '4.9/5', label: 'GCC Family Rating' },
       ],
     },
     destinations: {
@@ -1001,23 +1032,28 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
             'Detailed itineraries with clear inclusions, zero hidden park fees, and direct WhatsApp coordination.',
         },
       ],
-      testimonialsHeading: 'Verified Stories from Recent Guests',
-      testimonials: [
-        {
-          name: 'Fahad Al-Qahtani',
-          origin: 'Riyadh, Saudi Arabia',
-          trip: 'Royal GCC Family Tour · 7 Days',
-          quote:
-            'Traveled with my wife and three children in July. Every transfer ran on time, our guide spoke fluent Arabic, and every restaurant was clean and strictly halal.',
-        },
-        {
-          name: 'Mariam Al-Mansoori',
-          origin: 'Dubai, United Arab Emirates',
-          trip: 'Grand Mountain Loop · 9 Days',
-          quote:
-            'The lakefront villas at Issyk-Kul and the green meadows of Suusamyr Valley exceeded expectations. Having local WhatsApp support gave our family complete peace of mind.',
-        },
-      ],
+      testimonialsHeading: 'Guest Reviews',
+      testimonials: [],
+      reviews: {
+        emptyTitle: 'No reviews yet — be the first!',
+        emptyBody:
+          'Travelled with Nahr Travel? Share your experience — your review helps other families choose their trip.',
+        formTitle: 'Leave a review',
+        nameLabel: 'Your Name',
+        namePlaceholder: 'e.g. Ahmed',
+        originLabel: 'Where are you from? (Optional)',
+        originPlaceholder: 'e.g. Dubai, UAE',
+        ratingLabel: 'Rating',
+        textLabel: 'Your Review',
+        textPlaceholder: 'What did you enjoy about the trip?',
+        submitCta: 'Send Review',
+        whatsappIntro: 'Hello Nahr Travel! I would like to leave a review for the website:',
+        errorRequired: 'Please enter your name, a rating and your review.',
+        successTitle: 'One last step: send it on WhatsApp',
+        successBody:
+          'We have prepared a WhatsApp message with your review. Tap “Send” in WhatsApp — once checked, your review will appear on the website. Thank you!',
+        anotherCta: 'Leave another review',
+      },
     },
     contact: {
       kicker: 'Plan Your Journey',
@@ -1099,7 +1135,6 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       metrics: [
         { value: '100%', label: 'Сертифицированное халяль-питание' },
         { value: '4×4', label: 'Премиальный горный автопарк' },
-        { value: '4.9/5', label: 'Оценка семейных гостей' },
       ],
     },
     destinations: {
@@ -1434,22 +1469,27 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
       ],
       testimonialsHeading: 'Отзывы наших путешественников',
-      testimonials: [
-        {
-          name: 'Фахад Аль-Кахтани',
-          origin: 'Эр-Рияд, Саудовская Аравия',
-          trip: 'Королевский семейный тур · 7 дней',
-          quote:
-            'Путешествовали с женой и тремя детьми в июле. Идеальная пунктуальность, гид свободно говорил по-арабски, а все рестораны были чистыми и строго халяльными.',
-        },
-        {
-          name: 'Мариам Аль-Мансури',
-          origin: 'Дубай, ОАЭ',
-          trip: 'Большой горный маршрут · 9 дней',
-          quote:
-            'Виллы на берегу Иссык-Куля и зелёные луга долины Суусамыр превзошли все ожидания. Поддержка команды в WhatsApp дарила полное спокойствие.',
-        },
-      ],
+      testimonials: [],
+      reviews: {
+        emptyTitle: 'Пока здесь нет отзывов — станьте первым!',
+        emptyBody:
+          'Путешествовали с Nahr Travel? Расскажите о поездке — ваш отзыв поможет другим семьям выбрать тур.',
+        formTitle: 'Оставьте отзыв',
+        nameLabel: 'Ваше имя',
+        namePlaceholder: 'Например: Тимур',
+        originLabel: 'Откуда вы (необязательно)',
+        originPlaceholder: 'Например: Дубай, ОАЭ',
+        ratingLabel: 'Оценка',
+        textLabel: 'Ваш отзыв',
+        textPlaceholder: 'Что понравилось в поездке?',
+        submitCta: 'Отправить отзыв',
+        whatsappIntro: 'Здравствуйте, Nahr Travel! Хочу оставить отзыв для сайта:',
+        errorRequired: 'Пожалуйста, укажите имя, оценку и текст отзыва.',
+        successTitle: 'Последний шаг: отправьте отзыв в WhatsApp',
+        successBody:
+          'Мы подготовили сообщение с вашим отзывом. Нажмите «Отправить» в WhatsApp — после проверки отзыв появится на сайте. Спасибо!',
+        anotherCta: 'Оставить ещё один отзыв',
+      },
     },
     contact: {
       kicker: 'Создайте свой маршрут',
@@ -1968,6 +2008,169 @@ interface InquiryFormProps {
   onSuccessReset?: () => void;
 }
 
+function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: boolean }) {
+  const r = t.whyUs.reviews;
+  const [name, setName] = useState('');
+  const [origin, setOrigin] = useState('');
+  const [rating, setRating] = useState(0);
+  const [text, setText] = useState('');
+  const [error, setError] = useState('');
+  const [sentUrl, setSentUrl] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !rating || !text.trim()) {
+      setError(r.errorRequired);
+      return;
+    }
+    const lines = [
+      r.whatsappIntro,
+      '',
+      `${r.ratingLabel}: ${'⭐'.repeat(rating)} (${rating}/5)`,
+      `${r.nameLabel}: ${name.trim()}`,
+    ];
+    if (origin.trim()) {
+      lines.push(`${r.originLabel.replace(/\s*\(.*\)\s*$/, '').replace(/[?؟]$/, '')}: ${origin.trim()}`);
+    }
+    lines.push(`${r.textLabel}: ${text.trim()}`);
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    setError('');
+    setSentUrl(url);
+    openWhatsApp(url);
+  };
+
+  const inputClass =
+    'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/15';
+
+  return (
+    <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-5 gap-8">
+      <div className="lg:col-span-2">
+        {!hasReviews && (
+          <p className="text-lg font-bold text-slate-900 mb-2">{r.emptyTitle}</p>
+        )}
+        <p className="text-sm text-slate-600 leading-relaxed">{r.emptyBody}</p>
+      </div>
+
+      <div className="lg:col-span-3">
+        {sentUrl ? (
+          <div className="bg-[#064E3B] text-white rounded-xl p-6 text-center">
+            <div className="w-11 h-11 rounded-full bg-[#D4AF37] text-[#042F24] flex items-center justify-center mx-auto mb-3">
+              <Check className="w-5 h-5" aria-hidden="true" />
+            </div>
+            <p className="text-lg font-bold mb-2">{r.successTitle}</p>
+            <p className="text-sm text-emerald-100/90 leading-relaxed max-w-md mx-auto mb-5">
+              {r.successBody}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+              <a
+                href={sentUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-emerald-50 text-[#064E3B] text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                {t.contact.form.openWhatsAppCta}
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setSentUrl('');
+                  setName('');
+                  setOrigin('');
+                  setRating(0);
+                  setText('');
+                }}
+                className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                {r.anotherCta}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <p className="text-base font-bold text-slate-900">{r.formTitle}</p>
+            {error && (
+              <div role="alert" className="text-sm text-red-700 bg-red-50 border border-red-200 rounded-lg px-3.5 py-2.5">
+                {error}
+              </div>
+            )}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label htmlFor="review-name" className="block text-sm font-medium text-slate-700 mb-1.5">
+                  {r.nameLabel}
+                </label>
+                <input
+                  id="review-name"
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder={r.namePlaceholder}
+                  className={inputClass}
+                />
+              </div>
+              <div>
+                <label htmlFor="review-origin" className="block text-sm font-medium text-slate-700 mb-1.5">
+                  {r.originLabel}
+                </label>
+                <input
+                  id="review-origin"
+                  type="text"
+                  value={origin}
+                  onChange={(e) => setOrigin(e.target.value)}
+                  placeholder={r.originPlaceholder}
+                  className={inputClass}
+                />
+              </div>
+            </div>
+            <div>
+              <span id="review-rating-label" className="block text-sm font-medium text-slate-700 mb-1.5">
+                {r.ratingLabel}
+              </span>
+              <div role="radiogroup" aria-labelledby="review-rating-label" className="flex gap-1">
+                {[1, 2, 3, 4, 5].map((n) => (
+                  <button
+                    key={n}
+                    type="button"
+                    role="radio"
+                    aria-checked={rating === n}
+                    aria-label={`${n}/5`}
+                    onClick={() => setRating(n)}
+                    className={`w-10 h-10 rounded-lg text-2xl leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                      n <= rating ? 'text-[#D4AF37]' : 'text-slate-300 hover:text-[#D4AF37]/60'
+                    }`}
+                  >
+                    ★
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <label htmlFor="review-text" className="block text-sm font-medium text-slate-700 mb-1.5">
+                {r.textLabel}
+              </label>
+              <textarea
+                id="review-text"
+                rows={4}
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                placeholder={r.textPlaceholder}
+                className={`${inputClass} resize-y`}
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            >
+              <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              {r.submitCta}
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function InquiryForm({
   t,
   preselectedTourType,
@@ -2054,14 +2257,7 @@ function InquiryForm({
     }
     const url = buildWhatsAppUrl(lines.join('\n'));
     setRequestUrl(url);
-
-    // Phones open the WhatsApp app in place; desktop opens WhatsApp Web in a new tab.
-    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-    if (isMobile) {
-      window.location.href = url;
-    } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
+    openWhatsApp(url);
 
     setError('');
     setSubmitted(true);
@@ -2863,7 +3059,7 @@ export default function App() {
           {/* Full-width Architectural Highlights Strip */}
           <div className="relative z-10 bg-[#042F24] border-t border-white/15">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
+              <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
                 {t.hero.metrics.map((metric) => (
                   <div
                     key={metric.label}
@@ -3177,7 +3373,8 @@ export default function App() {
               <h3 className="text-xl font-bold text-slate-900 mb-6">
                 {t.whyUs.testimonialsHeading}
               </h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+              {t.whyUs.testimonials.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-8">
                 {t.whyUs.testimonials.map((item) => (
                   <blockquote
                     key={item.name}
@@ -3189,12 +3386,14 @@ export default function App() {
                     <footer className="pt-4 border-t border-slate-100">
                       <div className="font-bold text-slate-900 text-sm">{item.name}</div>
                       <div className="text-xs text-slate-500 mt-0.5">
-                        {item.origin} · {item.trip}
+                        {[item.origin, item.trip].filter(Boolean).join(' · ')}
                       </div>
                     </footer>
                   </blockquote>
                 ))}
               </div>
+              )}
+              <ReviewForm t={t} hasReviews={t.whyUs.testimonials.length > 0} />
             </div>
           </div>
         </section>
