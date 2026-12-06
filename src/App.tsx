@@ -179,8 +179,8 @@ interface TranslationDictionary {
   };
 }
 
-const PHONE_NUMBER = '996700433334';
-const PHONE_DISPLAY = '+996 700 433 334';
+const PHONE_NUMBER = '996556123741';
+const PHONE_DISPLAY = '+996 556 123 741';
 const WHATSAPP_NUMBER = PHONE_NUMBER;
 const TELEGRAM_URL = `https://t.me/+${PHONE_NUMBER}`;
 const INSTAGRAM_URL = 'https://www.instagram.com/nahr_travel/';
