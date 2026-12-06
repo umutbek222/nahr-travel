@@ -185,6 +185,21 @@ const PHONE_NUMBER = '996700433334';
 const PHONE_DISPLAY = '+996 700 433 334';
 const WHATSAPP_NUMBER = PHONE_NUMBER;
 const TELEGRAM_URL = `https://t.me/+${PHONE_NUMBER}`;
+
+// On Android, open the regular WhatsApp app (com.whatsapp) rather than
+// WhatsApp Business; if it is not installed, Chrome falls back to wa.me.
+// Other platforms get the standard wa.me link.
+function buildWhatsAppUrl(message: string): string {
+  const text = encodeURIComponent(message);
+  const waMe = `https://wa.me/${WHATSAPP_NUMBER}?text=${text}`;
+  const isAndroid = typeof navigator !== 'undefined' && /Android/i.test(navigator.userAgent);
+  if (!isAndroid) return waMe;
+  return (
+    `intent://send/?phone=${WHATSAPP_NUMBER}&text=${text}` +
+    `#Intent;scheme=whatsapp;package=com.whatsapp;` +
+    `S.browser_fallback_url=${encodeURIComponent(waMe)};end`
+  );
+}
 const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
@@ -2628,9 +2643,7 @@ export default function App() {
     scrollToContact();
   };
 
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    t.hero.whatsappMessage
-  )}`;
+  const whatsappUrl = buildWhatsAppUrl(t.hero.whatsappMessage);
 
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
