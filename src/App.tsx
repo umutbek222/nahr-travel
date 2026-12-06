@@ -205,7 +205,7 @@ const DESTINATIONS_BACKDROP_IMAGE =
 const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   ar: {
     dir: 'rtl',
-    brand: 'Al-Nahr Tourism | النهر للسياحة',
+    brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'الرئيسية',
       destinations: 'الوجهات',
@@ -633,12 +633,12 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       tagline: 'شريككم الموثوق للسياحة الفاخرة والعائلية في جبال وبحيرات قيرغيزستان.',
       quickLinksTitle: 'روابط سريعة',
       contactTitle: 'معلومات التواصل',
-      rights: '© 2026 Al-Nahr Tourism | النهر للسياحة. جميع الحقوق محفوظة.',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. جميع الحقوق محفوظة.',
     },
   },
   en: {
     dir: 'ltr',
-    brand: 'Al-Nahr Tourism | النهر للسياحة',
+    brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'Home',
       destinations: 'Destinations',
@@ -657,7 +657,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       exploreCta: 'Explore Tours',
       whatsappCta: 'WhatsApp Us',
       whatsappMessage:
-        'Hello Al-Nahr Tourism, I would like to inquire about luxury tours in Kyrgyzstan.',
+        'Hello Nahr Travel, I would like to inquire about luxury tours in Kyrgyzstan.',
       metrics: [
         { value: '100%', label: 'Certified Halal Dining' },
         { value: '24/7', label: 'Multilingual Concierge' },
@@ -961,7 +961,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
     },
     whyUs: {
-      kicker: 'The Al-Nahr Standard',
+      kicker: 'The Nahr Standard',
       heading: 'Warm Hospitality Backed by Local Precision',
       subheading:
         'We bridge Gulf family expectations with deep Kyrgyz mountain expertise—delivering complete privacy, halal dining assurance, and dependable logistics.',
@@ -1054,7 +1054,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         successBody:
           'We have prepared a WhatsApp message with your request details. Tap “Send” in WhatsApp so it reaches your concierge, and we will reply shortly.',
         resetCta: 'Submit Another Request',
-        whatsappIntro: 'Hello Al-Nahr Tourism! I would like to book a tour:',
+        whatsappIntro: 'Hello Nahr Travel! I would like to book a tour:',
         openWhatsAppCta: 'Open WhatsApp',
       },
     },
@@ -1068,12 +1068,12 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Your trusted partner for luxury halal-friendly family and private travel across Kyrgyzstan.',
       quickLinksTitle: 'Explore',
       contactTitle: 'Reach Us',
-      rights: '© 2026 Al-Nahr Tourism | النهر للسياحة. All rights reserved.',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. All rights reserved.',
     },
   },
   ru: {
     dir: 'ltr',
-    brand: 'Al-Nahr Tourism | النهر للسياحة',
+    brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'Главная',
       destinations: 'Направления',
@@ -1092,7 +1092,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       exploreCta: 'Смотреть туры',
       whatsappCta: 'Написать в WhatsApp',
       whatsappMessage:
-        'Здравствуйте, Al-Nahr Tourism! Хотел бы узнать подробнее о турах по Кыргызстану.',
+        'Здравствуйте, Nahr Travel! Хотел бы узнать подробнее о турах по Кыргызстану.',
       metrics: [
         { value: '100%', label: 'Сертифицированное халяль-питание' },
         { value: '24/7', label: 'Персональный консьерж-сервис' },
@@ -1396,7 +1396,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
     },
     whyUs: {
-      kicker: 'Стандарты Al-Nahr Tourism',
+      kicker: 'Стандарты Nahr Travel',
       heading: 'Гостеприимство Востока и точность местного сервиса',
       subheading:
         'Мы объединяем высокие ожидания гостей из стран Залива и международных путешественников с безупречной логистикой в горах Кыргызстана.',
@@ -1489,7 +1489,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         successBody:
           'Мы подготовили сообщение с вашей заявкой в WhatsApp. Нажмите «Отправить» в WhatsApp, чтобы заявка дошла до менеджера, и мы скоро ответим.',
         resetCta: 'Отправить ещё одну заявку',
-        whatsappIntro: 'Здравствуйте, Al-Nahr Tourism! Хочу оставить заявку на тур:',
+        whatsappIntro: 'Здравствуйте, Nahr Travel! Хочу оставить заявку на тур:',
         openWhatsAppCta: 'Открыть WhatsApp',
       },
     },
@@ -1503,7 +1503,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         'Ваш надёжный партнёр по премиальному и халяль-дружелюбному туризму в Кыргызстане.',
       quickLinksTitle: 'Навигация',
       contactTitle: 'Контакты',
-      rights: '© 2026 Al-Nahr Tourism | النهر للسياحة. Все права защищены.',
+      rights: '© 2026 Nahr Travel | النهر للسياحة. Все права защищены.',
     },
   },
 };
