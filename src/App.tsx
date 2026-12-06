@@ -166,6 +166,8 @@ interface TranslationDictionary {
       successTitle: string;
       successBody: string;
       resetCta: string;
+      whatsappIntro: string;
+      openWhatsAppCta: string;
     };
   };
   modal: {
@@ -621,10 +623,12 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         errorRequired: 'يرجى إدخال الاسم الكامل وتحديد وسيلة التواصل.',
         errorContact: 'يرجى إدخال رقم واتساب أو بريد إلكتروني صحيح.',
         errorDates: 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
-        successTitle: 'تم استلام طلبك بنجاح',
+        successTitle: 'خطوة أخيرة: أرسل الطلب عبر واتساب',
         successBody:
-          'شكراً لتواصلك مع النهر للسياحة. سيقوم مستشار السفر المخصص لك بمراجعة التفاصيل والرد عليك قريباً.',
+          'جهّزنا رسالة بتفاصيل طلبك في واتساب. اضغط «إرسال» في واتساب ليصل الطلب إلى مستشار السفر، وسنرد عليك قريباً.',
         resetCta: 'إرسال طلب آخر',
+        whatsappIntro: 'مرحباً النهر للسياحة، أرغب في حجز رحلة:',
+        openWhatsAppCta: 'فتح واتساب',
       },
     },
     modal: {
@@ -1056,10 +1060,12 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         errorRequired: 'Please enter your full name and contact details.',
         errorContact: 'Please provide a valid WhatsApp number or email address.',
         errorDates: 'Departure date must be after the arrival date.',
-        successTitle: 'Booking Request Received',
+        successTitle: 'One last step: send it on WhatsApp',
         successBody:
-          'Thank you for choosing Nahr Travel. Your dedicated concierge will review your details and contact you shortly.',
+          'We have prepared a WhatsApp message with your request details. Tap “Send” in WhatsApp so it reaches your concierge, and we will reply shortly.',
         resetCta: 'Submit Another Request',
+        whatsappIntro: 'Hello Nahr Travel! I would like to book a tour:',
+        openWhatsAppCta: 'Open WhatsApp',
       },
     },
     modal: {
@@ -1492,10 +1498,12 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         errorRequired: 'Пожалуйста, укажите ваше имя и контакт для связи.',
         errorContact: 'Пожалуйста, введите корректный номер WhatsApp или email.',
         errorDates: 'Дата отъезда должна быть позже даты прилёта.',
-        successTitle: 'Заявка успешно отправлена',
+        successTitle: 'Последний шаг: отправьте заявку в WhatsApp',
         successBody:
-          'Благодарим за обращение в Nahr Travel. Ваш персональный менеджер свяжется с вами в ближайшее время.',
+          'Мы подготовили сообщение с вашей заявкой в WhatsApp. Нажмите «Отправить» в WhatsApp, чтобы заявка дошла до менеджера, и мы скоро ответим.',
         resetCta: 'Отправить ещё одну заявку',
+        whatsappIntro: 'Здравствуйте, Nahr Travel! Хочу оставить заявку на тур:',
+        openWhatsAppCta: 'Открыть WhatsApp',
       },
     },
     modal: {
@@ -2023,6 +2031,7 @@ function InquiryForm({
   const [notes, setNotes] = useState(selectedDestinationLabel || '');
   const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [requestUrl, setRequestUrl] = useState('');
 
   useEffect(() => {
     if (selectedDestinationLabel) {
@@ -2064,6 +2073,37 @@ function InquiryForm({
       return;
     }
 
+    const f = t.contact.form;
+    const nights = diffDaysIso(arrivalDate, departureDate);
+    const packageText = f.packageOptions.find((o) => o.id === packageTier)?.label ?? packageTier;
+    const tourText = f.tourTypeOptions.find((o) => o.id === tourType)?.label ?? tourType;
+    const lines = [
+      f.whatsappIntro,
+      '',
+      `${f.nameLabel}: ${trimmedName}`,
+      `${f.contactLabel}: ${trimmedContact}`,
+      `${f.arrivalDateLabel}: ${formatEnglishDisplay(arrivalDate)}`,
+      `${f.departureDateLabel}: ${formatEnglishDisplay(departureDate)} (${nights} ${f.nightsLabel})`,
+      `${f.packageLabel}: ${packageText}`,
+      `${f.selectionLabel}: ${tourText}`,
+      `${f.adultsLabel}: ${adults}`,
+      `${f.childrenLabel}: ${children}`,
+    ];
+    if (notes.trim()) {
+      const notesLabel = f.notesLabel.replace(/\s*\(.*\)\s*$/, '');
+      lines.push(`${notesLabel}: ${notes.trim()}`);
+    }
+    const url = buildWhatsAppUrl(lines.join('\n'));
+    setRequestUrl(url);
+
+    // Phones open the WhatsApp app in place; desktop opens WhatsApp Web in a new tab.
+    const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = url;
+    } else {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
     setError('');
     setSubmitted(true);
   };
@@ -2078,19 +2118,30 @@ function InquiryForm({
         <p className="text-sm text-emerald-100/90 leading-relaxed max-w-md mx-auto mb-6">
           {t.contact.form.successBody}
         </p>
-        <button
-          type="button"
-          onClick={() => {
-            setSubmitted(false);
-            setName('');
-            setContact('');
-            setNotes('');
-            if (onSuccessReset) onSuccessReset();
-          }}
-          className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
-        >
-          {t.contact.form.resetCta}
-        </button>
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a
+            href={requestUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-emerald-50 text-[#064E3B] text-sm font-semibold transition-colors whitespace-nowrap"
+          >
+            <MessageCircle className="w-4 h-4" aria-hidden="true" />
+            {t.contact.form.openWhatsAppCta}
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              setSubmitted(false);
+              setName('');
+              setContact('');
+              setNotes('');
+              if (onSuccessReset) onSuccessReset();
+            }}
+            className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
+          >
+            {t.contact.form.resetCta}
+          </button>
+        </div>
       </div>
     );
   }
