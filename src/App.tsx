@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -8,14 +8,24 @@ import {
   ChevronRight,
   Globe,
   Instagram,
+  Map as MapIcon,
+  MapPin,
   Menu,
   MessageCircle,
   Mountain,
+  MountainSnow,
   Phone,
   Send,
   ShieldCheck,
+  Snowflake,
+  ThermometerSun,
+  TreePine,
+  Waves,
   X,
 } from 'lucide-react';
+import { PLACES, PROGRAM_ROUTES, routeStops, stepLegs, totalKm } from './routes';
+
+const RouteMap = lazy(() => import('./RouteMap'));
 
 type Language = 'ar' | 'en' | 'ru';
 type TourTypeChoice = 'family' | 'private';
@@ -56,6 +66,17 @@ interface PackageItem {
   itinerary: ItineraryStep[];
 }
 
+type WinterIcon = 'ski' | 'springs' | 'forest' | 'lake';
+
+interface WinterTourItem {
+  id: string;
+  icon: WinterIcon;
+  title: string;
+  location: string;
+  description: string;
+  highlights: string[];
+}
+
 interface PillarItem {
   num: string;
   title: string;
@@ -75,6 +96,7 @@ interface TranslationDictionary {
   nav: {
     home: string;
     destinations: string;
+    winter: string;
     packages: string;
     whyUs: string;
     contact: string;
@@ -105,6 +127,17 @@ interface TranslationDictionary {
     selectedDestinationPrefix: string;
     items: DestinationItem[];
   };
+  winter: {
+    kicker: string;
+    heading: string;
+    subheading: string;
+    seasonLabel: string;
+    seasonValue: string;
+    cta: string;
+    whatsappMessage: string;
+    note: string;
+    items: WinterTourItem[];
+  };
   packages: {
     tiers: {
       kicker: string;
@@ -116,6 +149,19 @@ interface TranslationDictionary {
     heading: string;
     subheading: string;
     bookTourCta: string;
+    route: {
+      cta: string;
+      title: string;
+      overview: string;
+      daysLabel: string;
+      placesLabel: string;
+      kmUnit: string;
+      kmLabel: string;
+      mapLabel: string;
+      satelliteLabel: string;
+      note: string;
+      closeLabel: string;
+    };
     items: PackageItem[];
   };
   whyUs: {
@@ -239,6 +285,22 @@ const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
 
+const WINTER_ICONS: Record<WinterIcon, React.ComponentType<{ className?: string }>> = {
+  ski: MountainSnow,
+  springs: ThermometerSun,
+  forest: TreePine,
+  lake: Waves,
+};
+
+const WINTER_FLAKES = [
+  { top: '8%', left: '6%', size: 22, opacity: 0.18 },
+  { top: '18%', left: '88%', size: 30, opacity: 0.14 },
+  { top: '42%', left: '3%', size: 16, opacity: 0.12 },
+  { top: '12%', left: '52%', size: 14, opacity: 0.16 },
+  { top: '60%', left: '94%', size: 20, opacity: 0.12 },
+  { top: '30%', left: '72%', size: 12, opacity: 0.18 },
+];
+
 const TRANSLATIONS: Record<Language, TranslationDictionary> = {
   ar: {
     dir: 'rtl',
@@ -246,6 +308,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     nav: {
       home: 'الرئيسية',
       destinations: 'الوجهات',
+      winter: 'رحلات الشتاء',
       packages: 'البرامج السياحية',
       whyUs: 'لماذا نحن',
       contact: 'تواصل معنا',
@@ -432,6 +495,71 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
       ],
     },
+    winter: {
+      kicker: 'موسم الشتاء في قيرغيزستان',
+      heading: 'رحلات الشتاء',
+      subheading:
+        'جبال مكسوّة بالثلوج، تزلّج بين غابات التنوب، وينابيع حارة في الهواء الطلق. برامج شتوية خاصة للعائلات مع طعام حلال ومرشدين يتحدثون العربية.',
+      seasonLabel: 'الموسم',
+      seasonValue: 'ديسمبر – مارس',
+      cta: 'اسأل عن البرنامج والسعر',
+      whatsappMessage: 'السلام عليكم، Nahr Travel! أرغب في معرفة تفاصيل رحلة الشتاء:',
+      note: 'نُعدّ مدة الرحلة والبرنامج حسب رغبتكم وعدد أفراد العائلة.',
+      items: [
+        {
+          id: 'karakol-ski',
+          icon: 'ski',
+          title: 'التزلّج في كاراكول',
+          location: 'منتجع كاراكول للتزلّج · جبال تيان شان',
+          description:
+            'أشهر منتجع للتزلّج في قيرغيزستان: منحدرات بين غابات التنوب وثلج ناعم ومناظر على جبال تيان شان.',
+          highlights: [
+            'منحدرات للمبتدئين والمحترفين',
+            'دروس مع مدرّب للكبار والأطفال',
+            'تأجير المعدّات والملابس الشتوية',
+          ],
+        },
+        {
+          id: 'hot-springs',
+          icon: 'springs',
+          title: 'الينابيع الحارة بين الثلوج',
+          location: 'آك-سو · منطقة إيسيك-كول',
+          description:
+            'استرخاء في المياه الحرارية الدافئة في الهواء الطلق وحولك الجبال المغطاة بالثلوج.',
+          highlights: [
+            'مسابح حرارية في الهواء الطلق',
+            'إقامة دافئة ومريحة',
+            'مناسبة لجميع أفراد العائلة',
+          ],
+        },
+        {
+          id: 'ala-archa-winter',
+          icon: 'forest',
+          title: 'آلا-أرتشا الشتوية',
+          location: 'قرب بيشكيك · وادي آلا-أرتشا',
+          description:
+            'رحلة يومية من بيشكيك إلى وادٍ مغطّى بالثلوج: نزهات بين أشجار التنوب ولعب في الثلج للأطفال.',
+          highlights: [
+            'على بُعد نحو ساعة من بيشكيك',
+            'نزهات سهلة في الثلج',
+            'ركوب الزلاجات للأطفال',
+          ],
+        },
+        {
+          id: 'issyk-kul-winter',
+          icon: 'lake',
+          title: 'إيسيك-كول في الشتاء',
+          location: 'شاطئ إيسيك-كول',
+          description:
+            'بحيرة جبلية لا تتجمّد في الشتاء، تحيط بها قمم ثلجية. هدوء ومنتجعات مع سبا ومناظر خلّابة.',
+          highlights: [
+            'مناظر القمم الثلجية فوق البحيرة',
+            'منتجعات مع سبا ومسابح دافئة',
+            'تصوير وجولات هادئة',
+          ],
+        },
+      ],
+    },
     packages: {
       tiers: {
         kicker: 'فئات الباقات الفندقية',
@@ -474,6 +602,19 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subheading:
         'برامج مرنة مصممة للعائلات والأفراد شاملة المواصلات الخاصة، السكن الفاخر، والوجبات الحلال. تواصل معنا لتفصيل جدولك اليومي.',
       bookTourCta: 'طلب تفاصيل البرنامج',
+      route: {
+        cta: 'المسار على الخريطة',
+        title: 'المسار والبرنامج يومًا بيوم',
+        overview: 'نظرة عامة',
+        daysLabel: 'أيام',
+        placesLabel: 'أماكن',
+        kmUnit: 'كم',
+        kmLabel: 'كم على الطريق',
+        mapLabel: 'خريطة',
+        satelliteLabel: 'قمر صناعي',
+        note: 'اختر يومًا لترى أماكنه على الخريطة. خطوط المسار والمسافات تقريبية.',
+        closeLabel: 'إغلاق الخريطة',
+      },
       items: [
         {
           id: 'program-5d',
@@ -680,6 +821,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     nav: {
       home: 'Home',
       destinations: 'Destinations',
+      winter: 'Winter Tours',
       packages: 'Packages',
       whyUs: 'Why Us',
       contact: 'Contact',
@@ -867,6 +1009,71 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
       ],
     },
+    winter: {
+      kicker: 'Winter season in Kyrgyzstan',
+      heading: 'Winter Tours',
+      subheading:
+        'Snow-covered mountains, skiing among spruce forests and open-air hot springs. Private winter programs for families with halal dining and Arabic-speaking guides.',
+      seasonLabel: 'Season',
+      seasonValue: 'December – March',
+      cta: 'Ask about program & price',
+      whatsappMessage: 'Hello, Nahr Travel! I would like details about the winter tour:',
+      note: 'We tailor the length and program of each trip to your wishes and family size.',
+      items: [
+        {
+          id: 'karakol-ski',
+          icon: 'ski',
+          title: 'Skiing in Karakol',
+          location: 'Karakol Ski Resort · Tian Shan',
+          description:
+            "Kyrgyzstan's best-known ski resort: slopes through spruce forest, soft powder and views over the Tian Shan peaks.",
+          highlights: [
+            'Slopes for beginners and experienced skiers',
+            'Lessons with an instructor for adults and kids',
+            'Equipment and winter clothing rental',
+          ],
+        },
+        {
+          id: 'hot-springs',
+          icon: 'springs',
+          title: 'Hot Springs in the Snow',
+          location: 'Ak-Suu · Issyk-Kul region',
+          description:
+            'Relax in warm open-air thermal pools surrounded by snow-covered mountains.',
+          highlights: [
+            'Open-air thermal pools',
+            'Warm, comfortable stays',
+            'Suitable for the whole family',
+          ],
+        },
+        {
+          id: 'ala-archa-winter',
+          icon: 'forest',
+          title: 'Winter Ala-Archa',
+          location: 'Near Bishkek · Ala-Archa gorge',
+          description:
+            'A day trip from Bishkek to a snowy gorge: walks among spruce trees and snow play for the kids.',
+          highlights: [
+            'About an hour from Bishkek',
+            'Easy walks in the snow',
+            'Sledding for children',
+          ],
+        },
+        {
+          id: 'issyk-kul-winter',
+          icon: 'lake',
+          title: 'Issyk-Kul in Winter',
+          location: 'Issyk-Kul shore',
+          description:
+            'A mountain lake that does not freeze in winter, framed by snowy peaks. Quiet resorts with spa and stunning views.',
+          highlights: [
+            'Snowy peaks above the lake',
+            'Resorts with spa and warm pools',
+            'Photo walks and calm excursions',
+          ],
+        },
+      ],
+    },
     packages: {
       tiers: {
         kicker: 'Tour Package Tiers',
@@ -909,6 +1116,19 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subheading:
         'Flexible private and family itineraries including dedicated 4×4 transport, luxury accommodation, and halal dining. Contact us for a bespoke day-by-day plan.',
       bookTourCta: 'Request Program Details',
+      route: {
+        cta: 'Route on the map',
+        title: 'Route & day-by-day program',
+        overview: 'Overview',
+        daysLabel: 'days',
+        placesLabel: 'places',
+        kmUnit: 'km',
+        kmLabel: 'km on the road',
+        mapLabel: 'Map',
+        satelliteLabel: 'Satellite',
+        note: 'Pick a day to see its places on the map. Route lines and distances are approximate.',
+        closeLabel: 'Close map',
+      },
       items: [
         {
           id: 'program-5d',
@@ -1116,6 +1336,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     nav: {
       home: 'Главная',
       destinations: 'Направления',
+      winter: 'Зимние туры',
       packages: 'Туры',
       whyUs: 'О нас',
       contact: 'Контакты',
@@ -1303,6 +1524,71 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         },
       ],
     },
+    winter: {
+      kicker: 'Зимний сезон в Кыргызстане',
+      heading: 'Зимние туры',
+      subheading:
+        'Заснеженные горы, катание на лыжах среди еловых лесов и горячие источники под открытым небом. Индивидуальные зимние программы для семей с халяль-питанием и гидами со знанием арабского.',
+      seasonLabel: 'Сезон',
+      seasonValue: 'Декабрь – март',
+      cta: 'Узнать программу и цену',
+      whatsappMessage: 'Здравствуйте, Nahr Travel! Хочу узнать подробнее о зимнем туре:',
+      note: 'Длительность и программу поездки подбираем под ваши пожелания и состав семьи.',
+      items: [
+        {
+          id: 'karakol-ski',
+          icon: 'ski',
+          title: 'Лыжи в Караколе',
+          location: 'Горнолыжная база Каракол · Тянь-Шань',
+          description:
+            'Самый известный горнолыжный курорт Кыргызстана: трассы среди еловых лесов, мягкий снег и виды на вершины Тянь-Шаня.',
+          highlights: [
+            'Трассы для новичков и опытных',
+            'Занятия с инструктором для взрослых и детей',
+            'Прокат снаряжения и зимней одежды',
+          ],
+        },
+        {
+          id: 'hot-springs',
+          icon: 'springs',
+          title: 'Горячие источники среди снегов',
+          location: 'Ак-Суу · Иссык-Кульская область',
+          description:
+            'Отдых в тёплых термальных бассейнах под открытым небом в окружении заснеженных гор.',
+          highlights: [
+            'Термальные бассейны под открытым небом',
+            'Тёплое и уютное размещение',
+            'Подходит для всей семьи',
+          ],
+        },
+        {
+          id: 'ala-archa-winter',
+          icon: 'forest',
+          title: 'Зимняя Ала-Арча',
+          location: 'Рядом с Бишкеком · ущелье Ала-Арча',
+          description:
+            'Поездка на день из Бишкека в заснеженное ущелье: прогулки среди елей и игры в снегу для детей.',
+          highlights: [
+            'Около часа езды от Бишкека',
+            'Лёгкие прогулки по снегу',
+            'Катание на санках для детей',
+          ],
+        },
+        {
+          id: 'issyk-kul-winter',
+          icon: 'lake',
+          title: 'Иссык-Куль зимой',
+          location: 'Побережье Иссык-Куля',
+          description:
+            'Горное озеро, которое не замерзает зимой, в окружении снежных вершин. Тихие курорты со спа и потрясающими видами.',
+          highlights: [
+            'Снежные вершины над озером',
+            'Курорты со спа и тёплыми бассейнами',
+            'Фотопрогулки и спокойные экскурсии',
+          ],
+        },
+      ],
+    },
     packages: {
       tiers: {
         kicker: 'Категории турпакетов',
@@ -1345,6 +1631,19 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       subheading:
         'Продуманные семейные и индивидуальные программы с личным транспортом 4×4, отелями высокого класса и халяль-сервисом. Оставьте заявку для расчёта вашего маршрута.',
       bookTourCta: 'Запросить детали тура',
+      route: {
+        cta: 'Маршрут на карте',
+        title: 'Маршрут и программа по дням',
+        overview: 'Обзор',
+        daysLabel: 'дней',
+        placesLabel: 'мест',
+        kmUnit: 'км',
+        kmLabel: 'км в пути',
+        mapLabel: 'Карта',
+        satelliteLabel: 'Спутник',
+        note: 'Выберите день, чтобы увидеть его места на карте. Линии маршрута и расстояния примерные.',
+        closeLabel: 'Закрыть карту',
+      },
       items: [
         {
           id: 'program-5d',
@@ -2806,6 +3105,8 @@ export default function App() {
   const [activeModalDestId, setActiveModalDestId] = useState<string | null>(null);
   const [selectedTourType, setSelectedTourType] = useState<TourTypeChoice>('family');
   const [selectedPackageTier, setSelectedPackageTier] = useState<PackageTierChoice>('4-star');
+  const [routeProgramId, setRouteProgramId] = useState<string | null>(null);
+  const [routeStep, setRouteStep] = useState<number | null>(null);
 
   const t = TRANSLATIONS[lang];
   const isRtl = t.dir === 'rtl';
@@ -2825,6 +3126,7 @@ export default function App() {
         setBookingModalOpen(false);
         setActiveModalDestId(null);
         setMobileMenuOpen(false);
+        setRouteProgramId(null);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -2850,6 +3152,31 @@ export default function App() {
   };
 
   const whatsappUrl = buildWhatsAppUrl(t.hero.whatsappMessage);
+
+  const routeProgram = routeProgramId
+    ? t.packages.items.find((p) => p.id === routeProgramId) ?? null
+    : null;
+  const routeAllStops = useMemo(
+    () => (routeProgramId ? routeStops(routeProgramId) : []),
+    [routeProgramId],
+  );
+  const routeUniqueStops = useMemo(() => Array.from(new Set(routeAllStops)), [routeAllStops]);
+  const routeLegs = useMemo(() => (routeProgramId ? stepLegs(routeProgramId) : []), [routeProgramId]);
+  const routeActiveLegs = useMemo(
+    () => (routeStep !== null ? routeLegs[routeStep] ?? [] : []),
+    [routeLegs, routeStep],
+  );
+  const routeActiveStops = useMemo(
+    () =>
+      routeProgramId && routeStep !== null
+        ? PROGRAM_ROUTES[routeProgramId]?.[routeStep] ?? null
+        : null,
+    [routeProgramId, routeStep],
+  );
+  const openRoute = (id: string) => {
+    setRouteProgramId(id);
+    setRouteStep(null);
+  };
 
   const DirectionalArrow = isRtl ? ArrowLeft : ArrowRight;
 
@@ -2881,6 +3208,7 @@ export default function App() {
             {[
               { href: '#home', label: t.nav.home },
               { href: '#destinations', label: t.nav.destinations },
+              { href: '#winter', label: t.nav.winter },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -2954,6 +3282,7 @@ export default function App() {
             {[
               { href: '#home', label: t.nav.home },
               { href: '#destinations', label: t.nav.destinations },
+              { href: '#winter', label: t.nav.winter },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -3147,6 +3476,105 @@ export default function App() {
           </div>
         </section>
 
+        {/* Winter Tours */}
+        <section
+          id="winter"
+          className="relative isolate overflow-hidden py-20 lg:py-24 bg-gradient-to-b from-[#0B2536] via-[#0E3447] to-[#042F24] text-white"
+        >
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(186,230,253,0.18),transparent_70%)]" />
+            {WINTER_FLAKES.map((f, i) => (
+              <Snowflake
+                key={i}
+                className="absolute text-sky-100"
+                style={{ top: f.top, left: f.left, width: f.size, height: f.size, opacity: f.opacity }}
+              />
+            ))}
+            <svg
+              viewBox="0 0 1440 220"
+              preserveAspectRatio="none"
+              className="absolute bottom-0 inset-x-0 w-full h-40 sm:h-56"
+            >
+              <path
+                d="M0 220 L0 150 L140 80 L230 130 L360 40 L470 120 L560 90 L700 20 L820 110 L930 70 L1060 140 L1180 60 L1300 120 L1440 70 L1440 220 Z"
+                fill="#0A3B33"
+                opacity="0.55"
+              />
+              <path
+                d="M0 220 L0 185 L180 140 L320 175 L480 130 L640 170 L800 135 L980 175 L1140 140 L1300 172 L1440 150 L1440 220 Z"
+                fill="#042F24"
+              />
+            </svg>
+          </div>
+
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+              <div className="max-w-2xl">
+                <p className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200 mb-2">
+                  <Snowflake className="w-4 h-4" aria-hidden="true" />
+                  {t.winter.kicker}
+                </p>
+                <h2
+                  style={{ textWrap: 'balance' }}
+                  className="text-3xl sm:text-4xl font-bold tracking-tight mb-3"
+                >
+                  {t.winter.heading}
+                </h2>
+                <p className="text-base text-sky-100/85 leading-relaxed">{t.winter.subheading}</p>
+              </div>
+              <div className="inline-flex items-center gap-3 self-start lg:self-auto rounded-xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur-sm">
+                <Calendar className="w-5 h-5 text-[#D4AF37]" aria-hidden="true" />
+                <div className="leading-tight">
+                  <p className="text-xs text-sky-100/70">{t.winter.seasonLabel}</p>
+                  <p className="text-sm font-bold">{t.winter.seasonValue}</p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+              {t.winter.items.map((item) => {
+                const Icon = WINTER_ICONS[item.icon];
+                return (
+                  <article
+                    key={item.id}
+                    className="group rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-sm p-6 flex flex-col transition-colors hover:bg-white/[0.11] hover:border-[#D4AF37]/50"
+                  >
+                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-100 to-white text-[#0B2536] flex items-center justify-center mb-5 shadow-lg shadow-sky-950/30">
+                      <Icon className="w-6 h-6" aria-hidden="true" />
+                    </div>
+                    <h3 className="text-xl font-bold mb-1">{item.title}</h3>
+                    <p className="text-xs font-medium text-[#D4AF37] mb-3">{item.location}</p>
+                    <p className="text-sm text-sky-50/85 leading-relaxed pb-5 mb-5 border-b border-white/10">
+                      {item.description}
+                    </p>
+                    <ul className="space-y-2.5 mb-6 flex-1">
+                      {item.highlights.map((h) => (
+                        <li key={h} className="flex items-start gap-2.5 text-sm text-sky-50/90 leading-relaxed">
+                          <Check className="w-4 h-4 shrink-0 mt-0.5 text-sky-300" aria-hidden="true" />
+                          <span>{h}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <a
+                      href={buildWhatsAppUrl(`${t.winter.whatsappMessage} ${item.title}`)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openWhatsApp(buildWhatsAppUrl(`${t.winter.whatsappMessage} ${item.title}`));
+                      }}
+                      className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>{t.winter.cta}</span>
+                    </a>
+                  </article>
+                );
+              })}
+            </div>
+
+            <p className="relative mt-10 text-center text-sm text-sky-100/75">{t.winter.note}</p>
+          </div>
+        </section>
+
         {/* Tour Packages (4-Star & 5-Star) & Tour Programs (5 to 10 Days) — No Prices */}
         <section id="packages" className="py-20 lg:py-24 bg-white border-t border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -3291,13 +3719,25 @@ export default function App() {
                     </ul>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={scrollToContact}
-                    className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
-                  >
-                    {t.packages.bookTourCta}
-                  </button>
+                  <div className="space-y-2.5">
+                    {PROGRAM_ROUTES[pkg.id] && (
+                      <button
+                        type="button"
+                        onClick={() => openRoute(pkg.id)}
+                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg border border-[#064E3B]/25 bg-white hover:bg-[#064E3B] hover:text-white text-[#064E3B] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                      >
+                        <MapIcon className="w-4 h-4" aria-hidden="true" />
+                        <span>{t.packages.route.cta}</span>
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={scrollToContact}
+                      className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                    >
+                      {t.packages.bookTourCta}
+                    </button>
+                  </div>
                 </article>
               ))}
             </div>
@@ -3510,6 +3950,11 @@ export default function App() {
                   </a>
                 </li>
                 <li>
+                  <a href="#winter" className="hover:text-[#D4AF37] transition-colors">
+                    {t.nav.winter}
+                  </a>
+                </li>
+                <li>
                   <a href="#packages" className="hover:text-[#D4AF37] transition-colors">
                     {t.nav.packages}
                   </a>
@@ -3700,6 +4145,177 @@ export default function App() {
                     selectedDestinationLabel={`${t.destinations.selectedDestinationPrefix}: ${activeModalDest.title}`}
                     onSuccessReset={() => setActiveModalDestId(null)}
                   />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Route Map Modal */}
+      {routeProgram && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="route-modal-title"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setRouteProgramId(null);
+          }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/65 backdrop-blur-sm"
+        >
+          <div className="relative w-full max-w-6xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
+            <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F9FAFB]">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-[#064E3B] truncate">{t.packages.route.title}</p>
+                <h3 id="route-modal-title" className="text-lg sm:text-2xl font-bold text-slate-900 truncate">
+                  {routeProgram.title}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setRouteProgramId(null)}
+                aria-label={t.packages.route.closeLabel}
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="overflow-y-auto lg:overflow-hidden flex-1 min-h-0">
+              <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[min(640px,calc(94vh-80px))]">
+                {/* Program column */}
+                <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col min-h-0 border-t lg:border-t-0 lg:border-e border-slate-200">
+                  <div className="bg-[#042F24] text-white px-5 sm:px-6 py-5">
+                    <p className="text-[11px] font-semibold tracking-wider text-[#D4AF37] mb-3">
+                      {routeProgram.subtitle}
+                    </p>
+                    <div className="flex gap-8">
+                      <div>
+                        <p className="text-2xl font-bold tabular-nums">{routeProgram.durationBadge.replace(/\D+/g, '') || '–'}</p>
+                        <p className="text-xs text-emerald-100/75">{t.packages.route.daysLabel}</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold tabular-nums">{routeUniqueStops.length}</p>
+                        <p className="text-xs text-emerald-100/75">{t.packages.route.placesLabel}</p>
+                      </div>
+                      <div>
+                        <p className="text-2xl font-bold tabular-nums">
+                          ≈{totalKm(routeProgram.id).toLocaleString('en-US')}
+                        </p>
+                        <p className="text-xs text-emerald-100/75">{t.packages.route.kmLabel}</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="flex gap-2 overflow-x-auto px-5 sm:px-6 py-3 border-b border-slate-200 [scrollbar-width:thin]">
+                    {[{ label: t.packages.route.overview, idx: null as number | null }]
+                      .concat(routeProgram.itinerary.map((step, i) => ({ label: step.day, idx: i })))
+                      .map((tab) => {
+                        const active = routeStep === tab.idx;
+                        return (
+                          <button
+                            key={tab.label}
+                            type="button"
+                            onClick={() => setRouteStep(tab.idx)}
+                            className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
+                              active
+                                ? 'bg-[#D4AF37] border-[#D4AF37] text-[#042F24]'
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-[#064E3B]'
+                            }`}
+                          >
+                            {tab.label}
+                          </button>
+                        );
+                      })}
+                  </div>
+
+                  <div className="lg:overflow-y-auto flex-1 min-h-0 px-5 sm:px-6 py-4">
+                    <p className="text-xs text-slate-500 mb-4">{t.packages.route.note}</p>
+                    <ol className="space-y-2">
+                      {routeProgram.itinerary.map((step, i) => {
+                        const active = routeStep === i;
+                        const places = PROGRAM_ROUTES[routeProgram.id]?.[i] ?? [];
+                        return (
+                          <li key={step.day}>
+                            <button
+                              type="button"
+                              onClick={() => setRouteStep(active ? null : i)}
+                              className={`w-full text-start rounded-xl border p-3.5 transition-colors ${
+                                active
+                                  ? 'border-[#D4AF37] bg-[#FBF6E6]'
+                                  : 'border-slate-200 bg-white hover:border-[#064E3B]/40'
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-3 mb-1">
+                                <p className="text-xs font-bold text-[#064E3B]">{step.day}</p>
+                                {(routeLegs[i]?.length ?? 0) > 0 && (
+                                  <p className="text-xs font-semibold text-slate-500 tabular-nums whitespace-nowrap">
+                                    ≈{routeLegs[i].reduce((sum, l) => sum + l.km, 0)} {t.packages.route.kmUnit}
+                                  </p>
+                                )}
+                              </div>
+                              <p className="text-sm text-slate-700 leading-relaxed mb-2">{step.plan}</p>
+                              {(routeLegs[i]?.length ?? 0) > 0 && (
+                                <ul className="mb-2 space-y-0.5">
+                                  {routeLegs[i].map((leg) => (
+                                    <li
+                                      key={`${leg.from}-${leg.to}`}
+                                      className="flex items-center justify-between gap-3 text-[11px] text-slate-500"
+                                    >
+                                      <span>
+                                        {PLACES[leg.from].name[lang]} {isRtl ? '←' : '→'} {PLACES[leg.to].name[lang]}
+                                      </span>
+                                      <span className="tabular-nums whitespace-nowrap font-semibold">
+                                        ≈{leg.km} {t.packages.route.kmUnit}
+                                      </span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              )}
+                              <div className="flex flex-wrap gap-1.5">
+                                {places.map((pid) => (
+                                  <span
+                                    key={pid}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
+                                  >
+                                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#064E3B] text-white text-[10px] font-bold tabular-nums">
+                                      {routeUniqueStops.indexOf(pid) + 1}
+                                    </span>
+                                    {PLACES[pid].name[lang]}
+                                  </span>
+                                ))}
+                              </div>
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ol>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRouteProgramId(null);
+                        scrollToContact();
+                      }}
+                      className="mt-5 w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                    >
+                      {t.packages.bookTourCta}
+                    </button>
+                  </div>
+                </div>
+
+                {/* Map column */}
+                <div className="order-1 lg:order-2 lg:col-span-7 h-72 sm:h-96 lg:h-full bg-[#E5E7EB]">
+                  <Suspense fallback={<div className="w-full h-full animate-pulse bg-slate-200" />}>
+                    <RouteMap
+                      stops={routeAllStops}
+                      activeStops={routeActiveStops}
+                      activeLegs={routeActiveLegs}
+                      kmUnit={t.packages.route.kmUnit}
+                      lang={lang}
+                      mapLabel={t.packages.route.mapLabel}
+                      satelliteLabel={t.packages.route.satelliteLabel}
+                    />
+                  </Suspense>
                 </div>
               </div>
             </div>

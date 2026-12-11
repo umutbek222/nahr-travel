@@ -1,0 +1,202 @@
+// Coordinates and route data for the day-by-day program maps.
+// Lines between points are approximate (they follow the main roads only roughly).
+
+export type PlaceId =
+  | 'manas'
+  | 'bishkek'
+  | 'alaArcha'
+  | 'burana'
+  | 'chonKemin'
+  | 'cholponAta'
+  | 'karakol'
+  | 'jetiOguz'
+  | 'barskoon'
+  | 'suusamyr';
+
+type Lang = 'ar' | 'en' | 'ru';
+
+export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<Lang, string> }> = {
+  manas: {
+    lat: 43.0613,
+    lng: 74.4776,
+    name: { ar: 'مطار ماناس', en: 'Manas Airport', ru: 'Аэропорт Манас' },
+  },
+  bishkek: {
+    lat: 42.8746,
+    lng: 74.5698,
+    name: { ar: 'بيشكيك', en: 'Bishkek', ru: 'Бишкек' },
+  },
+  alaArcha: {
+    lat: 42.6417,
+    lng: 74.4895,
+    name: { ar: 'حديقة آلا-أرتشا الوطنية', en: 'Ala-Archa National Park', ru: 'Нацпарк Ала-Арча' },
+  },
+  burana: {
+    lat: 42.7463,
+    lng: 75.25,
+    name: { ar: 'برج بورانا', en: 'Burana Tower', ru: 'Башня Бурана' },
+  },
+  chonKemin: {
+    lat: 42.73,
+    lng: 76.0,
+    name: { ar: 'وادي تشون-كيمين', en: 'Chon-Kemin Valley', ru: 'Долина Чон-Кемин' },
+  },
+  cholponAta: {
+    lat: 42.649,
+    lng: 77.083,
+    name: { ar: 'إيسيك-كول (تشولبون-آتا)', en: 'Issyk-Kul (Cholpon-Ata)', ru: 'Иссык-Куль (Чолпон-Ата)' },
+  },
+  karakol: {
+    lat: 42.4907,
+    lng: 78.3936,
+    name: { ar: 'كاراكول', en: 'Karakol', ru: 'Каракол' },
+  },
+  jetiOguz: {
+    lat: 42.336,
+    lng: 78.229,
+    name: { ar: 'صخور جيتي-أوغوز', en: 'Jeti-Oguz Rocks', ru: 'Скалы Джеты-Огуз' },
+  },
+  barskoon: {
+    lat: 42.06,
+    lng: 77.61,
+    name: { ar: 'شلالات بارسكون', en: 'Barskoon Waterfalls', ru: 'Водопады Барскоон' },
+  },
+  suusamyr: {
+    lat: 42.18,
+    lng: 73.95,
+    name: { ar: 'وادي سوسامير', en: 'Suusamyr Valley', ru: 'Долина Суусамыр' },
+  },
+};
+
+// For each program, the places visited in each itinerary step (same order as the steps).
+export const PROGRAM_ROUTES: Record<string, PlaceId[][]> = {
+  'program-5d': [['manas', 'bishkek'], ['alaArcha'], ['chonKemin'], ['bishkek', 'manas']],
+  'program-6d': [['manas', 'bishkek'], ['alaArcha'], ['cholponAta'], ['bishkek', 'manas']],
+  'program-7d': [['bishkek', 'alaArcha'], ['cholponAta'], ['jetiOguz', 'barskoon'], ['bishkek', 'manas']],
+  'program-8d': [
+    ['bishkek', 'alaArcha', 'burana'],
+    ['cholponAta'],
+    ['karakol', 'jetiOguz', 'barskoon'],
+    ['chonKemin', 'bishkek', 'manas'],
+  ],
+  'program-9d': [['manas', 'bishkek', 'alaArcha'], ['cholponAta', 'karakol'], ['suusamyr'], ['bishkek', 'manas']],
+  'program-10d': [
+    ['manas', 'bishkek', 'alaArcha', 'burana'],
+    ['cholponAta', 'karakol', 'jetiOguz'],
+    ['suusamyr'],
+    ['bishkek', 'manas'],
+  ],
+};
+
+type LatLng = [number, number];
+
+// Rough road waypoints so the line does not cut straight across mountain ranges.
+const BALYKCHY: LatLng = [42.46, 76.18];
+const KARA_BALTA: LatLng = [42.81, 73.85];
+const TYUP: LatLng = [42.73, 78.37];
+
+const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin'];
+const ISSYK: PlaceId[] = ['cholponAta', 'karakol', 'jetiOguz', 'barskoon'];
+
+const CHOLPON_ATA: LatLng = [42.649, 77.083];
+const EAST: PlaceId[] = ['karakol', 'jetiOguz'];
+
+function via(a: PlaceId, b: PlaceId): LatLng[] {
+  const raw = viaRaw(a, b);
+  // From the east end of the lake, go west along the north shore, not across the water.
+  if (raw[0] === BALYKCHY && EAST.includes(a)) return [TYUP, CHOLPON_ATA, ...raw];
+  if (raw[raw.length - 1] === BALYKCHY && EAST.includes(b)) return [...raw, CHOLPON_ATA, TYUP];
+  return raw;
+}
+
+function viaRaw(a: PlaceId, b: PlaceId): LatLng[] {
+  const pts: LatLng[] = [];
+  if (a === 'suusamyr' || b === 'suusamyr') {
+    const other = a === 'suusamyr' ? b : a;
+    if (ISSYK.includes(other)) {
+      return a === 'suusamyr' ? [KARA_BALTA, BALYKCHY] : [BALYKCHY, KARA_BALTA];
+    }
+    return [KARA_BALTA];
+  }
+  const crossesBasin = (CHUI.includes(a) && ISSYK.includes(b)) || (ISSYK.includes(a) && CHUI.includes(b));
+  if (crossesBasin) pts.push(BALYKCHY);
+  const northEast = (x: PlaceId, y: PlaceId) =>
+    x === 'cholponAta' && (y === 'karakol' || y === 'jetiOguz');
+  if (northEast(a, b) || northEast(b, a)) pts.push(TYUP);
+  return pts;
+}
+
+export function routeStops(programId: string): PlaceId[] {
+  const steps = PROGRAM_ROUTES[programId] ?? [];
+  const out: PlaceId[] = [];
+  for (const step of steps) {
+    for (const id of step) {
+      if (out[out.length - 1] !== id) out.push(id);
+    }
+  }
+  return out;
+}
+
+export function routeLine(stops: PlaceId[]): LatLng[] {
+  const line: LatLng[] = [];
+  stops.forEach((id, i) => {
+    if (i > 0) line.push(...via(stops[i - 1], id));
+    line.push([PLACES[id].lat, PLACES[id].lng]);
+  });
+  return line;
+}
+
+// Approximate road distances in km between neighbouring stops (either direction).
+const LEG_KM: Record<string, number> = {
+  'manas|bishkek': 30,
+  'bishkek|alaArcha': 40,
+  'bishkek|burana': 80,
+  'alaArcha|burana': 115,
+  'bishkek|chonKemin': 150,
+  'burana|chonKemin': 90,
+  'chonKemin|cholponAta': 150,
+  'bishkek|cholponAta': 260,
+  'alaArcha|cholponAta': 290,
+  'burana|cholponAta': 190,
+  'cholponAta|karakol': 150,
+  'karakol|jetiOguz': 30,
+  'jetiOguz|barskoon': 85,
+  'barskoon|bishkek': 340,
+  'barskoon|chonKemin': 210,
+  'karakol|suusamyr': 520,
+  'jetiOguz|suusamyr': 550,
+  'cholponAta|suusamyr': 380,
+  'suusamyr|bishkek': 160,
+  'alaArcha|chonKemin': 190,
+  'cholponAta|jetiOguz': 180,
+};
+
+export function legKm(a: PlaceId, b: PlaceId): number {
+  return LEG_KM[`${a}|${b}`] ?? LEG_KM[`${b}|${a}`] ?? 0;
+}
+
+export interface Leg {
+  from: PlaceId;
+  to: PlaceId;
+  km: number;
+}
+
+// Legs travelled in each itinerary step: every leg that arrives at one of that step's stops.
+export function stepLegs(programId: string): Leg[][] {
+  const steps = PROGRAM_ROUTES[programId] ?? [];
+  const result: Leg[][] = [];
+  let prev: PlaceId | null = null;
+  for (const step of steps) {
+    const legs: Leg[] = [];
+    for (const id of step) {
+      if (prev && prev !== id) legs.push({ from: prev, to: id, km: legKm(prev, id) });
+      prev = id;
+    }
+    result.push(legs);
+  }
+  return result;
+}
+
+export function totalKm(programId: string): number {
+  return stepLegs(programId).flat().reduce((sum, l) => sum + l.km, 0);
+}
