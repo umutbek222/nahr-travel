@@ -20,8 +20,8 @@ const SAT_URL =
 const SAT_ATTR = 'Tiles &copy; Esri';
 
 function markerIcon(num: number, active: boolean, dimmed: boolean) {
-  const bg = active ? '#D4AF37' : '#064E3B';
-  const fg = active ? '#042F24' : '#FFFFFF';
+  const bg = active ? '#D4AF37' : '#123E63';
+  const fg = active ? '#0B2536' : '#FFFFFF';
   const size = active ? 34 : 28;
   return L.divIcon({
     className: '',
@@ -95,7 +95,7 @@ export default function RouteMap({
 
     const line = routeLine(stops);
     L.polyline(line, { color: '#FFFFFF', weight: 7, opacity: 0.85 }).addTo(group);
-    L.polyline(line, { color: '#064E3B', weight: 3.5, dashArray: '8 7' }).addTo(group);
+    L.polyline(line, { color: '#123E63', weight: 3.5, dashArray: '8 7' }).addTo(group);
 
     const uniqueStops = Array.from(new Set(stops));
     uniqueStops.forEach((id, i) => {
@@ -132,7 +132,7 @@ export default function RouteMap({
           className: '',
           iconSize: [72, 24],
           iconAnchor: [36, 12],
-          html: `<div style="display:flex;justify-content:center"><span style="background:#042F24;color:#fff;border:2px solid #D4AF37;border-radius:9999px;padding:2px 8px;font:700 11px/1.4 'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)">≈${leg.km} ${kmUnit}</span></div>`,
+          html: `<div style="display:flex;justify-content:center"><span style="background:#0B2536;color:#fff;border:2px solid #D4AF37;border-radius:9999px;padding:2px 8px;font:700 11px/1.4 'Plus Jakarta Sans',sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.3)">≈${leg.km} ${kmUnit}</span></div>`,
         }),
       }).addTo(group);
     });
@@ -168,7 +168,7 @@ export default function RouteMap({
             type="button"
             onClick={() => setMode(id)}
             className={`px-3 py-1.5 rounded-md transition-colors ${
-              mode === id ? 'bg-[#064E3B] text-white' : 'text-slate-700 hover:bg-slate-100'
+              mode === id ? 'bg-[#123E63] text-white' : 'text-slate-700 hover:bg-slate-100'
             }`}
           >
             {label}

@@ -23,6 +23,7 @@ import {
   Waves,
   X,
 } from 'lucide-react';
+import Snowfall from './Snowfall';
 import { PLACES, PROGRAM_ROUTES, routeStops, stepLegs, totalKm } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -111,6 +112,7 @@ interface TranslationDictionary {
     exploreCta: string;
     whatsappCta: string;
     whatsappMessage: string;
+    winterBadge: string;
     metrics: { value: string; label: string }[];
   };
   destinations: {
@@ -324,6 +326,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       exploreCta: 'استكشف البرامج',
       whatsappCta: 'تواصل عبر واتساب',
       whatsappMessage: 'مرحباً النهر للسياحة، أرغب في الاستفسار عن البرامج السياحية في قيرغيزستان.',
+      winterBadge: 'موسم الشتاء 2026/27 · رحلات الشتاء',
       metrics: [
         { value: '100%', label: 'مطاعم وضيافة حلال معتمدة' },
         { value: '4×4', label: 'أسطول سيارات عائلية حديثة' },
@@ -350,7 +353,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           subtitle: 'ألا أرتشا · تشونكورتشاك · ألاميدين',
           shortDescription:
             'العاصمة الخضراء وثلاثة أودية جبلية ساحرة قريبة: ألا أرتشا، تشونكورتشاك، ووادي ألاميدين.',
-          accentColor: '#064E3B',
+          accentColor: '#123E63',
           programTitle: 'برنامج بيشكيك والأودية المحيطة',
           programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
           programItinerary: [
@@ -838,6 +841,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappCta: 'WhatsApp Us',
       whatsappMessage:
         'Hello Nahr Travel, I would like to inquire about luxury tours in Kyrgyzstan.',
+      winterBadge: 'Winter season 2026/27 · Winter tours',
       metrics: [
         { value: '100%', label: 'Certified Halal Dining' },
         { value: '4×4', label: 'Private Mountain Fleet' },
@@ -864,7 +868,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           subtitle: 'Ala-Archa · Chunkurchak · Alamedin',
           shortDescription:
             'Leafy alpine capital paired with three scenic mountain gorges nearby: Ala-Archa, Chunkurchak, and Alamedin.',
-          accentColor: '#064E3B',
+          accentColor: '#123E63',
           programTitle: 'Bishkek & Tien Shan Gorges Itinerary',
           programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
           programItinerary: [
@@ -1353,6 +1357,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       whatsappCta: 'Написать в WhatsApp',
       whatsappMessage:
         'Здравствуйте, Nahr Travel! Хотел бы узнать подробнее о турах по Кыргызстану.',
+      winterBadge: 'Зимний сезон 2026/27 · Зимние туры',
       metrics: [
         { value: '100%', label: 'Сертифицированное халяль-питание' },
         { value: '4×4', label: 'Премиальный горный автопарк' },
@@ -1379,7 +1384,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           subtitle: 'Ала-Арча · Чункурчак · Аламедин',
           shortDescription:
             'Уютная столица у подножия снежных вершин и три горных ущелья рядом: Ала-Арча, Чункурчак и Аламедин.',
-          accentColor: '#064E3B',
+          accentColor: '#123E63',
           programTitle: 'Программа тура: Бишкек и горные ущелья',
           programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
           programItinerary: [
@@ -1860,7 +1865,7 @@ function ResilientImage({ src, alt, className = '', fallbackTitle }: ResilientIm
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#064E3B] via-[#042F24] to-slate-900 text-white p-6 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#123E63] via-[#0B2536] to-slate-900 text-white p-6 ${className}`}
         role="img"
         aria-label={alt}
       >
@@ -2094,14 +2099,14 @@ function EnglishDateRangePicker({
             dir="ltr"
             onClick={() => openForField('arrival')}
             aria-expanded={open && activeField === 'arrival'}
-            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 ${
+            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#123E63]/20 ${
               open && activeField === 'arrival'
-                ? 'border-[#064E3B] ring-2 ring-[#064E3B]/20'
-                : 'border-slate-300 hover:border-[#064E3B]'
+                ? 'border-[#123E63] ring-2 ring-[#123E63]/20'
+                : 'border-slate-300 hover:border-[#123E63]'
             }`}
           >
             <span className="font-semibold">{formatEnglishDisplay(arrivalDate)}</span>
-            <Calendar className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
+            <Calendar className="w-4 h-4 text-[#123E63] shrink-0" aria-hidden="true" />
           </button>
         </div>
 
@@ -2110,7 +2115,7 @@ function EnglishDateRangePicker({
             <label className="block text-sm font-medium text-slate-700">
               {departureLabel}
             </label>
-            <span className="text-xs font-semibold text-[#064E3B] tabular-nums">
+            <span className="text-xs font-semibold text-[#123E63] tabular-nums">
               {nightsCount} {nightsWord}
             </span>
           </div>
@@ -2119,14 +2124,14 @@ function EnglishDateRangePicker({
             dir="ltr"
             onClick={() => openForField('departure')}
             aria-expanded={open && activeField === 'departure'}
-            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 ${
+            className={`w-full flex items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 bg-white transition-colors tabular-nums focus:outline-none focus:ring-2 focus:ring-[#123E63]/20 ${
               open && activeField === 'departure'
-                ? 'border-[#064E3B] ring-2 ring-[#064E3B]/20'
-                : 'border-slate-300 hover:border-[#064E3B]'
+                ? 'border-[#123E63] ring-2 ring-[#123E63]/20'
+                : 'border-slate-300 hover:border-[#123E63]'
             }`}
           >
             <span className="font-semibold">{formatEnglishDisplay(departureDate)}</span>
-            <Calendar className="w-4 h-4 text-[#064E3B] shrink-0" aria-hidden="true" />
+            <Calendar className="w-4 h-4 text-[#123E63] shrink-0" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -2145,7 +2150,7 @@ function EnglishDateRangePicker({
                 onClick={() => openForField('arrival')}
                 className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
                   activeField === 'arrival'
-                    ? 'bg-[#064E3B] text-white'
+                    ? 'bg-[#123E63] text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -2156,7 +2161,7 @@ function EnglishDateRangePicker({
                 onClick={() => openForField('departure')}
                 className={`px-2.5 py-1 rounded-md transition-colors whitespace-nowrap ${
                   activeField === 'departure'
-                    ? 'bg-[#064E3B] text-white'
+                    ? 'bg-[#123E63] text-white'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
@@ -2172,8 +2177,8 @@ function EnglishDateRangePicker({
                   onClick={() => applyQuickDuration(n)}
                   className={`px-2 py-1 rounded-md text-xs font-semibold border transition-colors tabular-nums whitespace-nowrap ${
                     nightsCount === n
-                      ? 'bg-emerald-50 border-[#064E3B] text-[#064E3B]'
-                      : 'border-slate-200 text-slate-600 hover:border-[#064E3B] hover:text-[#064E3B]'
+                      ? 'bg-sky-50 border-[#123E63] text-[#123E63]'
+                      : 'border-slate-200 text-slate-600 hover:border-[#123E63] hover:text-[#123E63]'
                   }`}
                 >
                   {n}N
@@ -2198,7 +2203,7 @@ function EnglishDateRangePicker({
                 aria-label="Select month"
                 value={viewMonth}
                 onChange={(e) => setViewMonth(Number(e.target.value))}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#064E3B] focus:outline-none"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#123E63] focus:outline-none"
               >
                 {EN_MONTHS.map((mName, idx) => (
                   <option key={mName} value={idx}>
@@ -2211,7 +2216,7 @@ function EnglishDateRangePicker({
                 aria-label="Select year"
                 value={viewYear}
                 onChange={(e) => setViewYear(Number(e.target.value))}
-                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#064E3B] focus:outline-none tabular-nums"
+                className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-sm font-semibold text-slate-900 focus:border-[#123E63] focus:outline-none tabular-nums"
               >
                 {yearOptions.map((yr) => (
                   <option key={yr} value={yr}>
@@ -2266,12 +2271,12 @@ function EnglishDateRangePicker({
                   onClick={() => handleDayClick(iso)}
                   className={`h-9 w-full rounded-lg text-xs sm:text-sm font-medium transition-colors flex items-center justify-center ${
                     isStart || isEnd
-                      ? 'bg-[#064E3B] text-white font-bold ring-2 ring-[#D4AF37]/70'
+                      ? 'bg-[#123E63] text-white font-bold ring-2 ring-[#D4AF37]/70'
                       : isInRange
-                      ? 'bg-emerald-50 text-[#064E3B] font-semibold'
+                      ? 'bg-sky-50 text-[#123E63] font-semibold'
                       : isDisabled
                       ? 'text-slate-300 cursor-not-allowed'
-                      : 'text-slate-700 hover:bg-emerald-50 hover:text-[#064E3B]'
+                      : 'text-slate-700 hover:bg-sky-50 hover:text-[#123E63]'
                   }`}
                 >
                   {day}
@@ -2339,7 +2344,7 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
   };
 
   const inputClass =
-    'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#064E3B] focus:ring-2 focus:ring-[#064E3B]/15';
+    'w-full min-h-[44px] px-3.5 py-2.5 bg-white border border-slate-300 rounded-lg text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#123E63] focus:ring-2 focus:ring-[#123E63]/15';
 
   return (
     <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-5 gap-8">
@@ -2352,12 +2357,12 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
 
       <div className="lg:col-span-3">
         {sentUrl ? (
-          <div className="bg-[#064E3B] text-white rounded-xl p-6 text-center">
-            <div className="w-11 h-11 rounded-full bg-[#D4AF37] text-[#042F24] flex items-center justify-center mx-auto mb-3">
+          <div className="bg-[#123E63] text-white rounded-xl p-6 text-center">
+            <div className="w-11 h-11 rounded-full bg-[#D4AF37] text-[#0B2536] flex items-center justify-center mx-auto mb-3">
               <Check className="w-5 h-5" aria-hidden="true" />
             </div>
             <p className="text-lg font-bold mb-2">{r.successTitle}</p>
-            <p className="text-sm text-emerald-100/90 leading-relaxed max-w-md mx-auto mb-5">
+            <p className="text-sm text-sky-100/90 leading-relaxed max-w-md mx-auto mb-5">
               {r.successBody}
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -2365,7 +2370,7 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
                 href={sentUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-emerald-50 text-[#064E3B] text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-sky-50 text-[#123E63] text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
                 {t.contact.form.openWhatsAppCta}
@@ -2379,7 +2384,7 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
                   setRating(0);
                   setText('');
                 }}
-                className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
+                className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-semibold transition-colors whitespace-nowrap"
               >
                 {r.anotherCta}
               </button>
@@ -2434,7 +2439,7 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
                     aria-checked={rating === n}
                     aria-label={`${n}/5`}
                     onClick={() => setRating(n)}
-                    className={`w-10 h-10 rounded-lg text-2xl leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                    className={`w-10 h-10 rounded-lg text-2xl leading-none transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] ${
                       n <= rating ? 'text-[#D4AF37]' : 'text-slate-300 hover:text-[#D4AF37]/60'
                     }`}
                   >
@@ -2458,7 +2463,7 @@ function ReviewForm({ t, hasReviews }: { t: TranslationDictionary; hasReviews: b
             </div>
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
             >
               <MessageCircle className="w-4 h-4" aria-hidden="true" />
               {r.submitCta}
@@ -2564,12 +2569,12 @@ function InquiryForm({
 
   if (submitted) {
     return (
-      <div className="bg-[#064E3B] text-white rounded-2xl p-8 text-center">
-        <div className="w-12 h-12 rounded-full bg-[#D4AF37] text-[#042F24] flex items-center justify-center mx-auto mb-4">
+      <div className="bg-[#123E63] text-white rounded-2xl p-8 text-center">
+        <div className="w-12 h-12 rounded-full bg-[#D4AF37] text-[#0B2536] flex items-center justify-center mx-auto mb-4">
           <Check className="w-6 h-6" aria-hidden="true" />
         </div>
         <h4 className="text-xl font-bold mb-2">{t.contact.form.successTitle}</h4>
-        <p className="text-sm text-emerald-100/90 leading-relaxed max-w-md mx-auto mb-6">
+        <p className="text-sm text-sky-100/90 leading-relaxed max-w-md mx-auto mb-6">
           {t.contact.form.successBody}
         </p>
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -2577,7 +2582,7 @@ function InquiryForm({
             href={requestUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-emerald-50 text-[#064E3B] text-sm font-semibold transition-colors whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-white hover:bg-sky-50 text-[#123E63] text-sm font-semibold transition-colors whitespace-nowrap"
           >
             <MessageCircle className="w-4 h-4" aria-hidden="true" />
             {t.contact.form.openWhatsAppCta}
@@ -2591,7 +2596,7 @@ function InquiryForm({
               setNotes('');
               if (onSuccessReset) onSuccessReset();
             }}
-            className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-semibold transition-colors whitespace-nowrap"
+            className="px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-semibold transition-colors whitespace-nowrap"
           >
             {t.contact.form.resetCta}
           </button>
@@ -2622,7 +2627,7 @@ function InquiryForm({
             onChange={(e) => setName(e.target.value)}
             placeholder={t.contact.form.namePlaceholder}
             required
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20"
           />
         </div>
 
@@ -2637,7 +2642,7 @@ function InquiryForm({
             placeholder={t.contact.form.contactPlaceholder}
             required
             dir="ltr"
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20"
           />
         </div>
       </div>
@@ -2672,12 +2677,12 @@ function InquiryForm({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setPackageTier(opt.id)}
-                    className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                    className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] ${
                       isSelected
                         ? opt.id === '5-star'
-                          ? 'bg-[#D4AF37] border-[#D4AF37] text-[#042F24]'
-                          : 'bg-[#064E3B] border-[#064E3B] text-white'
-                        : 'bg-white border-slate-300 text-slate-700 hover:border-[#064E3B]'
+                          ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0B2536]'
+                          : 'bg-[#123E63] border-[#123E63] text-white'
+                        : 'bg-white border-slate-300 text-slate-700 hover:border-[#123E63]'
                     }`}
                 >
                   {opt.label}
@@ -2705,10 +2710,10 @@ function InquiryForm({
                   role="radio"
                   aria-checked={isSelected}
                   onClick={() => setTourType(opt.id)}
-                  className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                  className={`px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap truncate focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] ${
                     isSelected
-                      ? 'bg-[#064E3B] border-[#064E3B] text-white'
-                      : 'bg-white border-slate-300 text-slate-700 hover:border-[#064E3B]'
+                      ? 'bg-[#123E63] border-[#123E63] text-white'
+                      : 'bg-white border-slate-300 text-slate-700 hover:border-[#123E63]'
                   }`}
                 >
                   {opt.label}
@@ -2728,7 +2733,7 @@ function InquiryForm({
             <select
               value={adults}
               onChange={(e) => setAdults(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20 tabular-nums"
             >
               <option value="1">1</option>
               <option value="2">2</option>
@@ -2748,7 +2753,7 @@ function InquiryForm({
             <select
               value={children}
               onChange={(e) => setChildren(e.target.value)}
-              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20 tabular-nums"
             >
               <option value="0">0</option>
               <option value="1">1</option>
@@ -2768,7 +2773,7 @@ function InquiryForm({
           <select
             value={travelers}
             onChange={(e) => setTravelers(e.target.value)}
-            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20 tabular-nums"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20 tabular-nums"
           >
             <option value="1">1</option>
             <option value="2">2</option>
@@ -2789,13 +2794,13 @@ function InquiryForm({
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           placeholder={t.contact.form.notesPlaceholder}
-          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#064E3B] focus:outline-none focus:ring-2 focus:ring-[#064E3B]/20"
+          className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20"
         />
       </div>
 
       <button
         type="submit"
-        className="w-full sm:w-auto px-7 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] whitespace-nowrap"
+        className="w-full sm:w-auto px-7 py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] whitespace-nowrap"
       >
         {t.contact.form.submitCta}
       </button>
@@ -3055,7 +3060,7 @@ function DestinationsOrbitCarousel({ t, onSelectTour }: DestinationsOrbitCarouse
                 aria-label={dest.title}
                 onClick={() => setActiveIndex(idx)}
                 style={isCurrent ? { backgroundColor: activeDest.accentColor } : undefined}
-                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                className={`h-2 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] ${
                   isCurrent ? 'w-7' : 'w-2 bg-slate-300 hover:bg-slate-400'
                 }`}
               />
@@ -3068,7 +3073,7 @@ function DestinationsOrbitCarousel({ t, onSelectTour }: DestinationsOrbitCarouse
           <button
             type="button"
             onClick={() => onSelectTour(activeDest)}
-            className="inline-flex items-center justify-center px-9 py-3.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#D4AF37] to-[#B8860B] hover:brightness-105 text-[#042F24] text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            className="inline-flex items-center justify-center px-9 py-3.5 rounded-full bg-gradient-to-r from-[#C89B3C] via-[#D4AF37] to-[#B8860B] hover:brightness-105 text-[#0B2536] text-sm sm:text-base font-bold shadow-md hover:shadow-lg transition-all whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
           >
             {t.destinations.planCta}
           </button>
@@ -3080,7 +3085,7 @@ function DestinationsOrbitCarousel({ t, onSelectTour }: DestinationsOrbitCarouse
             type="button"
             onClick={() => stepBy(-1)}
             aria-label={t.destinations.prevLabel}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#064E3B] hover:text-[#064E3B] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#123E63] hover:text-[#123E63] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
           >
             <ChevronLeft className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -3088,7 +3093,7 @@ function DestinationsOrbitCarousel({ t, onSelectTour }: DestinationsOrbitCarouse
             type="button"
             onClick={() => stepBy(1)}
             aria-label={t.destinations.nextLabel}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#064E3B] hover:text-[#064E3B] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-full border border-slate-300 bg-white text-slate-700 hover:border-[#123E63] hover:text-[#123E63] shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
           >
             <ChevronRight className="w-5 h-5" aria-hidden="true" />
           </button>
@@ -3195,7 +3200,7 @@ export default function App() {
           {/* Zone 1: Brand Logo */}
           <a
             href="#home"
-            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] rounded-md"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] rounded-md"
           >
             <img src={LOGO_IMAGE} alt={t.brand} className="h-14 lg:h-20 w-auto" />
           </a>
@@ -3216,7 +3221,7 @@ export default function App() {
               <a
                 key={link.href}
                 href={link.href}
-                className="relative py-2 text-slate-700 hover:text-[#064E3B] transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-[#D4AF37] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
+                className="relative py-2 text-slate-700 hover:text-[#123E63] transition-colors whitespace-nowrap shrink-0 after:absolute after:bottom-0 after:inset-x-0 after:h-0.5 after:bg-[#D4AF37] after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-200"
               >
                 {link.label}
               </a>
@@ -3244,9 +3249,9 @@ export default function App() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => setLang(item.code)}
-                    className={`px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B] ${
+                    className={`px-2 sm:px-2.5 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63] ${
                       isActive
-                        ? 'bg-[#064E3B] text-white shadow-xs'
+                        ? 'bg-[#123E63] text-white shadow-xs'
                         : 'text-slate-600 hover:text-slate-900'
                     }`}
                   >
@@ -3259,7 +3264,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => openBookingWithType('family')}
-              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
             >
               {t.nav.bookNow}
             </button>
@@ -3269,7 +3274,7 @@ export default function App() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label={mobileMenuOpen ? t.nav.menuClose : t.nav.menuOpen}
-              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+              className="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -3291,7 +3296,7 @@ export default function App() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-slate-100 hover:text-[#064E3B]"
+                className="block px-3 py-2.5 rounded-lg text-base font-medium text-slate-800 hover:bg-slate-100 hover:text-[#123E63]"
               >
                 {link.label}
               </a>
@@ -3300,7 +3305,7 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => openBookingWithType('family')}
-                className="w-full py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors"
+                className="w-full py-3 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors"
               >
                 {t.nav.bookNow}
               </button>
@@ -3311,7 +3316,7 @@ export default function App() {
 
       <main>
         {/* Hero Section */}
-        <section id="home" className="relative isolate overflow-hidden bg-[#042F24]">
+        <section id="home" className="relative isolate overflow-hidden bg-[#0B2536]">
           <div className="relative min-h-[82vh] lg:min-h-[88vh] flex items-center">
             <ResilientImage
               src={HERO_IMAGE}
@@ -3325,17 +3330,34 @@ export default function App() {
               aria-hidden="true"
               className={`absolute inset-0 ${
                 isRtl
-                  ? 'bg-gradient-to-l from-[#021E17]/95 via-[#03281E]/85 to-[#042F24]/45'
-                  : 'bg-gradient-to-r from-[#021E17]/95 via-[#03281E]/85 to-[#042F24]/45'
+                  ? 'bg-gradient-to-l from-[#071A2B]/95 via-[#0A2236]/85 to-[#0B2536]/45'
+                  : 'bg-gradient-to-r from-[#071A2B]/95 via-[#0A2236]/85 to-[#0B2536]/45'
               }`}
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#021E17]/90 via-transparent to-[#021E17]/40"
+              className="absolute inset-0 bg-gradient-to-t from-[#071A2B]/90 via-transparent to-[#071A2B]/40"
             />
+            {/* Winter: cool icy tint and falling snow */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-b from-[#0B2536]/45 via-[#0E3447]/10 to-transparent mix-blend-multiply"
+            />
+            <Snowfall />
 
             <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
               <div className="max-w-3xl">
+                <a
+                  href="#winter"
+                  className="group inline-flex items-center gap-2 mb-5 rounded-full border border-sky-100/40 bg-sky-100/10 backdrop-blur-sm ps-2 pe-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-sky-100/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+                >
+                  <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#0B2536]">
+                    <Snowflake className="w-3.5 h-3.5" aria-hidden="true" />
+                  </span>
+                  <span>{t.hero.winterBadge}</span>
+                  <DirectionalArrow className="w-3.5 h-3.5 text-[#D4AF37] transition-transform group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
+                </a>
+
                 {/* Clean unboxed editorial kicker (Zero-Pill Rule) */}
                 <p className="text-sm sm:text-base font-medium text-[#D4AF37] tracking-wide mb-4 drop-shadow-[0_1px_4px_rgba(0,0,0,0.6)]">
                   {t.hero.kicker}
@@ -3355,7 +3377,7 @@ export default function App() {
                 <div className="flex flex-wrap items-center gap-4">
                   <a
                     href="#packages"
-                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm sm:text-base font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm sm:text-base font-bold transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     <span>{t.hero.exploreCta}</span>
                     <DirectionalArrow className="w-4 h-4" aria-hidden="true" />
@@ -3386,7 +3408,7 @@ export default function App() {
           </div>
 
           {/* Full-width Architectural Highlights Strip */}
-          <div className="relative z-10 bg-[#042F24] border-t border-white/15">
+          <div className="relative z-10 bg-[#0B2536] border-t border-white/15">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
               <div className="grid grid-cols-2 gap-4 sm:gap-6 lg:gap-8">
                 {t.hero.metrics.map((metric) => (
@@ -3397,7 +3419,7 @@ export default function App() {
                     <span className="text-2xl sm:text-3xl font-bold text-[#D4AF37] tabular-nums">
                       {metric.value}
                     </span>
-                    <span className="text-xs sm:text-sm text-emerald-100/85 mt-1">
+                    <span className="text-xs sm:text-sm text-sky-100/85 mt-1">
                       {metric.label}
                     </span>
                   </div>
@@ -3436,7 +3458,7 @@ export default function App() {
                 cy="260"
                 rx="470"
                 ry="120"
-                stroke="#064E3B"
+                stroke="#123E63"
                 strokeOpacity="0.09"
                 strokeWidth="1"
               />
@@ -3455,7 +3477,7 @@ export default function App() {
 
           <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <p className="text-sm font-semibold text-[#064E3B] mb-2">
+              <p className="text-sm font-semibold text-[#123E63] mb-2">
                 {t.destinations.kicker}
               </p>
               <h2
@@ -3479,7 +3501,7 @@ export default function App() {
         {/* Winter Tours */}
         <section
           id="winter"
-          className="relative isolate overflow-hidden py-20 lg:py-24 bg-gradient-to-b from-[#0B2536] via-[#0E3447] to-[#042F24] text-white"
+          className="relative isolate overflow-hidden py-20 lg:py-24 bg-gradient-to-b from-[#0B2536] via-[#0E3447] to-[#0B2536] text-white"
         >
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(186,230,253,0.18),transparent_70%)]" />
@@ -3497,12 +3519,12 @@ export default function App() {
             >
               <path
                 d="M0 220 L0 150 L140 80 L230 130 L360 40 L470 120 L560 90 L700 20 L820 110 L930 70 L1060 140 L1180 60 L1300 120 L1440 70 L1440 220 Z"
-                fill="#0A3B33"
+                fill="#163A57"
                 opacity="0.55"
               />
               <path
                 d="M0 220 L0 185 L180 140 L320 175 L480 130 L640 170 L800 135 L980 175 L1140 140 L1300 172 L1440 150 L1440 220 Z"
-                fill="#042F24"
+                fill="#0B2536"
               />
             </svg>
           </div>
@@ -3561,7 +3583,7 @@ export default function App() {
                         e.preventDefault();
                         openWhatsApp(buildWhatsAppUrl(`${t.winter.whatsappMessage} ${item.title}`));
                       }}
-                      className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <MessageCircle className="w-4 h-4" aria-hidden="true" />
                       <span>{t.winter.cta}</span>
@@ -3581,7 +3603,7 @@ export default function App() {
             {/* Two Tour Packages: 4-Star & 5-Star */}
             <div className="mb-16 pb-16 border-b border-slate-200/80">
               <div className="max-w-2xl mb-10">
-                <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                <p className="text-sm font-semibold text-[#123E63] mb-2">
                   {t.packages.tiers.kicker}
                 </p>
                 <h2
@@ -3603,14 +3625,14 @@ export default function App() {
                       key={tier.id}
                       className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
                         isFiveStar
-                          ? 'bg-[#064E3B] border-[#064E3B] text-white'
+                          ? 'bg-[#123E63] border-[#123E63] text-white'
                           : 'bg-[#F9FAFB] border-slate-200/90 text-slate-900'
                       }`}
                     >
                       <div>
                         <p
                           className={`text-xs font-semibold mb-2 ${
-                            isFiveStar ? 'text-[#D4AF37]' : 'text-[#064E3B]'
+                            isFiveStar ? 'text-[#D4AF37]' : 'text-[#123E63]'
                           }`}
                         >
                           {tier.kicker}
@@ -3621,7 +3643,7 @@ export default function App() {
                         <p
                           className={`text-sm leading-relaxed pb-6 mb-6 border-b ${
                             isFiveStar
-                              ? 'text-emerald-100/90 border-white/15'
+                              ? 'text-sky-100/90 border-white/15'
                               : 'text-slate-600 border-slate-200'
                           }`}
                         >
@@ -3633,12 +3655,12 @@ export default function App() {
                             <li
                               key={feat}
                               className={`flex items-start gap-3 text-sm leading-relaxed ${
-                                isFiveStar ? 'text-emerald-50' : 'text-slate-700'
+                                isFiveStar ? 'text-sky-50' : 'text-slate-700'
                               }`}
                             >
                               <Check
                                 className={`w-4 h-4 shrink-0 mt-1 ${
-                                  isFiveStar ? 'text-[#D4AF37]' : 'text-[#064E3B]'
+                                  isFiveStar ? 'text-[#D4AF37]' : 'text-[#123E63]'
                                 }`}
                                 aria-hidden="true"
                               />
@@ -3653,8 +3675,8 @@ export default function App() {
                         onClick={() => selectPackageTierAndScroll(tier.id)}
                         className={`w-full py-3.5 px-5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 ${
                           isFiveStar
-                            ? 'bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] focus-visible:ring-white'
-                            : 'bg-[#064E3B] hover:bg-[#042F24] text-white focus-visible:ring-[#064E3B]'
+                            ? 'bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] focus-visible:ring-white'
+                            : 'bg-[#123E63] hover:bg-[#0B2536] text-white focus-visible:ring-[#123E63]'
                         }`}
                       >
                         {tier.cta}
@@ -3666,7 +3688,7 @@ export default function App() {
             </div>
 
             <div className="max-w-2xl mb-12">
-              <p className="text-sm font-semibold text-[#064E3B] mb-2">
+              <p className="text-sm font-semibold text-[#123E63] mb-2">
                 {t.packages.kicker}
               </p>
               <h2
@@ -3688,7 +3710,7 @@ export default function App() {
                 >
                   <div>
                     <div className="mb-4">
-                      <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#064E3B] text-[#D4AF37] text-xs font-bold tabular-nums">
+                      <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#123E63] text-[#D4AF37] text-xs font-bold tabular-nums">
                         {pkg.durationBadge}
                       </span>
                     </div>
@@ -3710,7 +3732,7 @@ export default function App() {
                           key={step.day}
                           className="text-sm text-slate-700 leading-relaxed"
                         >
-                          <span className="font-bold text-[#064E3B] tabular-nums">
+                          <span className="font-bold text-[#123E63] tabular-nums">
                             {step.day}:
                           </span>{' '}
                           <span>{step.plan}</span>
@@ -3724,7 +3746,7 @@ export default function App() {
                       <button
                         type="button"
                         onClick={() => openRoute(pkg.id)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg border border-[#064E3B]/25 bg-white hover:bg-[#064E3B] hover:text-white text-[#064E3B] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg border border-[#123E63]/25 bg-white hover:bg-[#123E63] hover:text-white text-[#123E63] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
                       >
                         <MapIcon className="w-4 h-4" aria-hidden="true" />
                         <span>{t.packages.route.cta}</span>
@@ -3733,7 +3755,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={scrollToContact}
-                      className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                      className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
                     >
                       {t.packages.bookTourCta}
                     </button>
@@ -3752,7 +3774,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mb-16">
               {/* Architectural Emerald Panel */}
-              <div className="lg:col-span-5 bg-[#064E3B] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
+              <div className="lg:col-span-5 bg-[#123E63] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
                 <div>
                   <p className="text-sm font-semibold text-[#D4AF37] mb-3">
                     {t.whyUs.kicker}
@@ -3763,7 +3785,7 @@ export default function App() {
                   >
                     {t.whyUs.emeraldPanelTitle}
                   </h2>
-                  <p className="text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+                  <p className="text-sm sm:text-base text-sky-100/90 leading-relaxed">
                     {t.whyUs.emeraldPanelBody}
                   </p>
                 </div>
@@ -3772,7 +3794,7 @@ export default function App() {
                   <div className="text-4xl font-bold text-[#D4AF37] tabular-nums">
                     {t.whyUs.emeraldPanelStat}
                   </div>
-                  <p className="text-sm text-emerald-100/85 mt-1.5">
+                  <p className="text-sm text-sky-100/85 mt-1.5">
                     {t.whyUs.emeraldPanelStatLabel}
                   </p>
                 </div>
@@ -3793,7 +3815,7 @@ export default function App() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-7">
                   {t.whyUs.pillars.map((pillar) => (
                     <div key={pillar.num} className="pt-4 border-t border-slate-200">
-                      <span className="block text-sm font-bold text-[#064E3B] tabular-nums mb-1.5">
+                      <span className="block text-sm font-bold text-[#123E63] tabular-nums mb-1.5">
                         {pillar.num}
                       </span>
                       <h3 className="text-lg font-bold text-slate-900 mb-1.5">
@@ -3843,7 +3865,7 @@ export default function App() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
               <div className="lg:col-span-5">
-                <p className="text-sm font-semibold text-[#064E3B] mb-2">
+                <p className="text-sm font-semibold text-[#123E63] mb-2">
                   {t.contact.kicker}
                 </p>
                 <h2
@@ -3858,13 +3880,13 @@ export default function App() {
 
                 <div className="space-y-5 pt-6 border-t border-slate-200 text-sm">
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-[#064E3B] shrink-0 mt-0.5" aria-hidden="true" />
+                    <Phone className="w-5 h-5 text-[#123E63] shrink-0 mt-0.5" aria-hidden="true" />
                     <div>
                       <div className="font-semibold text-slate-900">{t.contact.phoneLabel}</div>
                       <a
                         href={`tel:+${PHONE_NUMBER}`}
                         dir="ltr"
-                        className="inline-block text-[#064E3B] font-semibold hover:underline mt-0.5 tabular-nums"
+                        className="inline-block text-[#123E63] font-semibold hover:underline mt-0.5 tabular-nums"
                       >
                         {PHONE_DISPLAY}
                       </a>
@@ -3873,7 +3895,7 @@ export default function App() {
                           href={whatsappUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#123E63]/25 text-[#123E63] text-sm font-semibold hover:bg-[#123E63]/5 transition-colors"
                         >
                           <MessageCircle className="w-4 h-4" aria-hidden="true" />
                           <span>WhatsApp</span>
@@ -3882,7 +3904,7 @@ export default function App() {
                           href={TELEGRAM_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#123E63]/25 text-[#123E63] text-sm font-semibold hover:bg-[#123E63]/5 transition-colors"
                         >
                           <Send className="w-4 h-4" aria-hidden="true" />
                           <span>Telegram</span>
@@ -3891,7 +3913,7 @@ export default function App() {
                           href={INSTAGRAM_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#123E63]/25 text-[#123E63] text-sm font-semibold hover:bg-[#123E63]/5 transition-colors"
                         >
                           <Instagram className="w-4 h-4" aria-hidden="true" />
                           <span>Instagram</span>
@@ -3900,7 +3922,7 @@ export default function App() {
                           href={TIKTOK_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#064E3B]/25 text-[#064E3B] text-sm font-semibold hover:bg-[#064E3B]/5 transition-colors"
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-[#123E63]/25 text-[#123E63] text-sm font-semibold hover:bg-[#123E63]/5 transition-colors"
                         >
                           <TikTokIcon className="w-4 h-4" />
                           <span>TikTok</span>
@@ -3924,14 +3946,14 @@ export default function App() {
       </main>
 
       {/* Quiet Luxury Footer */}
-      <footer className="bg-[#042F24] text-emerald-100/85 border-t border-white/10">
+      <footer className="bg-[#0B2536] text-sky-100/85 border-t border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/15">
             <div className="md:col-span-5">
               <div className="inline-flex rounded-xl bg-[#FAF7F0] px-4 py-3 mb-4">
                 <img src={LOGO_IMAGE} alt={t.brand} className="h-24 w-auto" />
               </div>
-              <p className="text-sm text-emerald-100/80 leading-relaxed max-w-sm">
+              <p className="text-sm text-sky-100/80 leading-relaxed max-w-sm">
                 {t.footer.tagline}
               </p>
             </div>
@@ -4018,7 +4040,7 @@ export default function App() {
                     <span>TikTok</span>
                   </a>
                 </li>
-                <li className="pt-2 flex items-center gap-2 text-xs text-emerald-100/75">
+                <li className="pt-2 flex items-center gap-2 text-xs text-sky-100/75">
                   <ShieldCheck className="w-4 h-4 text-[#D4AF37] shrink-0" aria-hidden="true" />
                   <span>{t.hero.metrics[0].label}</span>
                 </li>
@@ -4026,7 +4048,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-emerald-100/70">
+          <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-sky-100/70">
             <p>{t.footer.rights}</p>
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
@@ -4074,7 +4096,7 @@ export default function App() {
           <div className="relative w-full max-w-4xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
             <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-200 bg-[#F9FAFB]">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#064E3B] truncate">
+                <p className="text-xs font-semibold text-[#123E63] truncate">
                   {activeModalDest.subtitle}
                 </p>
                 <h3
@@ -4089,7 +4111,7 @@ export default function App() {
                 type="button"
                 onClick={() => setActiveModalDestId(null)}
                 aria-label={t.destinations.modalCloseLabel}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -4109,7 +4131,7 @@ export default function App() {
                   </div>
 
                   <div>
-                    <p className="text-xs font-semibold text-[#064E3B] mb-1">
+                    <p className="text-xs font-semibold text-[#123E63] mb-1">
                       {t.destinations.modalProgramLabel}
                     </p>
                     <p className="text-xs font-medium text-slate-500 mb-3">
@@ -4122,7 +4144,7 @@ export default function App() {
                     <ul className="space-y-3 pt-4 border-t border-slate-200">
                       {activeModalDest.programItinerary.map((step) => (
                         <li key={step.day} className="text-sm text-slate-700 leading-relaxed">
-                          <span className="font-bold text-[#064E3B] tabular-nums">
+                          <span className="font-bold text-[#123E63] tabular-nums">
                             {step.day}:
                           </span>{' '}
                           <span>{step.plan}</span>
@@ -4166,7 +4188,7 @@ export default function App() {
           <div className="relative w-full max-w-6xl bg-white rounded-2xl border border-slate-200 shadow-2xl overflow-hidden max-h-[94vh] flex flex-col">
             <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-slate-200 bg-[#F9FAFB]">
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-[#064E3B] truncate">{t.packages.route.title}</p>
+                <p className="text-xs font-semibold text-[#123E63] truncate">{t.packages.route.title}</p>
                 <h3 id="route-modal-title" className="text-lg sm:text-2xl font-bold text-slate-900 truncate">
                   {routeProgram.title}
                 </h3>
@@ -4175,7 +4197,7 @@ export default function App() {
                 type="button"
                 onClick={() => setRouteProgramId(null)}
                 aria-label={t.packages.route.closeLabel}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -4185,24 +4207,24 @@ export default function App() {
               <div className="grid grid-cols-1 lg:grid-cols-12 lg:h-[min(640px,calc(94vh-80px))]">
                 {/* Program column */}
                 <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col min-h-0 border-t lg:border-t-0 lg:border-e border-slate-200">
-                  <div className="bg-[#042F24] text-white px-5 sm:px-6 py-5">
+                  <div className="bg-[#0B2536] text-white px-5 sm:px-6 py-5">
                     <p className="text-[11px] font-semibold tracking-wider text-[#D4AF37] mb-3">
                       {routeProgram.subtitle}
                     </p>
                     <div className="flex gap-8">
                       <div>
                         <p className="text-2xl font-bold tabular-nums">{routeProgram.durationBadge.replace(/\D+/g, '') || '–'}</p>
-                        <p className="text-xs text-emerald-100/75">{t.packages.route.daysLabel}</p>
+                        <p className="text-xs text-sky-100/75">{t.packages.route.daysLabel}</p>
                       </div>
                       <div>
                         <p className="text-2xl font-bold tabular-nums">{routeUniqueStops.length}</p>
-                        <p className="text-xs text-emerald-100/75">{t.packages.route.placesLabel}</p>
+                        <p className="text-xs text-sky-100/75">{t.packages.route.placesLabel}</p>
                       </div>
                       <div>
                         <p className="text-2xl font-bold tabular-nums">
                           ≈{totalKm(routeProgram.id).toLocaleString('en-US')}
                         </p>
-                        <p className="text-xs text-emerald-100/75">{t.packages.route.kmLabel}</p>
+                        <p className="text-xs text-sky-100/75">{t.packages.route.kmLabel}</p>
                       </div>
                     </div>
                   </div>
@@ -4219,8 +4241,8 @@ export default function App() {
                             onClick={() => setRouteStep(tab.idx)}
                             className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition-colors whitespace-nowrap ${
                               active
-                                ? 'bg-[#D4AF37] border-[#D4AF37] text-[#042F24]'
-                                : 'bg-white border-slate-200 text-slate-700 hover:border-[#064E3B]'
+                                ? 'bg-[#D4AF37] border-[#D4AF37] text-[#0B2536]'
+                                : 'bg-white border-slate-200 text-slate-700 hover:border-[#123E63]'
                             }`}
                           >
                             {tab.label}
@@ -4243,11 +4265,11 @@ export default function App() {
                               className={`w-full text-start rounded-xl border p-3.5 transition-colors ${
                                 active
                                   ? 'border-[#D4AF37] bg-[#FBF6E6]'
-                                  : 'border-slate-200 bg-white hover:border-[#064E3B]/40'
+                                  : 'border-slate-200 bg-white hover:border-[#123E63]/40'
                               }`}
                             >
                               <div className="flex items-center justify-between gap-3 mb-1">
-                                <p className="text-xs font-bold text-[#064E3B]">{step.day}</p>
+                                <p className="text-xs font-bold text-[#123E63]">{step.day}</p>
                                 {(routeLegs[i]?.length ?? 0) > 0 && (
                                   <p className="text-xs font-semibold text-slate-500 tabular-nums whitespace-nowrap">
                                     ≈{routeLegs[i].reduce((sum, l) => sum + l.km, 0)} {t.packages.route.kmUnit}
@@ -4278,7 +4300,7 @@ export default function App() {
                                     key={pid}
                                     className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
                                   >
-                                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#064E3B] text-white text-[10px] font-bold tabular-nums">
+                                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#123E63] text-white text-[10px] font-bold tabular-nums">
                                       {routeUniqueStops.indexOf(pid) + 1}
                                     </span>
                                     {PLACES[pid].name[lang]}
@@ -4296,7 +4318,7 @@ export default function App() {
                         setRouteProgramId(null);
                         scrollToContact();
                       }}
-                      className="mt-5 w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#042F24] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                      className="mt-5 w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
                     >
                       {t.packages.bookTourCta}
                     </button>
@@ -4343,7 +4365,7 @@ export default function App() {
                 type="button"
                 onClick={() => setBookingModalOpen(false)}
                 aria-label={t.modal.closeLabel}
-                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#064E3B]"
+                className="inline-flex items-center justify-center w-10 h-10 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
               >
                 <X className="w-5 h-5" />
               </button>
