@@ -241,3 +241,21 @@ export function stepLegs(programId: string): Leg[][] {
 export function totalKm(programId: string): number {
   return stepLegs(programId).flat().reduce((sum, l) => sum + l.km, 0);
 }
+
+// One numbered map pin per itinerary day: the day's main place (not the airport / Bishkek base,
+// unless the day stays in the city). Days that share a place share one pin, e.g. "6, 7".
+export interface DayMark {
+  place: PlaceId;
+  days: number[];
+}
+export function dayMarks(programId: string): DayMark[] {
+  const steps = PROGRAM_ROUTES[programId] ?? [];
+  const out: DayMark[] = [];
+  steps.forEach((step, i) => {
+    const main = step.find((id) => id !== 'manas' && id !== 'bishkek') ?? 'bishkek';
+    const found = out.find((m) => m.place === main);
+    if (found) found.days.push(i + 1);
+    else out.push({ place: main, days: [i + 1] });
+  });
+  return out;
+}

@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { PLACES, routeLine, type Leg, type PlaceId } from './routes';
+import { PLACES, routeLine, type DayMark, type Leg, type PlaceId } from './routes';
 
 interface RouteMapProps {
   stops: PlaceId[];
+  marks: DayMark[];
+  activeDay: number | null;
   activeStops: PlaceId[] | null;
   activeLegs: Leg[];
   kmUnit: string;
@@ -13,26 +15,27 @@ interface RouteMapProps {
   satelliteLabel: string;
 }
 
-const STREET_URL = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
-const STREET_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
-const SAT_URL =
-  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const SAT_ATTR = 'Tiles &copy; Esri';
+// Google Maps tiles (road map and satellite with labels), in the page language.
+const googleUrl = (layer: 'm' | 'y', lang: string) =>
+  `https://www.google.com/maps/vt?lyrs=${layer}&hl=${lang}&x={x}&y={y}&z={z}`;
+const GOOGLE_ATTR = 'Map data &copy; Google';
 
-function markerIcon(num: number, active: boolean, dimmed: boolean) {
+function markerIcon(label: string, active: boolean, dimmed: boolean) {
   const bg = active ? '#D4AF37' : '#123E63';
   const fg = active ? '#0B2536' : '#FFFFFF';
-  const size = active ? 34 : 28;
+  const size = (active ? 34 : 28) + Math.max(0, label.length - 2) * 5;
   return L.divIcon({
     className: '',
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:${fg};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 ${active ? 14 : 12}px/1 'Plus Jakarta Sans',sans-serif;opacity:${dimmed ? 0.55 : 1}">${num}</div>`,
+    html: `<div style="width:${size}px;height:${size}px;border-radius:9999px;background:${bg};color:${fg};border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:700 ${active ? 14 : 12}px/1 'Plus Jakarta Sans',sans-serif;opacity:${dimmed ? 0.55 : 1}">${label}</div>`,
   });
 }
 
 export default function RouteMap({
   stops,
+  marks,
+  activeDay,
   activeStops,
   activeLegs,
   kmUnit,
@@ -51,8 +54,8 @@ export default function RouteMap({
   useEffect(() => {
     if (!containerRef.current) return;
     const map = L.map(containerRef.current, { scrollWheelZoom: false, zoomControl: true, zoomSnap: 0.25 });
-    const street = L.tileLayer(STREET_URL, { maxZoom: 18, attribution: STREET_ATTR });
-    const sat = L.tileLayer(SAT_URL, { maxZoom: 18, attribution: SAT_ATTR });
+    const street = L.tileLayer(googleUrl('m', lang), { maxZoom: 18, attribution: GOOGLE_ATTR });
+    const sat = L.tileLayer(googleUrl('y', lang), { maxZoom: 18, attribution: GOOGLE_ATTR });
     street.addTo(map);
     layersRef.current = { street, sat };
     mapRef.current = map;
@@ -97,17 +100,36 @@ export default function RouteMap({
     L.polyline(line, { color: '#FFFFFF', weight: 7, opacity: 0.85 }).addTo(group);
     L.polyline(line, { color: '#123E63', weight: 3.5, dashArray: '8 7' }).addTo(group);
 
-    const uniqueStops = Array.from(new Set(stops));
-    uniqueStops.forEach((id, i) => {
-      const place = PLACES[id];
-      const active = !!activeStops?.includes(id);
-      const dimmed = !!activeStops && !active;
+    // Small dots for stops that are not a day's main place (airport, Bishkek base).
+    Array.from(new Set(stops))
+      .filter((id) => !marks.some((m) => m.place === id))
+      .forEach((id) => {
+        const place = PLACES[id];
+        L.marker([place.lat, place.lng], {
+          icon: L.divIcon({
+            className: '',
+            iconSize: [14, 14],
+            iconAnchor: [7, 7],
+            html: '<div style="width:14px;height:14px;border-radius:9999px;background:#fff;border:3px solid #123E63;box-shadow:0 1px 4px rgba(0,0,0,.35)"></div>',
+          }),
+          title: place.name[lang],
+        })
+          .bindTooltip(place.name[lang], { direction: 'top', offset: [0, -8] })
+          .addTo(group);
+      });
+
+    // One numbered pin per day.
+    marks.forEach((m) => {
+      const place = PLACES[m.place];
+      const label = m.days.join(',');
+      const active = activeDay !== null && m.days.includes(activeDay);
+      const dimmed = activeDay !== null && !active;
       L.marker([place.lat, place.lng], {
-        icon: markerIcon(i + 1, active, dimmed),
-        zIndexOffset: active ? 1000 : 0,
+        icon: markerIcon(label, active, dimmed),
+        zIndexOffset: active ? 1000 : 500,
         title: place.name[lang],
       })
-        .bindTooltip(`${i + 1}. ${place.name[lang]}`, {
+        .bindTooltip(`${label}. ${place.name[lang]}`, {
           direction: 'top',
           offset: [0, -14],
           permanent: active,
@@ -151,7 +173,7 @@ export default function RouteMap({
     };
     fitRef.current = fit;
     fit();
-  }, [stops, activeStops, activeLegs, kmUnit, lang]);
+  }, [stops, marks, activeDay, activeStops, activeLegs, kmUnit, lang]);
 
   return (
     <div dir="ltr" className="relative w-full h-full">

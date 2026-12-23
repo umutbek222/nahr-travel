@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
-import { PLACES, PROGRAM_ROUTES, routeStops, stepLegs, totalKm } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayMarks, routeStops, stepLegs, totalKm } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
 
@@ -3059,6 +3059,7 @@ export default function App() {
     [routeProgramId],
   );
   const routeUniqueStops = useMemo(() => Array.from(new Set(routeAllStops)), [routeAllStops]);
+  const routeMarks = useMemo(() => (routeProgramId ? dayMarks(routeProgramId) : []), [routeProgramId]);
   const routeLegs = useMemo(() => (routeProgramId ? stepLegs(routeProgramId) : []), [routeProgramId]);
   const routeActiveLegs = useMemo(
     () => (routeStep !== null ? routeLegs[routeStep] ?? [] : []),
@@ -4052,9 +4053,7 @@ export default function App() {
                                     key={pid}
                                     className="inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600"
                                   >
-                                    <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#123E63] text-white text-[10px] font-bold tabular-nums">
-                                      {routeUniqueStops.indexOf(pid) + 1}
-                                    </span>
+                                    <MapPin className="w-3 h-3 text-[#123E63]" aria-hidden="true" />
                                     {PLACES[pid].name[lang]}
                                   </span>
                                 ))}
@@ -4082,6 +4081,8 @@ export default function App() {
                   <Suspense fallback={<div className="w-full h-full animate-pulse bg-slate-200" />}>
                     <RouteMap
                       stops={routeAllStops}
+                      marks={routeMarks}
+                      activeDay={routeStep !== null ? routeStep + 1 : null}
                       activeStops={routeActiveStops}
                       activeLegs={routeActiveLegs}
                       kmUnit={t.packages.route.kmUnit}
