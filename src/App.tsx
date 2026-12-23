@@ -678,7 +678,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'ضيافة عربية أصيلة في قلب آسيا الوسطى',
       subheading:
         'نفهم تطلعات العائلة الخليجية والمسافر الدولي: الخصوصية، الأمان، الطعام الحلال الموثوق، والالتزام الدقيق بالمواعيد.',
-      emeraldPanelTitle: 'مكتبنا في قلب بيشكك يرافقكم خطوة بخطوة',
+      emeraldPanelTitle: 'فريقنا في بيشكك يرافقكم خطوة بخطوة',
       emeraldPanelBody:
         'من لحظة هبوط طائرتكم في مطار مناس الدولي وحتى المغادرة، يتولى فريقنا الميداني في قيرغيزستان كافة الترتيبات دون وسطاء، لنضمن لكم رحلة سلسة وخالية من أي مفاجآت.',
       emeraldPanelStat: '+1,200',
@@ -1637,7 +1637,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       heading: 'Гостеприимство Востока и точность местного сервиса',
       subheading:
         'Мы объединяем высокие ожидания гостей из стран Залива и международных путешественников с безупречной логистикой в горах Кыргызстана.',
-      emeraldPanelTitle: 'Собственный офис в центре Бишкека',
+      emeraldPanelTitle: 'Наша команда в Бишкеке рядом с вами',
       emeraldPanelBody:
         'С момента прилёта в аэропорт Манас и до вылета наша команда напрямую координирует транспорт, отели и горные маршруты без посредников.',
       emeraldPanelStat: '1 200+',
@@ -3396,8 +3396,35 @@ export default function App() {
         {/* Tour Packages (4-Star & 5-Star) & Tour Programs (5 to 10 Days) — No Prices */}
         <section id="packages" className="py-20 lg:py-24 bg-white border-t border-slate-200/70">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="max-w-2xl mb-12">
+              <p className="text-sm font-semibold text-[#123E63] mb-2">
+                {t.packages.kicker}
+              </p>
+              <h2
+                style={{ textWrap: 'balance' }}
+                className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
+              >
+                {t.packages.heading}
+              </h2>
+              <p className="text-base text-slate-600 leading-relaxed">
+                {t.packages.subheading}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {t.packages.items.map((pkg) => (
+                <TourCard
+                  key={pkg.id}
+                  pkg={pkg}
+                  lang={lang}
+                  onDetails={() => setDetailsTourId(pkg.id)}
+                  onBook={scrollToContact}
+                />
+              ))}
+            </div>
+
             {/* Two Tour Packages: 4-Star & 5-Star */}
-            <div className="mb-16 pb-16 border-b border-slate-200/80">
+            <div className="mt-16 pt-16 border-t border-slate-200/80">
               <div className="max-w-2xl mb-10">
                 <p className="text-sm font-semibold text-[#123E63] mb-2">
                   {t.packages.tiers.kicker}
@@ -3481,33 +3508,6 @@ export default function App() {
                   );
                 })}
               </div>
-            </div>
-
-            <div className="max-w-2xl mb-12">
-              <p className="text-sm font-semibold text-[#123E63] mb-2">
-                {t.packages.kicker}
-              </p>
-              <h2
-                style={{ textWrap: 'balance' }}
-                className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
-              >
-                {t.packages.heading}
-              </h2>
-              <p className="text-base text-slate-600 leading-relaxed">
-                {t.packages.subheading}
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {t.packages.items.map((pkg) => (
-                <TourCard
-                  key={pkg.id}
-                  pkg={pkg}
-                  lang={lang}
-                  onDetails={() => setDetailsTourId(pkg.id)}
-                  onBook={scrollToContact}
-                />
-              ))}
             </div>
           </div>
         </section>
