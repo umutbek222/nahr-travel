@@ -27,6 +27,7 @@ export interface TourPackage {
 
 // Фото для карточек туров.
 const TOUR_IMAGES: Record<string, string> = {
+  'program-winter-6d': 'src/assets/images/winter_karakol.jpg',
   'program-winter-5d': 'src/assets/images/winter_chunkurchak.jpg',
   'program-winter-4d': 'src/assets/images/winter_ala_archa.jpg',
   'program-5d': 'src/assets/images/dest_ala_archa_1796377771116.jpg',

@@ -88,6 +88,7 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
 
 // For each program, the places visited in each itinerary step (same order as the steps).
 export const PROGRAM_ROUTES: Record<string, PlaceId[][]> = {
+  'program-winter-6d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['kashkaSuu', 'bishkek'], ['burana', 'bishkek'], ['manas']],
   'program-winter-5d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['kashkaSuu', 'bishkek'], ['manas']],
   'program-winter-4d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['manas']],
   'program-5d': [['manas', 'bishkek'], ['alaArcha'], ['chonKemin'], ['bishkek', 'manas']],
