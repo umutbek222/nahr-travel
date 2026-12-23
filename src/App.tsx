@@ -3518,7 +3518,7 @@ export default function App() {
           className="py-20 lg:py-24 bg-[#F9FAFB] border-t border-slate-200/70"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch mb-16">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
               {/* Architectural Emerald Panel */}
               <div className="lg:col-span-5 bg-[#123E63] text-white rounded-2xl p-8 sm:p-10 flex flex-col justify-between">
                 <div>
@@ -3576,33 +3576,6 @@ export default function App() {
               </div>
             </div>
 
-            {/* Adjacent Attributable Guest Proof */}
-            <div className="pt-12 border-t border-slate-200">
-              <h3 className="text-xl font-bold text-slate-900 mb-6">
-                {t.whyUs.testimonialsHeading}
-              </h3>
-              {t.whyUs.testimonials.length > 0 && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-8">
-                {t.whyUs.testimonials.map((item) => (
-                  <blockquote
-                    key={item.name}
-                    className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between"
-                  >
-                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
-                      “{item.quote}”
-                    </p>
-                    <footer className="pt-4 border-t border-slate-100">
-                      <div className="font-bold text-slate-900 text-sm">{item.name}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">
-                        {[item.origin, item.trip].filter(Boolean).join(' · ')}
-                      </div>
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-              )}
-              <ReviewForm t={t} hasReviews={t.whyUs.testimonials.length > 0} />
-            </div>
           </div>
         </section>
 
@@ -3686,6 +3659,39 @@ export default function App() {
                   preselectedPackageTier={selectedPackageTier}
                 />
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Guest reviews */}
+        <section id="reviews" className="py-20 lg:py-24 bg-[#F9FAFB] border-t border-slate-200/70">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* Adjacent Attributable Guest Proof */}
+            <div>
+              <h3 className="text-xl font-bold text-slate-900 mb-6">
+                {t.whyUs.testimonialsHeading}
+              </h3>
+              {t.whyUs.testimonials.length > 0 && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-8">
+                {t.whyUs.testimonials.map((item) => (
+                  <blockquote
+                    key={item.name}
+                    className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 flex flex-col justify-between"
+                  >
+                    <p className="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+                      “{item.quote}”
+                    </p>
+                    <footer className="pt-4 border-t border-slate-100">
+                      <div className="font-bold text-slate-900 text-sm">{item.name}</div>
+                      <div className="text-xs text-slate-500 mt-0.5">
+                        {[item.origin, item.trip].filter(Boolean).join(' · ')}
+                      </div>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+              )}
+              <ReviewForm t={t} hasReviews={t.whyUs.testimonials.length > 0} />
             </div>
           </div>
         </section>
