@@ -287,7 +287,7 @@ function buildWhatsAppUrl(message: string): string {
   );
 }
 const LOGO_IMAGE = 'src/assets/images/nahr_logo.png';
-const HERO_IMAGE = 'src/assets/images/hero_kyrgyzstan_alpine_1796377770988.jpg';
+const HERO_IMAGE = 'src/assets/images/winter_karakol.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
 
