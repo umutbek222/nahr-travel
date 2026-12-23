@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
-import { PLACES, PROGRAM_ROUTES, dayMarks, routeStops, stepLegs, totalKm } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
 
@@ -3060,7 +3060,7 @@ export default function App() {
   );
   const routeUniqueStops = useMemo(() => Array.from(new Set(routeAllStops)), [routeAllStops]);
   const routeMarks = useMemo(() => (routeProgramId ? dayMarks(routeProgramId) : []), [routeProgramId]);
-  const routeLegs = useMemo(() => (routeProgramId ? stepLegs(routeProgramId) : []), [routeProgramId]);
+  const routeLegs = useMemo(() => (routeProgramId ? dayLegs(routeProgramId) : []), [routeProgramId]);
   const routeActiveLegs = useMemo(
     () => (routeStep !== null ? routeLegs[routeStep] ?? [] : []),
     [routeLegs, routeStep],
@@ -3972,12 +3972,6 @@ export default function App() {
                       <div>
                         <p className="text-2xl font-bold tabular-nums">{routeUniqueStops.length}</p>
                         <p className="text-xs text-sky-100/75">{t.packages.route.placesLabel}</p>
-                      </div>
-                      <div>
-                        <p className="text-2xl font-bold tabular-nums">
-                          ≈{totalKm(routeProgram.id).toLocaleString('en-US')}
-                        </p>
-                        <p className="text-xs text-sky-100/75">{t.packages.route.kmLabel}</p>
                       </div>
                     </div>
                   </div>

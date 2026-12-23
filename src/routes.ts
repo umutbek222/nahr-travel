@@ -259,3 +259,19 @@ export function dayMarks(programId: string): DayMark[] {
   });
   return out;
 }
+
+// One distance per day: from where the day starts (Bishkek or the previous night's town) to the
+// day's main place. City days show the drive to the airport if the day ends there.
+export function dayLegs(programId: string): Leg[][] {
+  const steps = PROGRAM_ROUTES[programId] ?? [];
+  let base: PlaceId = 'bishkek';
+  return steps.map((step) => {
+    const main = step.find((id) => id !== 'manas' && id !== 'bishkek') ?? 'bishkek';
+    let leg: Leg | null = null;
+    if (main !== base) leg = { from: base, to: main, km: legKm(base, main) };
+    else if (step.includes('manas') && step[step.length - 1] === 'manas') leg = { from: 'bishkek', to: 'manas', km: legKm('bishkek', 'manas') };
+    const last = step[step.length - 1];
+    base = last === 'manas' ? 'bishkek' : last;
+    return leg && leg.km > 0 ? [leg] : [];
+  });
+}

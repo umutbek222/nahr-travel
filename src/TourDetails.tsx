@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { PLACES, PROGRAM_ROUTES, stepLegs, totalKm } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayLegs } from './routes';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -297,8 +297,7 @@ export function TourDetailsPage({
   const ui = UI[lang];
   const winter = isWinter(pkg.id);
   const hasRoute = !!PROGRAM_ROUTES[pkg.id];
-  const legs = hasRoute ? stepLegs(pkg.id) : [];
-  const km = hasRoute ? totalKm(pkg.id) : 0;
+  const legs = hasRoute ? dayLegs(pkg.id) : [];
   const Back = lang === 'ar' ? ArrowRight : ArrowLeft;
 
   useEffect(() => {
@@ -385,10 +384,6 @@ export function TourDetailsPage({
               <div className="mt-4 rounded-2xl bg-[#0B2536] text-white p-5 flex flex-wrap items-center justify-between gap-4">
                 <div className="flex gap-8">
                   <div>
-                    <p className="text-2xl font-bold tabular-nums">≈{km.toLocaleString('en-US')}</p>
-                    <p className="text-xs text-white/70">{ui.kmTotal}</p>
-                  </div>
-                  <div>
                     <p className="text-2xl font-bold tabular-nums">{daysOf(pkg)}</p>
                     <p className="text-xs text-white/70">{ui.duration}</p>
                   </div>
@@ -406,7 +401,6 @@ export function TourDetailsPage({
 
             <ol className="mt-6 space-y-6">
               {pkg.itinerary.map((step, i) => {
-                const dayKm = legs[i]?.reduce((s, l) => s + l.km, 0) ?? 0;
                 const places = (PROGRAM_ROUTES[pkg.id]?.[i] ?? []).map((p) => PLACES[p].name[lang]);
                 return (
                   <li key={step.day} className="flex gap-4">
@@ -417,11 +411,11 @@ export function TourDetailsPage({
                       <p className="font-bold text-slate-900">{step.day}</p>
                       {places.length > 0 && <p className="text-xs text-slate-500 mt-0.5">{[...new Set(places)].join(' — ')}</p>}
                       <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">{step.plan}</p>
-                      {dayKm > 0 && (
-                        <p className="mt-1 text-sm italic text-slate-500 tabular-nums">
-                          ≈{dayKm} {ui.km}
+                      {(legs[i] ?? []).map((leg) => (
+                        <p key={leg.from + leg.to} className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+                          {PLACES[leg.from].name[lang]} {lang === 'ar' ? '←' : '→'} {PLACES[leg.to].name[lang]} · ≈{leg.km} {ui.km}
                         </p>
-                      )}
+                      ))}
                     </div>
                   </li>
                 );
