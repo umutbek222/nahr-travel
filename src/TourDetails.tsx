@@ -505,16 +505,6 @@ export function TourDetailsPage({
           </aside>
         </div>
 
-        {others.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-center text-xl sm:text-2xl font-bold text-[#123E63]">{ui.tours}</h2>
-            <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {others.slice(0, 3).map((o) => (
-                <TourCard key={o.id} pkg={o} lang={lang} onDetails={() => onOpenOther(o.id)} onBook={onBook} />
-              ))}
-            </div>
-          </section>
-        )}
       </div>
 
       {/* Кнопка внизу на телефоне */}
