@@ -3106,7 +3106,6 @@ export default function App() {
             {[
               { href: '#home', label: t.nav.home },
               { href: '#destinations', label: t.nav.destinations },
-              { href: '#winter', label: t.nav.winter },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -3180,7 +3179,6 @@ export default function App() {
             {[
               { href: '#home', label: t.nav.home },
               { href: '#destinations', label: t.nav.destinations },
-              { href: '#winter', label: t.nav.winter },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -3241,7 +3239,7 @@ export default function App() {
             <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
               <div className="max-w-3xl">
                 <a
-                  href="#winter"
+                  href="#packages"
                   className="group inline-flex items-center gap-2 mb-5 rounded-full border border-sky-100/40 bg-sky-100/10 backdrop-blur-sm ps-2 pe-3.5 py-1.5 text-xs sm:text-sm font-semibold text-white hover:bg-sky-100/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
                 >
                   <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-[#0B2536]">
@@ -3388,105 +3386,6 @@ export default function App() {
               t={t}
               onSelectTour={(dest) => setActiveModalDestId(dest.id)}
             />
-          </div>
-        </section>
-
-        {/* Winter Tours */}
-        <section
-          id="winter"
-          className="relative isolate overflow-hidden py-20 lg:py-24 bg-gradient-to-b from-[#0B2536] via-[#0E3447] to-[#0B2536] text-white"
-        >
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_45%_at_50%_0%,rgba(186,230,253,0.18),transparent_70%)]" />
-            {WINTER_FLAKES.map((f, i) => (
-              <Snowflake
-                key={i}
-                className="absolute text-sky-100"
-                style={{ top: f.top, left: f.left, width: f.size, height: f.size, opacity: f.opacity }}
-              />
-            ))}
-            <svg
-              viewBox="0 0 1440 220"
-              preserveAspectRatio="none"
-              className="absolute bottom-0 inset-x-0 w-full h-40 sm:h-56"
-            >
-              <path
-                d="M0 220 L0 150 L140 80 L230 130 L360 40 L470 120 L560 90 L700 20 L820 110 L930 70 L1060 140 L1180 60 L1300 120 L1440 70 L1440 220 Z"
-                fill="#163A57"
-                opacity="0.55"
-              />
-              <path
-                d="M0 220 L0 185 L180 140 L320 175 L480 130 L640 170 L800 135 L980 175 L1140 140 L1300 172 L1440 150 L1440 220 Z"
-                fill="#0B2536"
-              />
-            </svg>
-          </div>
-
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
-              <div className="max-w-2xl">
-                <p className="inline-flex items-center gap-2 text-sm font-semibold text-sky-200 mb-2">
-                  <Snowflake className="w-4 h-4" aria-hidden="true" />
-                  {t.winter.kicker}
-                </p>
-                <h2
-                  style={{ textWrap: 'balance' }}
-                  className="text-3xl sm:text-4xl font-bold tracking-tight mb-3"
-                >
-                  {t.winter.heading}
-                </h2>
-                <p className="text-base text-sky-100/85 leading-relaxed">{t.winter.subheading}</p>
-              </div>
-              <div className="inline-flex items-center gap-3 self-start lg:self-auto rounded-xl border border-white/15 bg-white/5 px-4 py-3 backdrop-blur-sm">
-                <Calendar className="w-5 h-5 text-[#D4AF37]" aria-hidden="true" />
-                <div className="leading-tight">
-                  <p className="text-xs text-sky-100/70">{t.winter.seasonLabel}</p>
-                  <p className="text-sm font-bold">{t.winter.seasonValue}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-              {t.winter.items.map((item) => {
-                const Icon = WINTER_ICONS[item.icon];
-                return (
-                  <article
-                    key={item.id}
-                    className="group rounded-2xl border border-white/15 bg-white/[0.07] backdrop-blur-sm p-6 flex flex-col transition-colors hover:bg-white/[0.11] hover:border-[#D4AF37]/50"
-                  >
-                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-sky-100 to-white text-[#0B2536] flex items-center justify-center mb-5 shadow-lg shadow-sky-950/30">
-                      <Icon className="w-6 h-6" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-xl font-bold mb-1">{item.title}</h3>
-                    <p className="text-xs font-medium text-[#D4AF37] mb-3">{item.location}</p>
-                    <p className="text-sm text-sky-50/85 leading-relaxed pb-5 mb-5 border-b border-white/10">
-                      {item.description}
-                    </p>
-                    <ul className="space-y-2.5 mb-6 flex-1">
-                      {item.highlights.map((h) => (
-                        <li key={h} className="flex items-start gap-2.5 text-sm text-sky-50/90 leading-relaxed">
-                          <Check className="w-4 h-4 shrink-0 mt-0.5 text-sky-300" aria-hidden="true" />
-                          <span>{h}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <a
-                      href={buildWhatsAppUrl(`${t.winter.whatsappMessage} ${item.title}`)}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        openWhatsApp(buildWhatsAppUrl(`${t.winter.whatsappMessage} ${item.title}`));
-                      }}
-                      className="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                    >
-                      <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                      <span>{t.winter.cta}</span>
-                    </a>
-                  </article>
-                );
-              })}
-            </div>
-
-            <p className="relative mt-10 text-center text-sm text-sky-100/75">{t.winter.note}</p>
           </div>
         </section>
 
@@ -3812,11 +3711,6 @@ export default function App() {
                 <li>
                   <a href="#destinations" className="hover:text-[#D4AF37] transition-colors">
                     {t.nav.destinations}
-                  </a>
-                </li>
-                <li>
-                  <a href="#winter" className="hover:text-[#D4AF37] transition-colors">
-                    {t.nav.winter}
                   </a>
                 </li>
                 <li>
