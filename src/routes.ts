@@ -13,7 +13,8 @@ export type PlaceId =
   | 'barskoon'
   | 'suusamyr'
   | 'chunkurchak'
-  | 'alamedin';
+  | 'alamedin'
+  | 'kashkaSuu';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -73,6 +74,11 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
     lng: 74.62,
     name: { ar: 'تشونغورچاك', en: 'Chunkurchak', ru: 'Чункурчак' },
   },
+  kashkaSuu: {
+    lat: 42.645,
+    lng: 74.53,
+    name: { ar: 'وادي قشق سوو', en: 'Kashka-Suu Gorge', ru: 'Ущелье Кашка-Суу' },
+  },
   alamedin: {
     lat: 42.58,
     lng: 74.69,
@@ -82,6 +88,7 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
 
 // For each program, the places visited in each itinerary step (same order as the steps).
 export const PROGRAM_ROUTES: Record<string, PlaceId[][]> = {
+  'program-winter-5d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['kashkaSuu', 'bishkek'], ['manas']],
   'program-winter-4d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['manas']],
   'program-5d': [['manas', 'bishkek'], ['alaArcha'], ['chonKemin'], ['bishkek', 'manas']],
   'program-6d': [['manas', 'bishkek'], ['alaArcha'], ['cholponAta'], ['bishkek', 'manas']],
@@ -108,7 +115,7 @@ const BALYKCHY: LatLng = [42.46, 76.18];
 const KARA_BALTA: LatLng = [42.81, 73.85];
 const TYUP: LatLng = [42.73, 78.37];
 
-const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin', 'chunkurchak', 'alamedin'];
+const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin', 'chunkurchak', 'alamedin', 'kashkaSuu'];
 const ISSYK: PlaceId[] = ['cholponAta', 'karakol', 'jetiOguz', 'barskoon'];
 
 const CHOLPON_ATA: LatLng = [42.649, 77.083];
@@ -164,6 +171,7 @@ const LEG_KM: Record<string, number> = {
   'manas|bishkek': 30,
   'bishkek|chunkurchak': 35,
   'bishkek|alamedin': 45,
+  'bishkek|kashkaSuu': 35,
   'bishkek|alaArcha': 40,
   'bishkek|burana': 80,
   'alaArcha|burana': 115,

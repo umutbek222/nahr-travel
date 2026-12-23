@@ -567,6 +567,21 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       items: [
         {
+          id: 'program-winter-5d',
+          durationBadge: '5 أيام · شتاء',
+          title: 'البرنامج السياحي الشتوي — 5 أيام / 4 ليالٍ',
+          subtitle: 'بيشكيك · ألا أرتشا · تشونغورچاك · وادي علم الدين · وادي قشق سوو',
+          summary:
+            'خمسة أيام بين الجبال المغطاة بالثلوج: التلفريك والتزلج والأنشطة الشتوية في أجمل الوديان القريبة من بيشكيك، مع جولة في العاصمة والتسوق.',
+          itinerary: [
+            { day: 'اليوم 1 · منتزه ألا أرتشا 🏔️', plan: 'الاستقبال من مطار مناس الدولي والتوجه إلى الفندق وتناول الإفطار. الانطلاق إلى منتزه ألا أرتشا الوطني والاستمتاع بالجبال المغطاة بالثلوج، جولة في المنتزه والتقاط الصور التذكارية، وركوب التلفريك ومشاهدة المناظر الجبلية من الأعلى حسب توفر الخدمة. الغداء في أحد المطاعم، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 2 · تشونغورچاك – النهر البارد ❄️', plan: 'الإفطار في الفندق ثم التوجه إلى منطقة تشونغورچاك (النهر البارد). الاستمتاع بالمناظر الجبلية والثلوج والأنشطة الشتوية المتاحة، وتجربة التزلج على الثلوج من الجبل والتقاط الصور التذكارية. الغداء في مطعم جبلي، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 3 · وادي علم الدين 🌨️', plan: 'الإفطار في الفندق والانطلاق إلى وادي علم الدين. الاستمتاع بالطبيعة الجبلية والمناظر الشتوية وزيارة أجمل المناطق الطبيعية في الوادي حسب حالة الطريق، وزيارة منتجع 12 موقد. الغداء في مطعم جبلي ووقت ممتع وسط الطبيعة، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 4 · وادي قشق سوو 🏔️', plan: 'الإفطار في الفندق والانطلاق إلى وادي قشق سوو. الاستمتاع بالجبال المغطاة بالثلوج ووقت ممتع وسط الطبيعة الشتوية، وممارسة الأنشطة الشتوية المتاحة حسب الطقس والتقاط الصور التذكارية. الغداء في مطعم جبلي، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 5 · جولة في العاصمة والتسوق 🛍️', plan: 'الإفطار في الفندق. زيارة ساحة ألا توو وجولة في وسط العاصمة بيشكيك والمعالم التاريخية والثقافية، ثم الأسواق والمراكز التجارية ووقت حر للتسوق وشراء الهدايا التذكارية. الغداء، ثم التوجه إلى مطار مناس الدولي للمغادرة.' },
+          ],
+        },
+        {
           id: 'program-winter-4d',
           durationBadge: '4 أيام · شتاء',
           title: 'البرنامج السياحي الشتوي — 4 أيام / 3 ليالٍ',
@@ -574,7 +589,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           summary:
             'برنامج شتوي ممتع بين الجبال المغطاة بالثلوج والتزلج والتلفريك، مع جولة في العاصمة والتسوق.',
           itinerary: [
-            { day: 'اليوم 1 · منتزه ألا أرتشا 🏔️', plan: 'الاستقبال من مطار مناس الدولي والتوجه إلى الفندق وتناول الإفطار. الانطلاق إلى منتزه ألا أرتشا الوطني والاستمتاع بالجبال المغطاة بالثلوج، جولة في المنتزه والتقاط الصور التذكارية، ركوب التلفريك ومشاهدة المنظر من فوق الجبل. الغداء في أحد المطاعم، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 1 · منتزه ألا أرتشا 🏔️', plan: 'الاستقبال من مطار مناس الدولي والتوجه إلى الفندق وتناول الإفطار. الانطلاق إلى منتزه ألا أرتشا الوطني والاستمتاع بالجبال المغطاة بالثلوج، جولة في المنتزه والتقاط الصور التذكارية، ركوب التلفريك ومشاهدة المنظر من فوق الجبل حسب توفر الخدمة. الغداء في أحد المطاعم، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
             { day: 'اليوم 2 · تشونغورچاك – النهر البارد ❄️', plan: 'الإفطار في الفندق ثم التوجه إلى منطقة تشونغورچاك (النهر البارد). الاستمتاع بالمناظر الجبلية والثلوج والأنشطة الشتوية المتاحة، والتزلج على الجبل والتقاط الصور التذكارية. الغداء في مطعم جبلي، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
             { day: 'اليوم 3 · وادي علم الدين 🌨️', plan: 'الإفطار في الفندق والانطلاق إلى وادي علم الدين. الاستمتاع بالطبيعة الجبلية والمناظر الشتوية وزيارة الأماكن الطبيعية الجميلة في الوادي حسب حالة الطريق، وزيارة منتجع ١٢ موقد. الغداء في مطعم جبلي ووقت ممتع وسط الطبيعة، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
             { day: 'اليوم 4 · جولة في العاصمة والتسوق 🛍️', plan: 'الإفطار في الفندق. زيارة ساحة ألا توو ووسط العاصمة بيشكيك والمعالم التاريخية والثقافية، ثم الأسواق والمراكز التجارية ووقت حر للتسوق وشراء الهدايا. الغداء، ثم التوجه إلى مطار مناس الدولي للمغادرة.' },
@@ -1042,6 +1057,21 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       items: [
         {
+          id: 'program-winter-5d',
+          durationBadge: '5 days · Winter',
+          title: 'Winter Program — 5 days / 4 nights',
+          subtitle: 'Bishkek · Ala-Archa · Chunkurchak · Alamedin Gorge · Kashka-Suu',
+          summary:
+            'Five days among snow-covered mountains: a cable car, skiing and winter activities in the most beautiful gorges near Bishkek, plus a city tour and shopping.',
+          itinerary: [
+            { day: 'Day 1 · Ala-Archa National Park 🏔️', plan: 'Meet at Manas International Airport, transfer to the hotel and breakfast. Drive to Ala-Archa National Park to enjoy the snow-covered mountains, walk around the park and take photos, and ride the cable car for mountain views from above (subject to availability). Lunch at a restaurant, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 2 · Chunkurchak — the Cold River ❄️', plan: 'Breakfast at the hotel, then drive to Chunkurchak (the “Cold River”). Enjoy the mountain scenery, snow and winter activities, try skiing down the mountain and take photos in nature. Lunch at a mountain restaurant, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 3 · Alamedin Gorge 🌨️', plan: 'Breakfast at the hotel and drive to the Alamedin Gorge. Enjoy the winter mountain landscapes and visit the most beautiful spots of the gorge (depending on road conditions), including the “12 Hearths” resort. Lunch at a mountain restaurant and free time in nature, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 4 · Kashka-Suu Gorge 🏔️', plan: 'Breakfast at the hotel and drive to the Kashka-Suu Gorge. Enjoy the snow-covered mountains and winter nature, take part in the winter activities available (weather permitting) and take photos. Lunch at a mountain restaurant, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 5 · City tour and shopping 🛍️', plan: 'Breakfast at the hotel. Visit Ala-Too Square, central Bishkek and its historical and cultural sights, then markets and shopping malls with free time for shopping and souvenirs. Lunch, then transfer to Manas International Airport for departure.' },
+          ],
+        },
+        {
           id: 'program-winter-4d',
           durationBadge: '4 days · Winter',
           title: 'Winter Program — 4 days / 3 nights',
@@ -1049,7 +1079,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           summary:
             'A winter getaway among snow-covered mountains with skiing and a cable car ride, plus a capital city tour and shopping.',
           itinerary: [
-            { day: 'Day 1 · Ala-Archa National Park 🏔️', plan: 'Meet at Manas International Airport, transfer to the hotel and breakfast. Drive to Ala-Archa National Park to enjoy the snow-covered mountains, walk around the park and take photos, then ride the cable car for the view from the mountain. Lunch at a restaurant, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 1 · Ala-Archa National Park 🏔️', plan: 'Meet at Manas International Airport, transfer to the hotel and breakfast. Drive to Ala-Archa National Park to enjoy the snow-covered mountains, walk around the park and take photos, then ride the cable car for the view from the mountain (subject to availability). Lunch at a restaurant, return to Bishkek, dinner and overnight at the hotel.' },
             { day: 'Day 2 · Chunkurchak — the Cold River ❄️', plan: 'Breakfast at the hotel, then drive to Chunkurchak (the “Cold River”). Enjoy the mountain scenery, snow and winter activities, ski down the mountain and take photos in nature. Lunch at a mountain restaurant, return to Bishkek, dinner and overnight at the hotel.' },
             { day: 'Day 3 · Alamedin Gorge 🌨️', plan: 'Breakfast at the hotel and drive to the Alamedin Gorge. Enjoy the winter mountain landscapes and visit the most beautiful spots of the gorge (depending on road conditions), including the “12 Hearths” resort. Lunch at a mountain restaurant and free time in nature, return to Bishkek, dinner and overnight at the hotel.' },
             { day: 'Day 4 · City tour and shopping 🛍️', plan: 'Breakfast at the hotel. Visit Ala-Too Square, central Bishkek and its historical and cultural sights, then markets and shopping malls with free time for shopping and gifts. Lunch, then transfer to Manas International Airport for departure.' },
@@ -1518,6 +1548,21 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       },
       items: [
         {
+          id: 'program-winter-5d',
+          durationBadge: '5 дней · Зима',
+          title: 'Зимняя программа — 5 дней / 4 ночи',
+          subtitle: 'Бишкек · Ала-Арча · Чункурчак · Аламединское ущелье · Кашка-Суу',
+          summary:
+            'Пять дней среди заснеженных гор: канатная дорога, лыжи и зимние развлечения в самых красивых ущельях рядом с Бишкеком, экскурсия по столице и шопинг.',
+          itinerary: [
+            { day: 'День 1 · Национальный парк Ала-Арча 🏔️', plan: 'Встреча в международном аэропорту Манас, заселение в отель и завтрак. Поездка в национальный парк Ала-Арча: заснеженные горы, прогулка по парку и фото на память, подъём на канатной дороге с видом на горы сверху (при наличии). Обед в ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 2 · Чункурчак — «Холодная река» ❄️', plan: 'Завтрак в отеле и поездка в Чункурчак («Холодная река»). Горные виды, снег и зимние развлечения, катание на лыжах с горы и фото среди природы. Обед в горном ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 3 · Аламединское ущелье 🌨️', plan: 'Завтрак в отеле и поездка в Аламединское ущелье. Зимняя горная природа и самые красивые места ущелья (в зависимости от состояния дороги), посещение курорта «12 очагов». Обед в горном ресторане и отдых на природе, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 4 · Ущелье Кашка-Суу 🏔️', plan: 'Завтрак в отеле и поездка в ущелье Кашка-Суу. Заснеженные горы и зимняя природа, зимние развлечения по погоде и фото на память. Обед в горном ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 5 · Экскурсия по столице и шопинг 🛍️', plan: 'Завтрак в отеле. Площадь Ала-Тоо, центр Бишкека, исторические и культурные достопримечательности, рынки и торговые центры, свободное время для покупок и сувениров. Обед и трансфер в международный аэропорт Манас к вылету.' },
+          ],
+        },
+        {
           id: 'program-winter-4d',
           durationBadge: '4 дня · Зима',
           title: 'Зимняя программа — 4 дня / 3 ночи',
@@ -1525,7 +1570,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
           summary:
             'Зимний отдых среди заснеженных гор: катание на лыжах, канатная дорога, экскурсия по столице и шопинг.',
           itinerary: [
-            { day: 'День 1 · Национальный парк Ала-Арча 🏔️', plan: 'Встреча в международном аэропорту Манас, заселение в отель и завтрак. Поездка в национальный парк Ала-Арча: заснеженные горы, прогулка по парку и фото на память, подъём на канатной дороге и вид с горы. Обед в ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 1 · Национальный парк Ала-Арча 🏔️', plan: 'Встреча в международном аэропорту Манас, заселение в отель и завтрак. Поездка в национальный парк Ала-Арча: заснеженные горы, прогулка по парку и фото на память, подъём на канатной дороге и вид с горы (при наличии). Обед в ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
             { day: 'День 2 · Чункурчак — «Холодная река» ❄️', plan: 'Завтрак в отеле и поездка в Чункурчак («Холодная река»). Горные виды, снег и зимние развлечения, катание на лыжах с горы и фото среди природы. Обед в горном ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
             { day: 'День 3 · Аламединское ущелье 🌨️', plan: 'Завтрак в отеле и поездка в Аламединское ущелье. Зимняя горная природа и самые красивые места ущелья (в зависимости от состояния дороги), посещение курорта «12 очагов». Обед в горном ресторане и отдых на природе, возвращение в Бишкек, ужин и ночь в отеле.' },
             { day: 'День 4 · Экскурсия по столице и шопинг 🛍️', plan: 'Завтрак в отеле. Площадь Ала-Тоо, центр Бишкека, исторические и культурные достопримечательности, рынки и торговые центры, свободное время для покупок и подарков. Обед и трансфер в международный аэропорт Манас к вылету.' },
