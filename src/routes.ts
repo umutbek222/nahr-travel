@@ -297,3 +297,9 @@ function dayMarksInOrder(programId: string): PlaceId[] {
     (step) => step.find((id) => id !== 'manas' && id !== 'bishkek') ?? 'bishkek',
   );
 }
+
+// Google Maps driving directions for one day's drive.
+export function googleMapsLegUrl(from: PlaceId, to: PlaceId): string {
+  const ll = (id: PlaceId) => `${PLACES[id].lat},${PLACES[id].lng}`;
+  return `https://www.google.com/maps/dir/?${new URLSearchParams({ api: '1', origin: ll(from), destination: ll(to), travelmode: 'driving' })}`;
+}

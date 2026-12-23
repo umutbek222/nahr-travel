@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { PLACES, PROGRAM_ROUTES, dayLegs, googleMapsRouteUrl } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayLegs, googleMapsLegUrl, googleMapsRouteUrl } from './routes';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -425,9 +425,17 @@ export function TourDetailsPage({
                       {places.length > 0 && <p className="text-xs text-slate-500 mt-0.5">{[...new Set(places)].join(' — ')}</p>}
                       <p className="mt-1.5 text-[15px] leading-relaxed text-slate-700">{step.plan}</p>
                       {(legs[i] ?? []).map((leg) => (
-                        <p key={leg.from + leg.to} className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600 tabular-nums">
+                        <a
+                          key={leg.from + leg.to}
+                          href={googleMapsLegUrl(leg.from, leg.to)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="mt-1.5 inline-flex items-center gap-1.5 rounded-full bg-slate-100 hover:bg-slate-200 px-2.5 py-1 text-xs font-semibold text-slate-600 tabular-nums"
+                        >
+                          <span className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#EA4335] text-white text-[10px] font-bold">{i + 1}</span>
                           {PLACES[leg.from].name[lang]} {lang === 'ar' ? '←' : '→'} {PLACES[leg.to].name[lang]} · ≈{leg.km} {ui.km}
-                        </p>
+                          <MapPin className="w-3.5 h-3.5 text-[#EA4335]" aria-hidden="true" />
+                        </a>
                       ))}
                     </div>
                   </li>
