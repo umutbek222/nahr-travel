@@ -11,7 +11,9 @@ export type PlaceId =
   | 'karakol'
   | 'jetiOguz'
   | 'barskoon'
-  | 'suusamyr';
+  | 'suusamyr'
+  | 'chunkurchak'
+  | 'alamedin';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -66,10 +68,21 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
     lng: 73.95,
     name: { ar: 'وادي سوسامير', en: 'Suusamyr Valley', ru: 'Долина Суусамыр' },
   },
+  chunkurchak: {
+    lat: 42.635,
+    lng: 74.62,
+    name: { ar: 'تشونغورچاك', en: 'Chunkurchak', ru: 'Чункурчак' },
+  },
+  alamedin: {
+    lat: 42.58,
+    lng: 74.69,
+    name: { ar: 'وادي علم الدين', en: 'Alamedin Gorge', ru: 'Аламединское ущелье' },
+  },
 };
 
 // For each program, the places visited in each itinerary step (same order as the steps).
 export const PROGRAM_ROUTES: Record<string, PlaceId[][]> = {
+  'program-winter-4d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['manas']],
   'program-5d': [['manas', 'bishkek'], ['alaArcha'], ['chonKemin'], ['bishkek', 'manas']],
   'program-6d': [['manas', 'bishkek'], ['alaArcha'], ['cholponAta'], ['bishkek', 'manas']],
   'program-7d': [['bishkek', 'alaArcha'], ['cholponAta'], ['jetiOguz', 'barskoon'], ['bishkek', 'manas']],
@@ -95,7 +108,7 @@ const BALYKCHY: LatLng = [42.46, 76.18];
 const KARA_BALTA: LatLng = [42.81, 73.85];
 const TYUP: LatLng = [42.73, 78.37];
 
-const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin'];
+const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin', 'chunkurchak', 'alamedin'];
 const ISSYK: PlaceId[] = ['cholponAta', 'karakol', 'jetiOguz', 'barskoon'];
 
 const CHOLPON_ATA: LatLng = [42.649, 77.083];
@@ -149,6 +162,8 @@ export function routeLine(stops: PlaceId[]): LatLng[] {
 // Approximate road distances in km between neighbouring stops (either direction).
 const LEG_KM: Record<string, number> = {
   'manas|bishkek': 30,
+  'bishkek|chunkurchak': 35,
+  'bishkek|alamedin': 45,
   'bishkek|alaArcha': 40,
   'bishkek|burana': 80,
   'alaArcha|burana': 115,
