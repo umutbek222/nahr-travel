@@ -25,7 +25,7 @@ import {
 } from 'lucide-react';
 import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
-import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, routeStops } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, googleMapsRouteUrl, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
 
@@ -164,6 +164,7 @@ interface TranslationDictionary {
       kmLabel: string;
       mapLabel: string;
       satelliteLabel: string;
+      googleLabel: string;
       note: string;
       closeLabel: string;
     };
@@ -564,6 +565,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         kmLabel: 'كم على الطريق',
         mapLabel: 'خريطة',
         satelliteLabel: 'قمر صناعي',
+        googleLabel: 'فتح في خرائط Google',
         note: 'اختر يومًا لترى أماكنه على الخريطة. خطوط المسار والمسافات تقريبية.',
         closeLabel: 'إغلاق الخريطة',
       },
@@ -1042,6 +1044,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         kmLabel: 'km on the road',
         mapLabel: 'Map',
         satelliteLabel: 'Satellite',
+        googleLabel: 'Open in Google Maps',
         note: 'Pick a day to see its places on the map. Route lines and distances are approximate.',
         closeLabel: 'Close map',
       },
@@ -1521,6 +1524,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         kmLabel: 'км в пути',
         mapLabel: 'Карта',
         satelliteLabel: 'Спутник',
+        googleLabel: 'Открыть в Google Maps',
         note: 'Выберите день, чтобы увидеть его места на карте. Линии маршрута и расстояния примерные.',
         closeLabel: 'Закрыть карту',
       },
@@ -4071,7 +4075,16 @@ export default function App() {
                 </div>
 
                 {/* Map column */}
-                <div className="order-1 lg:order-2 lg:col-span-7 h-72 sm:h-96 lg:h-full bg-[#E5E7EB]">
+                <div className="order-1 lg:order-2 lg:col-span-7 relative h-72 sm:h-96 lg:h-full bg-[#E5E7EB]">
+                  <a
+                    href={googleMapsRouteUrl(routeProgram.id)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="absolute bottom-7 left-3 z-[600] inline-flex items-center gap-1.5 rounded-lg bg-white/95 px-3 py-2 text-xs font-bold text-[#0B2536] shadow-md hover:bg-white"
+                  >
+                    <MapPin className="w-3.5 h-3.5 text-[#EA4335]" aria-hidden="true" />
+                    {t.packages.route.googleLabel}
+                  </a>
                   <Suspense fallback={<div className="w-full h-full animate-pulse bg-slate-200" />}>
                     <RouteMap
                       stops={routeAllStops}

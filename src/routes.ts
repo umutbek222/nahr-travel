@@ -275,3 +275,25 @@ export function dayLegs(programId: string): Leg[][] {
     return leg && leg.km > 0 ? [leg] : [];
   });
 }
+
+// A Google Maps driving route (opens the Google Maps app on phones): airport → each day's place → airport.
+export function googleMapsRouteUrl(programId: string): string {
+  const seq: PlaceId[] = [];
+  for (const m of dayMarksInOrder(programId)) if (seq[seq.length - 1] !== m) seq.push(m);
+  const ll = (id: PlaceId) => `${PLACES[id].lat},${PLACES[id].lng}`;
+  const params = new URLSearchParams({
+    api: '1',
+    origin: ll('manas'),
+    destination: ll('manas'),
+    travelmode: 'driving',
+  });
+  const way = seq.filter((id) => id !== 'manas').slice(0, 9);
+  if (way.length) params.set('waypoints', way.map(ll).join('|'));
+  return `https://www.google.com/maps/dir/?${params.toString()}`;
+}
+
+function dayMarksInOrder(programId: string): PlaceId[] {
+  return (PROGRAM_ROUTES[programId] ?? []).map(
+    (step) => step.find((id) => id !== 'manas' && id !== 'bishkek') ?? 'bishkek',
+  );
+}

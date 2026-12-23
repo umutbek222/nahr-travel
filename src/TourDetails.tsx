@@ -12,7 +12,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { PLACES, PROGRAM_ROUTES, dayLegs } from './routes';
+import { PLACES, PROGRAM_ROUTES, dayLegs, googleMapsRouteUrl } from './routes';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -67,6 +67,7 @@ const UI: Record<
     about: string;
     program: string;
     mapCta: string;
+    googleCta: string;
     kmTotal: string;
     stops: string;
     km: string;
@@ -101,6 +102,7 @@ const UI: Record<
     about: 'О туре',
     program: 'Маршрут и программа по дням',
     mapCta: 'Открыть маршрут на карте',
+    googleCta: 'Открыть в Google Maps',
     kmTotal: 'км в пути',
     stops: 'мест',
     km: 'км',
@@ -141,6 +143,7 @@ const UI: Record<
     about: 'About the tour',
     program: 'Route & day-by-day program',
     mapCta: 'Open the route map',
+    googleCta: 'Open in Google Maps',
     kmTotal: 'km on the road',
     stops: 'stops',
     km: 'km',
@@ -181,6 +184,7 @@ const UI: Record<
     about: 'عن الجولة',
     program: 'المسار والبرنامج اليومي',
     mapCta: 'عرض المسار على الخريطة',
+    googleCta: 'فتح المسار في خرائط Google',
     kmTotal: 'كم على الطريق',
     stops: 'محطات',
     km: 'كم',
@@ -396,6 +400,15 @@ export function TourDetailsPage({
                   <MapIcon className="w-4 h-4" />
                   {ui.mapCta}
                 </button>
+                <a
+                  href={googleMapsRouteUrl(pkg.id)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 py-2.5 px-4 rounded-lg bg-white hover:bg-slate-100 text-[#0B2536] text-sm font-bold"
+                >
+                  <MapPin className="w-4 h-4 text-[#EA4335]" />
+                  {ui.googleCta}
+                </a>
               </div>
             )}
 
