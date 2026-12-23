@@ -333,10 +333,10 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
     },
     destinations: {
-      kicker: 'أبرز المعالم في قيرغيزستان',
+      kicker: 'الموسم الشتوي 2026/27',
       heading: 'وجهاتنا السياحية',
       subheading:
-        'استكشف أجمل 6 وجهات طبيعية في قيرغيزستان عبر جولة تفاعلية واختر برنامجك المثالي.',
+        'استكشف 4 وجهات شتوية في قيرغيزستان عبر جولة تفاعلية واختر برنامجك المثالي.',
       planCta: 'احجز الآن',
       prevLabel: 'الوجهة السابقة',
       nextLabel: 'الوجهة التالية',
@@ -348,151 +348,97 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
-          title: 'بيشكيك وضواحيها',
-          subtitle: 'ألا أرتشا · تشونكورتشاك · ألاميدين',
+          image: 'src/assets/images/winter_bishkek.jpg',
+          title: 'بيشكيك في الشتاء',
+          subtitle: 'ساحة ألا-تو · أضواء العيد · سوق أوش',
           shortDescription:
-            'العاصمة الخضراء وثلاثة أودية جبلية ساحرة قريبة: ألا أرتشا، تشونكورتشاك، ووادي ألاميدين.',
+            'عاصمة مكسوة بالثلوج عند سفوح الجبال: ساحة ألا-تو الاحتفالية ومطاعم حلال دافئة وسوق شرقي.',
           accentColor: '#123E63',
-          programTitle: 'برنامج بيشكيك والأودية المحيطة',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programTitle: 'برنامج الجولة: بيشكيك في الشتاء',
+          programDuration: 'مسار لمدة يومين (يمكن دمجه مع الجبال)',
           programItinerary: [
             {
               day: 'اليوم 1',
-              plan: 'الاستقبال الخاص في مطار مناس، التوجه إلى الفندق في بيشكيك، وجولة مسائية في المطاعم الحلال.',
+              plan: 'الاستقبال في مطار ماناس، تسجيل الدخول في الفندق وجولة مسائية في ساحة ألا-تو.',
             },
             {
               day: 'اليوم 2',
-              plan: 'رحلة عائلية في منتزه ألا أرتشا الوطني بين الأنهار الجليدية وغابات الصنوبر.',
-            },
-            {
-              day: 'اليوم 3',
-              plan: 'زيارة مرتفعات تشونكورتشاك البانورامية والتمتع بشلالات وادي ألاميدين.',
+              plan: 'جولة في المدينة: حديقة بانفيلوف، سوق أوش للفواكه المجففة والتوابل، وعشاء من المطبخ المحلي.',
             },
           ],
         },
         {
-          id: 'issyk-kul',
-          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
-          title: 'بحيرة إيسيك كول',
-          subtitle: 'المنتجعات الشاطئية · وادي غريغوريفسكوي',
+          id: 'ala-archa',
+          image: 'src/assets/images/winter_ala_archa.jpg',
+          title: 'ألا-أرتشا في الشتاء',
+          subtitle: 'أشجار التنوب المثلجة · نهر جليدي · 40 كم من بيشكيك',
           shortDescription:
-            'بحيرة جبلية فيروزية تضم أرقى المنتجعات العائلية مع جولة إلى وادي غريغوريفسكوي الأخضر.',
+            'محمية وطنية على بعد ساعة من المدينة: أشجار تنوب تحت الثلج وقمم صخرية وهدوء الوادي الشتوي.',
           accentColor: '#0E7490',
-          programTitle: 'برنامج بحيرة إيسيك كول ووادي غريغوريفسكوي',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+          programTitle: 'برنامج الجولة: محمية ألا-أرتشا الوطنية',
+          programDuration: 'مسار ليوم واحد',
           programItinerary: [
             {
-              day: 'اليوم 1',
-              plan: 'الانتقال إلى الساحل الشمالي لبحيرة إيسيك كول والإقامة في منتجع شاطئي عائلي هادئ.',
+              day: 'الصباح',
+              plan: 'الانطلاق من بيشكيك إلى محمية ألا-أرتشا — حوالي 40 كم، نحو ساعة.',
             },
             {
-              day: 'اليوم 2',
-              plan: 'رحلة إلى وادي غريغوريفسكوي الخلاب بين المروج والأنهار وغداء حلال وسط الطبيعة.',
+              day: 'النهار',
+              plan: 'نزهة على درب مثلج بمحاذاة النهر وتصوير بين أشجار التنوب وشاي ساخن مع إطلالة جبلية.',
             },
             {
-              day: 'اليوم 3',
-              plan: 'جولة بحرية خاصة في البحيرة الصافية مع وقت حر للاسترخاء والاستمتاع بالينابيع الدافئة.',
+              day: 'المساء',
+              plan: 'العودة إلى بيشكيك وعشاء في مطعم حلال.',
+            },
+          ],
+        },
+        {
+          id: 'chunkurchak',
+          image: 'src/assets/images/winter_chunkurchak.jpg',
+          title: 'تشونكورتشاك',
+          subtitle: 'منتجع تزلج · مصاعد · بالقرب من بيشكيك',
+          shortDescription:
+            'أقرب منتجع تزلج إلى العاصمة: منحدرات واسعة للمبتدئين ومصاعد وإطلالة على القمم المثلجة.',
+          accentColor: '#1D4ED8',
+          programTitle: 'برنامج الجولة: التزلج في تشونكورتشاك',
+          programDuration: 'مسار ليوم واحد',
+          programItinerary: [
+            {
+              day: 'الصباح',
+              plan: 'الانطلاق من بيشكيك إلى وادي تشونكورتشاك — حوالي ساعة.',
+            },
+            {
+              day: 'النهار',
+              plan: 'استئجار معدات التزلج والتزلج على الألواح، درس مع مدرب للمبتدئين، وتزلج بالإطارات للأطفال.',
+            },
+            {
+              day: 'المساء',
+              plan: 'غداء في مقهى بإطلالة جبلية والعودة إلى بيشكيك.',
             },
           ],
         },
         {
           id: 'karakol',
-          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
-          title: 'مدينة كاراكول',
-          subtitle: 'وادي أك سو · التلفريك · جبال تيان شان',
+          image: 'src/assets/images/winter_karakol.jpg',
+          title: 'كاراكول',
+          subtitle: 'منتجع تزلج · إطلالة على إيسيك-كول · ينابيع حارة',
           shortDescription:
-            'بوابة جبال تيان شان الساحرة: وادي أك سو الأخضر والينابيع الدافئة وصعود التلفريك البانورامي.',
-          accentColor: '#A16207',
-          programTitle: 'برنامج كاراكول ووادي أك سو والتلفريك',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
+            'أشهر منتجع تزلج في البلاد: مسارات بين أشجار التنوب تطل على إيسيك-كول وينابيع دافئة بعد التزلج.',
+          accentColor: '#334155',
+          programTitle: 'برنامج الجولة: كاراكول والينابيع الحارة',
+          programDuration: 'مسار لمدة 3 أيام (يمكن تمديده إلى 5–7 أيام)',
           programItinerary: [
             {
               day: 'اليوم 1',
-              plan: 'الوصول إلى كاراكول وجولة تعريفية هادئة مع عشاء حلال من المطبخ المحلي الأصيل.',
+              plan: 'الانتقال من بيشكيك إلى كاراكول على طول شاطئ إيسيك-كول وتسجيل الدخول في الفندق.',
             },
             {
               day: 'اليوم 2',
-              plan: 'الصعود بالتلفريك نحو القمم الجبلية لتيان شان للاستمتاع بإطلالة ساحرة على إيسيك كول.',
+              plan: 'قاعدة كاراكول للتزلج: المصاعد والمسارات بين أشجار التنوب وإطلالة على إيسيك-كول.',
             },
             {
               day: 'اليوم 3',
-              plan: 'زيارة وادي أك سو وسط غابات الصنوبر الكثيفة والينابيع المعدنية الدافئة.',
-            },
-          ],
-        },
-        {
-          id: 'suusamyr',
-          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
-          title: 'وادي سوسامير',
-          subtitle: 'المروج المرتفعة · ممر تو أشو',
-          shortDescription:
-            'مروج ألبية خضراء شاسعة خلف ممر تو أشو الجبلي الساحر، مثالية لركوب الخيل والاسترخاء.',
-          accentColor: '#047857',
-          programTitle: 'برنامج ممر تو أشو ووادي سوسامير',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
-          programItinerary: [
-            {
-              day: 'اليوم 1',
-              plan: 'انطلاق بسيارات الدفع الرباعي 4×4 عبر ممر تو أشو الجبلي مع محطات تصوير بانورامية.',
-            },
-            {
-              day: 'اليوم 2',
-              plan: 'يوم عائلي وسط مروج سوسامير الخضراء مع تجربة ركوب الخيل وغداء حلال بجانب النهر.',
-            },
-            {
-              day: 'اليوم 3',
-              plan: 'نزهة صباحية في المراعي المرتفعة والعودة المريحة إلى العاصمة بيشكيك.',
-            },
-          ],
-        },
-        {
-          id: 'son-kul',
-          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
-          title: 'بحيرة سون كول',
-          subtitle: 'مخيمات اليورت · المراعي المرتفعة',
-          shortDescription:
-            'بحيرة مرتفعة ساحرة على علو 3,016 متراً بين المراعي الجبلية ومخيمات اليورت التقليدية المريحة.',
-          accentColor: '#1D4ED8',
-          programTitle: 'برنامج بحيرة سون كول ومخيمات اليورت',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
-          programItinerary: [
-            {
-              day: 'اليوم 1',
-              plan: 'رحلة عبر الممرات الجبلية إلى بحيرة سون كول والإقامة في مخيم يورت عائلي مجهز ومريح.',
-            },
-            {
-              day: 'اليوم 2',
-              plan: 'جولات في المراعي المرتفعة، التعرف على الضيافة البدوية الأصيلة، وتجربة ركوب الخيل.',
-            },
-            {
-              day: 'اليوم 3',
-              plan: 'الاستمتاع بشروق الشمس الهادئ على ضفاف البحيرة ثم العودة المريحة.',
-            },
-          ],
-        },
-        {
-          id: 'sary-chelek',
-          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
-          title: 'محمية ساري تشيليك',
-          subtitle: 'البحيرات الجبلية · الغابات البكر',
-          shortDescription:
-            'محمية طبيعية ساحرة في غرب تيان شان تضم بحيرات جبلية فيروزية وغابات الجوز والصنوبر الكثيفة.',
-          accentColor: '#15803D',
-          programTitle: 'برنامج محمية ساري تشيليك الطبيعية',
-          programDuration: 'جولة 3 أيام قابلة للتمديد (5–10 أيام)',
-          programItinerary: [
-            {
-              day: 'اليوم 1',
-              plan: 'الوصول إلى منطقة أركيت الهادئة والإقامة في منتجع جبلي قريب من بوابة المحمية.',
-            },
-            {
-              day: 'اليوم 2',
-              plan: 'جولة ساحرة على ضفاف بحيرة ساري تشيليك واستكشاف غابات الجوز والصنوبر الكثيفة.',
-            },
-            {
-              day: 'اليوم 3',
-              plan: 'زيارة البحيرات الجبلية الصغيرة ونقاط الإطلالة البانورامية قبل العودة.',
+              plan: 'الاسترخاء في ينابيع آك-سو الحارة وسط الثلوج والعودة إلى بيشكيك.',
             },
           ],
         },
@@ -848,10 +794,10 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
     },
     destinations: {
-      kicker: 'Signature Landscapes',
+      kicker: 'Winter season 2026/27',
       heading: 'Top Destinations',
       subheading:
-        'Explore six iconic Kyrgyz landscapes in an interactive 3D orbit and open the itinerary that fits your journey.',
+        'Spin the 3D orbit of four winter destinations in Kyrgyzstan and open the itinerary that fits your journey.',
       planCta: 'Tour Details & Book',
       prevLabel: 'Previous destination',
       nextLabel: 'Next destination',
@@ -863,151 +809,97 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
-          title: 'Bishkek & Surroundings',
-          subtitle: 'Ala-Archa · Chunkurchak · Alamedin',
+          image: 'src/assets/images/winter_bishkek.jpg',
+          title: 'Bishkek in Winter',
+          subtitle: 'Ala-Too Square · Holiday lights · Osh Bazaar',
           shortDescription:
-            'Leafy alpine capital paired with three scenic mountain gorges nearby: Ala-Archa, Chunkurchak, and Alamedin.',
+            'A snowy capital at the foot of the mountains: festive Ala-Too Square, cosy halal restaurants and an oriental bazaar.',
           accentColor: '#123E63',
-          programTitle: 'Bishkek & Tien Shan Gorges Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programTitle: 'Itinerary: Bishkek in Winter',
+          programDuration: '2-day route (easy to combine with the mountains)',
           programItinerary: [
             {
               day: 'Day 1',
-              plan: 'VIP arrival at Manas Airport, hotel check-in in Bishkek, and certified halal welcome dinner.',
+              plan: 'Meet at Manas Airport, hotel check-in and an evening walk around the festive Ala-Too Square.',
             },
             {
               day: 'Day 2',
-              plan: 'Guided family excursion through Ala-Archa National Park’s glacial river and spruce trails.',
-            },
-            {
-              day: 'Day 3',
-              plan: 'Panoramic drive to Chunkurchak plateau and afternoon nature walk in Alamedin Gorge.',
+              plan: 'City tour: Panfilov Park, Osh Bazaar with dried fruit and spices, and dinner with national cuisine.',
             },
           ],
         },
         {
-          id: 'issyk-kul',
-          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
-          title: 'Issyk-Kul Lake',
-          subtitle: 'Shoreline Resorts · Grigoryevskoye Gorge',
+          id: 'ala-archa',
+          image: 'src/assets/images/winter_ala_archa.jpg',
+          title: 'Ala-Archa in Winter',
+          subtitle: 'Snowy spruces · Glacier river · 40 km from Bishkek',
           shortDescription:
-            'Crystal turquoise alpine lake lined with private resorts and scenic drives into Grigoryevskoye Gorge.',
+            'A national park an hour from the city: Tian Shan spruces under snow, rocky peaks and the quiet of a winter gorge.',
           accentColor: '#0E7490',
-          programTitle: 'Lake Issyk-Kul & Grigoryevskoye Gorge Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+          programTitle: 'Itinerary: Ala-Archa National Park',
+          programDuration: '1-day route',
           programItinerary: [
             {
-              day: 'Day 1',
-              plan: 'Private transfer to Lake Issyk-Kul’s northern shore and check-in at a serene lakefront resort.',
+              day: 'Morning',
+              plan: 'Drive from Bishkek to Ala-Archa National Park — about 40 km, roughly 1 hour.',
             },
             {
-              day: 'Day 2',
-              plan: 'Full-day excursion to lush Grigoryevskoye Gorge with riverside meadows and halal lunch.',
+              day: 'Afternoon',
+              plan: 'Walk a snowy trail along the river, photos among the spruces and hot tea with a mountain view.',
             },
             {
-              day: 'Day 3',
-              plan: 'Relaxing private lake cruise, beach leisure, and optional mineral thermal spring visit.',
+              day: 'Evening',
+              plan: 'Return to Bishkek and dinner at a halal restaurant.',
+            },
+          ],
+        },
+        {
+          id: 'chunkurchak',
+          image: 'src/assets/images/winter_chunkurchak.jpg',
+          title: 'Chunkurchak',
+          subtitle: 'Ski resort · Chairlifts · Close to Bishkek',
+          shortDescription:
+            'The closest ski resort to the capital: wide beginner slopes, chairlifts and a panorama of snowy peaks.',
+          accentColor: '#1D4ED8',
+          programTitle: 'Itinerary: Skiing in Chunkurchak',
+          programDuration: '1-day route',
+          programItinerary: [
+            {
+              day: 'Morning',
+              plan: 'Drive from Bishkek to the Chunkurchak gorge — about 1 hour.',
+            },
+            {
+              day: 'Afternoon',
+              plan: 'Ski and snowboard rental, a lesson with an instructor for beginners, tubing for kids.',
+            },
+            {
+              day: 'Evening',
+              plan: 'Lunch at a café with a mountain view and return to Bishkek.',
             },
           ],
         },
         {
           id: 'karakol',
-          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
-          title: 'Karakol City',
-          subtitle: 'Ak-Suu Gorge · Cable Car · Tien Shan',
+          image: 'src/assets/images/winter_karakol.jpg',
+          title: 'Karakol',
+          subtitle: 'Ski resort · Issyk-Kul views · Hot springs',
           shortDescription:
-            'Gateway to the Tien Shan peaks featuring evergreen Ak-Suu Gorge, hot springs, and panoramic cable car rides.',
-          accentColor: '#A16207',
-          programTitle: 'Karakol, Ak-Suu & Cable Car Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
+            'The country’s main ski resort: runs among spruces overlooking Issyk-Kul, and warm springs after skiing.',
+          accentColor: '#334155',
+          programTitle: 'Itinerary: Karakol and hot springs',
+          programDuration: '3-day route (extendable to 5–7 days)',
           programItinerary: [
             {
               day: 'Day 1',
-              plan: 'Arrival in Karakol, charming heritage tour, and regional certified halal dinner.',
+              plan: 'Drive from Bishkek to Karakol along the shore of Issyk-Kul and hotel check-in.',
             },
             {
               day: 'Day 2',
-              plan: 'Scenic cable car ascent into the Tien Shan ridges overlooking snow peaks and Lake Issyk-Kul.',
+              plan: 'Karakol ski base: chairlifts, runs among spruces and views of Issyk-Kul.',
             },
             {
               day: 'Day 3',
-              plan: 'Relaxing excursion into lush Ak-Suu Gorge with towering spruce forests and thermal springs.',
-            },
-          ],
-        },
-        {
-          id: 'suusamyr',
-          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
-          title: 'Suusamyr Valley',
-          subtitle: 'Highland Meadows · Too-Ashuu Pass',
-          shortDescription:
-            'Sweeping emerald summer pastures beyond dramatic Too-Ashuu Pass, wildflower rivers, and gentle rides.',
-          accentColor: '#047857',
-          programTitle: 'Too-Ashuu Pass & Suusamyr Valley Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
-          programItinerary: [
-            {
-              day: 'Day 1',
-              plan: 'Private 4×4 ascent over Too-Ashuu Mountain Pass with panoramic Tien Shan photo stops.',
-            },
-            {
-              day: 'Day 2',
-              plan: 'Unhurried family day across Suusamyr’s green pastures with horseback rides and riverside lunch.',
-            },
-            {
-              day: 'Day 3',
-              plan: 'Morning nature walk through wildflower meadows and scenic return drive to Bishkek.',
-            },
-          ],
-        },
-        {
-          id: 'son-kul',
-          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
-          title: 'Son-Kul Lake',
-          subtitle: 'Yurt Camps · High-Altitude Pastures',
-          shortDescription:
-            'Mirror-like highland lake at 3,016 m framed by alpine pastures and warm traditional yurt camps.',
-          accentColor: '#1D4ED8',
-          programTitle: 'Son-Kul Lake & Yurt Experience Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
-          programItinerary: [
-            {
-              day: 'Day 1',
-              plan: 'Scenic mountain pass crossing to Son-Kul Lake and check-in at a comfortable private yurt camp.',
-            },
-            {
-              day: 'Day 2',
-              plan: 'Explore sweeping 3,016 m jailoo pastures, experience nomadic hospitality, and ride horses.',
-            },
-            {
-              day: 'Day 3',
-              plan: 'Sunrise reflection walk along the tranquil alpine shore before descending back toward the valley.',
-            },
-          ],
-        },
-        {
-          id: 'sary-chelek',
-          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
-          title: 'Sary-Chelek Reserve',
-          subtitle: 'Alpine Lakes · Ancient Forests',
-          shortDescription:
-            'Biosphere reserve of emerald mountain lakes surrounded by dense wild walnut and spruce forests.',
-          accentColor: '#15803D',
-          programTitle: 'Sary-Chelek Biosphere Reserve Itinerary',
-          programDuration: '3-Day Highlight Route (Expandable 5–10 Days)',
-          programItinerary: [
-            {
-              day: 'Day 1',
-              plan: 'Scenic arrival in the Arkit foothills and check-in at a peaceful mountain lodge near the reserve.',
-            },
-            {
-              day: 'Day 2',
-              plan: 'Guided nature exploration along Sary-Chelek Lake surrounded by ancient walnut and spruce forests.',
-            },
-            {
-              day: 'Day 3',
-              plan: 'Visit the chain of smaller alpine lakes and ridge viewpoints before the return transfer.',
+              plan: 'Relax in the Ak-Suu hot springs surrounded by snow and return to Bishkek.',
             },
           ],
         },
@@ -1364,10 +1256,10 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       ],
     },
     destinations: {
-      kicker: 'Ключевые регионы Кыргызстана',
+      kicker: 'Зимний сезон 2026/27',
       heading: 'Наши направления',
       subheading:
-        'Вращайте 3D-орбиту из 6 главных жемчужин Кыргызстана и откройте программу выбранного путешествия.',
+        'Вращайте 3D-орбиту из 4 зимних направлений Кыргызстана и откройте программу выбранного путешествия.',
       planCta: 'Подробнее о туре',
       prevLabel: 'Предыдущее направление',
       nextLabel: 'Следующее направление',
@@ -1379,151 +1271,97 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
       items: [
         {
           id: 'bishkek',
-          image: 'src/assets/images/dest_bishkek_city_1796381477000.jpg',
-          title: 'Бишкек и окрестности',
-          subtitle: 'Ала-Арча · Чункурчак · Аламедин',
+          image: 'src/assets/images/winter_bishkek.jpg',
+          title: 'Бишкек зимой',
+          subtitle: 'Площадь Ала-Тоо · Новогодние огни · Ошский базар',
           shortDescription:
-            'Уютная столица у подножия снежных вершин и три горных ущелья рядом: Ала-Арча, Чункурчак и Аламедин.',
+            'Заснеженная столица у подножия гор: праздничная площадь Ала-Тоо, уютные халяль-рестораны и восточный базар.',
           accentColor: '#123E63',
-          programTitle: 'Программа тура: Бишкек и горные ущелья',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programTitle: 'Программа тура: Бишкек зимой',
+          programDuration: 'Маршрут 2 дня (легко совместить с горами)',
           programItinerary: [
             {
               day: 'День 1',
-              plan: 'Встреча в аэропорту Манас, размещение в отеле Бишкека и прогулка по паркам и халяль-ресторанам.',
+              plan: 'Встреча в аэропорту Манас, размещение в отеле и вечерняя прогулка по праздничной площади Ала-Тоо.',
             },
             {
               day: 'День 2',
-              plan: 'Экскурсия в Национальный парк Ала-Арча вдоль ледниковой реки и вековых тянь-шаньских елей.',
-            },
-            {
-              day: 'День 3',
-              plan: 'Выезд на панорамное плато Чункурчак и отдых в прохладном ущелье Аламедин с водопадами.',
+              plan: 'Обзорная экскурсия: парк Панфилова, Ошский базар с сухофруктами и специями, ужин национальной кухней.',
             },
           ],
         },
         {
-          id: 'issyk-kul',
-          image: 'src/assets/images/dest_issyk_kul_1796377771853.jpg',
-          title: 'Озеро Иссык-Куль',
-          subtitle: 'Курорты побережья · Ущелье Григорьевское',
+          id: 'ala-archa',
+          image: 'src/assets/images/winter_ala_archa.jpg',
+          title: 'Зимняя Ала-Арча',
+          subtitle: 'Заснеженные ели · Ледниковая река · 40 км от Бишкека',
           shortDescription:
-            'Бирюзовое высокогорное озеро с комфортными курортами и выездом в зелёное Григорьевское ущелье.',
+            'Национальный парк в часе езды от города: тянь-шаньские ели в снегу, скалы и тишина зимнего ущелья.',
           accentColor: '#0E7490',
-          programTitle: 'Программа тура: Иссык-Куль и Григорьевское ущелье',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+          programTitle: 'Программа тура: Национальный парк Ала-Арча',
+          programDuration: 'Маршрут 1 день',
           programItinerary: [
             {
-              day: 'День 1',
-              plan: 'Переезд на северное побережье Иссык-Куля и размещение на закрытом семейном курорте у воды.',
+              day: 'Утро',
+              plan: 'Выезд из Бишкека в национальный парк Ала-Арча — около 40 км, примерно 1 час в пути.',
             },
             {
-              day: 'День 2',
-              plan: 'Поездка в Григорьевское ущелье: альпийские луга, горная река и халяль-пикник среди елей.',
+              day: 'День',
+              plan: 'Прогулка по заснеженной тропе вдоль реки, фотосессия среди елей и горячий чай с видом на горы.',
             },
             {
-              day: 'День 3',
-              plan: 'Прогулка на катере по бирюзовому озеру, отдых на пляже и посещение термальных источников.',
+              day: 'Вечер',
+              plan: 'Возвращение в Бишкек и ужин в халяль-ресторане.',
+            },
+          ],
+        },
+        {
+          id: 'chunkurchak',
+          image: 'src/assets/images/winter_chunkurchak.jpg',
+          title: 'Чункурчак',
+          subtitle: 'Горнолыжная база · Подъёмники · Рядом с Бишкеком',
+          shortDescription:
+            'Ближайший к столице горнолыжный курорт: широкие склоны для новичков, подъёмники и панорама снежных вершин.',
+          accentColor: '#1D4ED8',
+          programTitle: 'Программа тура: катание в Чункурчаке',
+          programDuration: 'Маршрут 1 день',
+          programItinerary: [
+            {
+              day: 'Утро',
+              plan: 'Выезд из Бишкека в ущелье Чункурчак — около 1 часа в пути.',
+            },
+            {
+              day: 'День',
+              plan: 'Прокат лыж и сноубордов, занятие с инструктором для начинающих, тюбинг для детей.',
+            },
+            {
+              day: 'Вечер',
+              plan: 'Обед в кафе с видом на горы и возвращение в Бишкек.',
             },
           ],
         },
         {
           id: 'karakol',
-          image: 'src/assets/images/dest_karakol_valley_1796377771896.jpg',
-          title: 'Город Каракол',
-          subtitle: 'Ущелье Ак-Суу · Канатная дорога · Тянь-Шань',
+          image: 'src/assets/images/winter_karakol.jpg',
+          title: 'Каракол',
+          subtitle: 'Горнолыжная база · Вид на Иссык-Куль · Горячие источники',
           shortDescription:
-            'Ворота в горы Тянь-Шаня: ущелье Ак-Суу с тёплыми источниками и подъём на панорамной канатной дороге.',
-          accentColor: '#A16207',
-          programTitle: 'Программа тура: Каракол, Ак-Суу и канатная дорога',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
+            'Главный горнолыжный курорт страны: трассы среди елей с видом на Иссык-Куль и тёплые источники после катания.',
+          accentColor: '#334155',
+          programTitle: 'Программа тура: Каракол и горячие источники',
+          programDuration: 'Маршрут 3 дня (расширяется до 5–7 дней)',
           programItinerary: [
             {
               day: 'День 1',
-              plan: 'Прибытие в Каракол, обзорная прогулка по городу и ужин из фирменных халяль-блюд региона.',
+              plan: 'Переезд из Бишкека в Каракол вдоль берега Иссык-Куля и размещение в отеле.',
             },
             {
               day: 'День 2',
-              plan: 'Подъём на канатной дороге на панорамные вершины Тянь-Шаня с видами на Иссык-Куль.',
+              plan: 'Горнолыжная база Каракол: подъёмники, трассы среди елей и вид на Иссык-Куль.',
             },
             {
               day: 'День 3',
-              plan: 'Поездка в живописное ущелье Ак-Суу, еловые леса и отдых в целебных термальных ваннах.',
-            },
-          ],
-        },
-        {
-          id: 'suusamyr',
-          image: 'src/assets/images/dest_suusamyr_valley_1796379136918.jpg',
-          title: 'Долина Суусамыр',
-          subtitle: 'Высокогорные луга · Перевал Тоо-Ашуу',
-          shortDescription:
-            'Изумрудные высокогорные луга за живописным перевалом Тоо-Ашуу, чистые реки и конные прогулки.',
-          accentColor: '#047857',
-          programTitle: 'Программа тура: Перевал Тоо-Ашуу и долина Суусамыр',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
-          programItinerary: [
-            {
-              day: 'День 1',
-              plan: 'Выезд на внедорожниках 4×4 через перевал Тоо-Ашуу с фотоостановками на панорамных высотах.',
-            },
-            {
-              day: 'День 2',
-              plan: 'Отдых среди бескрайних лугов Суусамыра, катание на лошадях и семейный пикник у реки.',
-            },
-            {
-              day: 'День 3',
-              plan: 'Утренние прогулки по альпийским пастбищам и комфортное возвращение в Бишкек.',
-            },
-          ],
-        },
-        {
-          id: 'son-kul',
-          image: 'src/assets/images/dest_son_kul_1796377771225.jpg',
-          title: 'Озеро Сон-Куль',
-          subtitle: 'Юрточные лагеря · Высокогорные пастбища',
-          shortDescription:
-            'Заповедное озеро на высоте 3 016 м среди альпийских пастбищ с комфортными юрточными лагерями.',
-          accentColor: '#1D4ED8',
-          programTitle: 'Программа тура: Высокогорное озеро Сон-Куль',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
-          programItinerary: [
-            {
-              day: 'День 1',
-              plan: 'Живописная дорога через горный перевал к озеру Сон-Куль и размещение в уютном юрточном лагере.',
-            },
-            {
-              day: 'День 2',
-              plan: 'Прогулки по высокогорным пастбищам, знакомство с традициями кочевников и конные маршруты.',
-            },
-            {
-              day: 'День 3',
-              plan: 'Встреча рассвета у зеркальной глади озера на высоте 3 016 м и выезд обратно в долину.',
-            },
-          ],
-        },
-        {
-          id: 'sary-chelek',
-          image: 'src/assets/images/dest_sary_chelek_reserve_1796399635063.jpg',
-          title: 'Заповедник Сары-Челек',
-          subtitle: 'Горные озёра · Реликтовые леса',
-          shortDescription:
-            'Биосферный заповедник западного Тянь-Шаня с изумрудными горными озёрами и ореховыми лесами.',
-          accentColor: '#15803D',
-          programTitle: 'Программа тура: Биосферный заповедник Сары-Челек',
-          programDuration: 'Маршрут 3 дня (расширяется до 5–10 дней)',
-          programItinerary: [
-            {
-              day: 'День 1',
-              plan: 'Переезд в живописный регион Аркит и размещение в уютном гостевом комплексе у границ заповедника.',
-            },
-            {
-              day: 'День 2',
-              plan: 'Прогулка вдоль горного озера Сары-Челек, осмотр реликтовых ореховых и еловых лесов.',
-            },
-            {
-              day: 'День 3',
-              plan: 'Посещение каскада малых горных озёр и панорамных смотровых площадок, обратная дорога.',
+              plan: 'Отдых в горячих источниках Ак-Суу среди снегов и возвращение в Бишкек.',
             },
           ],
         },
