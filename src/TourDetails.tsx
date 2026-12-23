@@ -23,11 +23,13 @@ export interface TourPackage {
   subtitle: string;
   summary: string;
   itinerary: { day: string; plan: string }[];
+  included?: string[];
 }
 
 // Фото для карточек туров.
 const TOUR_IMAGES: Record<string, string> = {
-  'program-winter-6d': 'src/assets/images/winter_karakol.jpg',
+  'program-winter-7d': 'src/assets/images/winter_karakol.jpg',
+  'program-winter-6d': 'src/assets/images/winter_bishkek.jpg',
   'program-winter-5d': 'src/assets/images/winter_chunkurchak.jpg',
   'program-winter-4d': 'src/assets/images/winter_ala_archa.jpg',
   'program-5d': 'src/assets/images/dest_ala_archa_1796377771116.jpg',
@@ -424,7 +426,7 @@ export function TourDetailsPage({
               <div>
                 <h2 className="text-xl font-bold text-[#123E63]">{ui.included}</h2>
                 <ul className="mt-3 space-y-2.5">
-                  {ui.includedList.map((x) => (
+                  {(pkg.included ?? ui.includedList).map((x) => (
                     <li key={x} className="flex gap-2.5 text-[15px] text-slate-700">
                       <Check className="w-4 h-4 mt-1 text-[#123E63] shrink-0" />
                       {x}

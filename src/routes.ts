@@ -14,7 +14,8 @@ export type PlaceId =
   | 'suusamyr'
   | 'chunkurchak'
   | 'alamedin'
-  | 'kashkaSuu';
+  | 'kashkaSuu'
+  | 'karakolSki';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -74,6 +75,11 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
     lng: 74.62,
     name: { ar: 'تشونغورچاك', en: 'Chunkurchak', ru: 'Чункурчак' },
   },
+  karakolSki: {
+    lat: 42.425,
+    lng: 78.52,
+    name: { ar: 'منتجع كاراكول للتزلج', en: 'Karakol Ski Resort', ru: 'Горнолыжная база Каракол' },
+  },
   kashkaSuu: {
     lat: 42.645,
     lng: 74.53,
@@ -88,6 +94,7 @@ export const PLACES: Record<PlaceId, { lat: number; lng: number; name: Record<La
 
 // For each program, the places visited in each itinerary step (same order as the steps).
 export const PROGRAM_ROUTES: Record<string, PlaceId[][]> = {
+  'program-winter-7d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['karakol'], ['jetiOguz', 'karakol'], ['karakolSki', 'karakol'], ['bishkek'], ['manas']],
   'program-winter-6d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['kashkaSuu', 'bishkek'], ['burana', 'bishkek'], ['manas']],
   'program-winter-5d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['kashkaSuu', 'bishkek'], ['manas']],
   'program-winter-4d': [['manas', 'bishkek', 'alaArcha', 'bishkek'], ['chunkurchak', 'bishkek'], ['alamedin', 'bishkek'], ['manas']],
@@ -117,10 +124,10 @@ const KARA_BALTA: LatLng = [42.81, 73.85];
 const TYUP: LatLng = [42.73, 78.37];
 
 const CHUI: PlaceId[] = ['manas', 'bishkek', 'alaArcha', 'burana', 'chonKemin', 'chunkurchak', 'alamedin', 'kashkaSuu'];
-const ISSYK: PlaceId[] = ['cholponAta', 'karakol', 'jetiOguz', 'barskoon'];
+const ISSYK: PlaceId[] = ['cholponAta', 'karakol', 'jetiOguz', 'barskoon', 'karakolSki'];
 
 const CHOLPON_ATA: LatLng = [42.649, 77.083];
-const EAST: PlaceId[] = ['karakol', 'jetiOguz'];
+const EAST: PlaceId[] = ['karakol', 'jetiOguz', 'karakolSki'];
 
 function via(a: PlaceId, b: PlaceId): LatLng[] {
   const raw = viaRaw(a, b);
@@ -173,6 +180,8 @@ const LEG_KM: Record<string, number> = {
   'bishkek|chunkurchak': 35,
   'bishkek|alamedin': 45,
   'bishkek|kashkaSuu': 35,
+  'bishkek|karakol': 400,
+  'karakol|karakolSki': 15,
   'bishkek|alaArcha': 40,
   'bishkek|burana': 80,
   'alaArcha|burana': 115,
