@@ -287,7 +287,7 @@ function buildWhatsAppUrl(message: string): string {
   );
 }
 const LOGO_IMAGE = 'src/assets/images/nahr_logo.png';
-const HERO_IMAGE = 'src/assets/images/winter_karakol.jpg';
+const HERO_IMAGE = 'src/assets/images/winter_hero_alaarcha.jpg';
 const DESTINATIONS_BACKDROP_IMAGE =
   'src/assets/images/destinations_tianshan_backdrop_1796400626582.jpg';
 
@@ -3217,7 +3217,7 @@ export default function App() {
               src={HERO_IMAGE}
               alt={t.hero.headline}
               fallbackTitle={t.brand}
-              className="absolute inset-0 w-full h-full object-cover object-center"
+              className="absolute inset-0 w-full h-full object-cover object-[50%_65%]"
             />
 
             {/* Measured Contrast Scrim */}
@@ -3225,18 +3225,18 @@ export default function App() {
               aria-hidden="true"
               className={`absolute inset-0 ${
                 isRtl
-                  ? 'bg-gradient-to-l from-[#071A2B]/95 via-[#0A2236]/85 to-[#0B2536]/45'
-                  : 'bg-gradient-to-r from-[#071A2B]/95 via-[#0A2236]/85 to-[#0B2536]/45'
+                  ? 'bg-gradient-to-l from-[#071A2B]/80 via-[#0A2236]/45 to-transparent'
+                  : 'bg-gradient-to-r from-[#071A2B]/80 via-[#0A2236]/45 to-transparent'
               }`}
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#071A2B]/90 via-transparent to-[#071A2B]/40"
+              className="absolute inset-0 bg-gradient-to-t from-[#071A2B]/70 via-transparent to-[#071A2B]/25"
             />
             {/* Winter: cool icy tint and falling snow */}
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#0B2536]/45 via-[#0E3447]/10 to-transparent mix-blend-multiply"
+              className="absolute inset-0 bg-gradient-to-b from-[#0B2536]/25 via-transparent to-transparent mix-blend-multiply"
             />
             <Snowfall />
 
