@@ -24,10 +24,12 @@ export interface TourPackage {
   summary: string;
   itinerary: { day: string; plan: string }[];
   included?: string[];
+  stays?: string[];
 }
 
 // Фото для карточек туров.
 const TOUR_IMAGES: Record<string, string> = {
+  'program-winter-8d': 'src/assets/images/winter_karakol.jpg',
   'program-winter-7d': 'src/assets/images/winter_karakol.jpg',
   'program-winter-6d': 'src/assets/images/winter_bishkek.jpg',
   'program-winter-5d': 'src/assets/images/winter_chunkurchak.jpg',
@@ -68,6 +70,7 @@ const UI: Record<
     kmTotal: string;
     stops: string;
     km: string;
+    staysTitle: string;
     included: string;
     includedList: string[];
     notIncluded: string;
@@ -101,6 +104,7 @@ const UI: Record<
     kmTotal: 'км в пути',
     stops: 'мест',
     km: 'км',
+    staysTitle: 'Где ночуем',
     included: 'Что включено',
     includedList: [
       'Встреча и проводы в аэропорту',
@@ -140,6 +144,7 @@ const UI: Record<
     kmTotal: 'km on the road',
     stops: 'stops',
     km: 'km',
+    staysTitle: 'Where you stay',
     included: 'What is included',
     includedList: [
       'Airport meet & greet and drop-off',
@@ -179,6 +184,7 @@ const UI: Record<
     kmTotal: 'كم على الطريق',
     stops: 'محطات',
     km: 'كم',
+    staysTitle: 'توزيع الإقامة',
     included: 'ما يشمله البرنامج',
     includedList: [
       'الاستقبال والتوديع من وإلى المطار',
@@ -421,6 +427,20 @@ export function TourDetailsPage({
                 );
               })}
             </ol>
+
+            {pkg.stays && pkg.stays.length > 0 && (
+              <div className="mt-10 rounded-2xl border-s-4 border-[#D4AF37] bg-[#FBF7EA] p-5">
+                <h2 className="text-lg font-bold text-[#123E63]">{ui.staysTitle}</h2>
+                <ul className="mt-2 space-y-1.5">
+                  {pkg.stays.map((x) => (
+                    <li key={x} className="flex gap-2.5 text-[15px] text-slate-700">
+                      <Home className="w-4 h-4 mt-1 text-[#123E63] shrink-0" />
+                      {x}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             <div className="mt-10 grid sm:grid-cols-2 gap-8">
               <div>

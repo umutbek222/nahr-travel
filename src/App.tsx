@@ -67,6 +67,7 @@ interface PackageItem {
   summary: string;
   itinerary: ItineraryStep[];
   included?: string[];
+  stays?: string[];
 }
 
 type WinterIcon = 'ski' | 'springs' | 'forest' | 'lake';
@@ -637,6 +638,37 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
             'المساعدة في تنظيم الأنشطة الشتوية',
           ],
         },
+        {
+          id: 'program-winter-8d',
+          durationBadge: '8 أيام · شتاء',
+          title: 'البرنامج السياحي الشتوي — 8 أيام / 7 ليالٍ',
+          subtitle: 'بيشكيك · ألا أرتشا · تشونكورچاك · إيسيك كول · كاراكول · جيتي أوغوز · جيرغالان',
+          summary:
+            'أكبر رحلة شتوية من جبال بيشكيك إلى كاراكول عبر بحيرة إيسيك كول: وادي جيتي أوغوز والتزلج في منتجعي كابريز وآلا توو – جيرغالان، مع جولة في العاصمة والتسوق.',
+          itinerary: [
+            { day: 'اليوم 1 · منتزه ألا أرتشا 🏔️', plan: 'الاستقبال من مطار ماناس الدولي والتوجه إلى الفندق وتسجيل الدخول، ثم الإفطار والراحة. الانطلاق إلى منتزه ألا أرتشا الوطني والاستمتاع بالمناظر الجبلية والثلوج والتقاط الصور التذكارية. العودة إلى العاصمة، العشاء والمبيت في الفندق.' },
+            { day: 'اليوم 2 · منتجع تشونكورچاك ❄️', plan: 'الإفطار في الفندق والتوجه إلى منتجع تشونكورچاك. الاستمتاع بالطبيعة الشتوية والمناظر الجبلية وممارسة الأنشطة الشتوية المتاحة حسب الطقس والتشغيل. الغداء في أحد المطاعم الجبلية، ثم العودة إلى بيشكيك للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 3 · التوجه إلى كاراكول 🚗', plan: 'الإفطار وتسجيل الخروج من الفندق، ثم الانطلاق باتجاه مدينة كاراكول عبر بحيرة إيسيك كول والاستمتاع بالمناظر الطبيعية على الطريق، مع التوقف لالتقاط الصور والاستراحة وتناول الغداء. الوصول إلى كاراكول وتسجيل الدخول في الفندق، العشاء والمبيت في كاراكول.' },
+            { day: 'اليوم 4 · وادي جيتي أوغوز – الثيران السبعة ❤️', plan: 'الإفطار في الفندق والتوجه إلى وادي جيتي أوغوز الشهير. مشاهدة التكوينات الصخرية المعروفة باسم الثيران السبعة والقلب المكسور، والاستمتاع بالمناظر الجبلية والثلوج والتقاط الصور. الغداء، ثم العودة إلى كاراكول للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 5 · التزلج والتلفريك في كاراكول 🎿', plan: 'الإفطار في الفندق والتوجه إلى منتجع كابريز للتزلج في كاراكول. الاستمتاع بالتلفريك ومشاهدة الجبال المغطاة بالثلوج، وتجربة الأنشطة الشتوية والتزلج حسب الظروف ومستوى المشاركين. الغداء في المنتجع، ثم العودة إلى الفندق للعشاء والمبيت في كاراكول.' },
+            { day: 'اليوم 6 · منتجع آلا توو – جيرغالان 🏔️', plan: 'الإفطار في الفندق والانطلاق إلى منتجع آلا توو الجديد في منطقة جيرغالان. الاستمتاع بالمناظر الجبلية والثلوج وتجربة التلفريك والتزلج والأنشطة الشتوية المتاحة. الغداء في المنطقة، ثم العودة إلى كاراكول للعشاء والمبيت في الفندق.' },
+            { day: 'اليوم 7 · العودة إلى العاصمة بيشكيك', plan: 'الإفطار في الفندق وتسجيل الخروج والانطلاق باتجاه بيشكيك، والاستمتاع بالمناظر الطبيعية على الطريق مع التوقف للغداء والاستراحة. الوصول إلى بيشكيك وتسجيل الدخول في الفندق، وقت حر للراحة والمبيت في الفندق.' },
+            { day: 'اليوم 8 · جولة المدينة والتسوق 🛍️', plan: 'الإفطار في الفندق. جولة في وسط العاصمة بيشكيك وزيارة ساحة ألا تو التاريخية وأبرز المعالم والأماكن الثقافية، ثم الأسواق والمراكز التجارية للتسوق وشراء الهدايا. التوجه إلى مطار ماناس الدولي للمغادرة.' },
+          ],
+          included: [
+            'الاستقبال والتوديع من وإلى المطار',
+            'الإقامة الفندقية',
+            'المواصلات الخاصة طوال الرحلة',
+            'الوقود وخدمات السائق',
+            'الجولات السياحية المذكورة في البرنامج',
+            'المساعدة في تنظيم الأنشطة الشتوية',
+          ],
+          stays: [
+            'بيشكيك: ليلتان في بداية الرحلة',
+            'كاراكول: 4 ليالٍ',
+            'بيشكيك: ليلة واحدة قبل المغادرة',
+          ],
+        },
       ],
     },
     whyUs: {
@@ -1082,6 +1114,37 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
             'Fuel and driver services',
             'The sightseeing tours listed in the program',
             'Help with arranging winter activities',
+          ],
+        },
+        {
+          id: 'program-winter-8d',
+          durationBadge: '8 days · Winter',
+          title: 'Winter Program — 8 days / 7 nights',
+          subtitle: 'Bishkek · Ala-Archa · Chunkurchak · Issyk-Kul · Karakol · Jeti-Oguz · Jyrgalan',
+          summary:
+            'Our biggest winter journey from the mountains around Bishkek to Karakol via Lake Issyk-Kul: Jeti-Oguz Gorge and skiing at the Karakol and Ala-Too Jyrgalan resorts, plus a city tour and shopping.',
+          itinerary: [
+            { day: 'Day 1 · Ala-Archa National Park 🏔️', plan: 'Meet at Manas International Airport, hotel check-in, breakfast and rest. Drive to Ala-Archa National Park to enjoy the mountain views and snow and take photos. Return to the capital, dinner and overnight at the hotel.' },
+            { day: 'Day 2 · Chunkurchak resort ❄️', plan: 'Breakfast at the hotel and drive to the Chunkurchak resort. Enjoy the winter nature and mountain scenery and the winter activities available (depending on weather and operation). Lunch at a mountain restaurant, return to Bishkek, dinner and overnight at the hotel.' },
+            { day: 'Day 3 · Drive to Karakol 🚗', plan: 'Breakfast and hotel check-out, then drive to Karakol along Lake Issyk-Kul, enjoying the scenery with stops for photos, rest and lunch. Arrive in Karakol and check in, dinner and overnight in Karakol.' },
+            { day: 'Day 4 · Jeti-Oguz Gorge — Seven Bulls ❤️', plan: 'Breakfast at the hotel and drive to the famous Jeti-Oguz Gorge. See the rock formations known as the Seven Bulls and the Broken Heart, enjoy the snowy mountain views and take photos. Lunch, return to Karakol, dinner and overnight at the hotel.' },
+            { day: 'Day 5 · Skiing and cable car in Karakol 🎿', plan: 'Breakfast at the hotel and drive to the Karakol ski resort. Ride the cable car to see the snow-covered mountains and try winter activities and skiing depending on conditions and skill level. Lunch at the resort, return to the hotel, dinner and overnight in Karakol.' },
+            { day: 'Day 6 · Ala-Too resort — Jyrgalan 🏔️', plan: 'Breakfast at the hotel and drive to the new Ala-Too resort in the Jyrgalan area. Enjoy the snowy mountain views and try the cable car, skiing and the winter activities available. Lunch in the area, return to Karakol, dinner and overnight at the hotel.' },
+            { day: 'Day 7 · Return to Bishkek', plan: 'Breakfast, hotel check-out and drive back to Bishkek, enjoying the scenery with a stop for lunch and rest. Arrive in Bishkek and check in, free time to rest and overnight at the hotel.' },
+            { day: 'Day 8 · City tour and shopping 🛍️', plan: 'Breakfast at the hotel. Tour of central Bishkek, the historic Ala-Too Square and the main cultural sights, then markets and shopping malls for shopping and gifts. Transfer to Manas International Airport for departure.' },
+          ],
+          included: [
+            'Airport meet & greet and drop-off',
+            'Hotel accommodation',
+            'Private transport for the whole trip',
+            'Fuel and driver services',
+            'The sightseeing tours listed in the program',
+            'Help with arranging winter activities',
+          ],
+          stays: [
+            'Bishkek: 2 nights at the start of the trip',
+            'Karakol: 4 nights',
+            'Bishkek: 1 night before departure',
           ],
         },
       ],
@@ -1530,6 +1593,37 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
             'Топливо и услуги водителя',
             'Экскурсии, указанные в программе',
             'Помощь в организации зимних развлечений',
+          ],
+        },
+        {
+          id: 'program-winter-8d',
+          durationBadge: '8 дней · Зима',
+          title: 'Зимняя программа — 8 дней / 7 ночей',
+          subtitle: 'Бишкек · Ала-Арча · Чункурчак · Иссык-Куль · Каракол · Джеты-Огуз · Джыргалан',
+          summary:
+            'Самое большое зимнее путешествие от гор Бишкека до Каракола через Иссык-Куль: ущелье Джеты-Огуз и лыжи на курортах Каракол и Ала-Тоо в Джыргалане, экскурсия по столице и шопинг.',
+          itinerary: [
+            { day: 'День 1 · Национальный парк Ала-Арча 🏔️', plan: 'Встреча в международном аэропорту Манас, заселение в отель, завтрак и отдых. Поездка в национальный парк Ала-Арча: горные виды, снег и фото на память. Возвращение в столицу, ужин и ночь в отеле.' },
+            { day: 'День 2 · Курорт Чункурчак ❄️', plan: 'Завтрак в отеле и поездка на курорт Чункурчак. Зимняя природа, горные виды и зимние развлечения (по погоде и работе курорта). Обед в горном ресторане, возвращение в Бишкек, ужин и ночь в отеле.' },
+            { day: 'День 3 · Дорога в Каракол 🚗', plan: 'Завтрак и выселение из отеля, переезд в Каракол вдоль озера Иссык-Куль. Красивые виды по дороге, остановки для фото, отдыха и обеда. Прибытие в Каракол и заселение в отель, ужин и ночь в Караколе.' },
+            { day: 'День 4 · Ущелье Джеты-Огуз — «Семь быков» ❤️', plan: 'Завтрак в отеле и поездка в знаменитое ущелье Джеты-Огуз. Скалы «Семь быков» и «Разбитое сердце», заснеженные горы и фото на память. Обед, возвращение в Каракол, ужин и ночь в отеле.' },
+            { day: 'День 5 · Лыжи и канатная дорога в Караколе 🎿', plan: 'Завтрак в отеле и поездка на горнолыжный курорт Каракол. Подъём на канатной дороге с видом на снежные горы, зимние развлечения и катание на лыжах по условиям и уровню участников. Обед на курорте, возвращение в отель, ужин и ночь в Караколе.' },
+            { day: 'День 6 · Курорт Ала-Тоо — Джыргалан 🏔️', plan: 'Завтрак в отеле и поездка на новый курорт Ала-Тоо в районе Джыргалана. Снежные горы, канатная дорога, лыжи и зимние развлечения. Обед на месте, возвращение в Каракол, ужин и ночь в отеле.' },
+            { day: 'День 7 · Возвращение в Бишкек', plan: 'Завтрак, выселение и переезд в Бишкек. Красивые виды по дороге, остановка на обед и отдых. Прибытие в Бишкек и заселение в отель, свободное время и ночь в отеле.' },
+            { day: 'День 8 · Экскурсия по городу и шопинг 🛍️', plan: 'Завтрак в отеле. Центр Бишкека, историческая площадь Ала-Тоо и главные культурные места, рынки и торговые центры для покупок и подарков. Трансфер в международный аэропорт Манас к вылету.' },
+          ],
+          included: [
+            'Встреча и проводы в аэропорту',
+            'Проживание в отеле',
+            'Личный транспорт на всю поездку',
+            'Топливо и услуги водителя',
+            'Экскурсии, указанные в программе',
+            'Помощь в организации зимних развлечений',
+          ],
+          stays: [
+            'Бишкек: 2 ночи в начале поездки',
+            'Каракол: 4 ночи',
+            'Бишкек: 1 ночь перед вылетом',
           ],
         },
       ],
