@@ -763,7 +763,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         notesLabel: 'ملاحظات إضافية (اختياري)',
         notesPlaceholder: 'أخبرنا عن عدد الأطفال، نوع الإقامة المفضلة، أو أي طلب خاص...',
         submitCta: 'إرسال طلب الحجز',
-        errorRequired: 'يرجى إدخال الاسم الكامل وتحديد وسيلة التواصل.',
+        errorRequired: 'يرجى إدخال رقم الهاتف أو البريد الإلكتروني للتواصل.',
         errorContact: 'يرجى إدخال رقم واتساب أو بريد إلكتروني صحيح.',
         errorDates: 'يجب أن يكون تاريخ المغادرة بعد تاريخ الوصول.',
         successTitle: 'خطوة أخيرة: أرسل الطلب عبر واتساب',
@@ -1242,7 +1242,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         notesLabel: 'Additional Notes (Optional)',
         notesPlaceholder: 'Let us know about children, room preferences, or special requests...',
         submitCta: 'Send Booking Request',
-        errorRequired: 'Please enter your full name and contact details.',
+        errorRequired: 'Please enter a phone number or email so we can reach you.',
         errorContact: 'Please provide a valid WhatsApp number or email address.',
         errorDates: 'Departure date must be after the arrival date.',
         successTitle: 'One last step: send it on WhatsApp',
@@ -1722,7 +1722,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
         notesLabel: 'Пожелания (необязательно)',
         notesPlaceholder: 'Расскажите о детях, предпочтениях по отелям или особых запросах...',
         submitCta: 'Отправить заявку',
-        errorRequired: 'Пожалуйста, укажите ваше имя и контакт для связи.',
+        errorRequired: 'Пожалуйста, укажите телефон или e-mail для связи.',
         errorContact: 'Пожалуйста, введите корректный номер WhatsApp или email.',
         errorDates: 'Дата отъезда должна быть позже даты прилёта.',
         successTitle: 'Последний шаг: отправьте заявку в WhatsApp',
@@ -2418,7 +2418,7 @@ function InquiryForm({
     const trimmedName = name.trim();
     const trimmedContact = contact.trim();
 
-    if (!trimmedName || !trimmedContact) {
+    if (!trimmedContact) {
       setError(t.contact.form.errorRequired);
       return;
     }
@@ -2442,7 +2442,7 @@ function InquiryForm({
     const lines = [
       f.whatsappIntro,
       '',
-      `${f.nameLabel}: ${trimmedName}`,
+      ...(trimmedName ? [`${f.nameLabel}: ${trimmedName}`] : []),
       `${f.contactLabel}: ${trimmedContact}`,
       `${f.arrivalDateLabel}: ${formatEnglishDisplay(arrivalDate)}`,
       `${f.departureDateLabel}: ${formatEnglishDisplay(departureDate)} (${nights} ${f.nightsLabel})`,
@@ -2522,7 +2522,6 @@ function InquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder={t.contact.form.namePlaceholder}
-            required
             className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-[#123E63] focus:outline-none focus:ring-2 focus:ring-[#123E63]/20"
           />
         </div>
