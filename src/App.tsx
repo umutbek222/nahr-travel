@@ -24,6 +24,7 @@ import {
   X,
 } from 'lucide-react';
 import Snowfall from './Snowfall';
+import { TourCard, TourDetailsPage } from './TourDetails';
 import { PLACES, PROGRAM_ROUTES, routeStops, stepLegs, totalKm } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -2991,6 +2992,7 @@ export default function App() {
   const [selectedTourType, setSelectedTourType] = useState<TourTypeChoice>('family');
   const [selectedPackageTier, setSelectedPackageTier] = useState<PackageTierChoice>('4-star');
   const [routeProgramId, setRouteProgramId] = useState<string | null>(null);
+  const [detailsTourId, setDetailsTourId] = useState<string | null>(null);
   const [routeStep, setRouteStep] = useState<number | null>(null);
 
   const t = TRANSLATIONS[lang];
@@ -3584,63 +3586,13 @@ export default function App() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
               {t.packages.items.map((pkg) => (
-                <article
+                <TourCard
                   key={pkg.id}
-                  className="bg-[#F9FAFB] rounded-2xl border border-slate-200/90 p-6 sm:p-8 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="mb-4">
-                      <span className="inline-flex items-center px-3 py-1 rounded-md bg-[#123E63] text-[#D4AF37] text-xs font-bold tabular-nums">
-                        {pkg.durationBadge}
-                      </span>
-                    </div>
-
-                    <h3 className="text-xl sm:text-2xl font-bold text-slate-900 mb-1.5">
-                      {pkg.title}
-                    </h3>
-                    <p className="text-xs font-medium text-slate-500 mb-4">
-                      {pkg.subtitle}
-                    </p>
-
-                    <p className="text-sm text-slate-600 leading-relaxed pb-5 mb-5 border-b border-slate-200">
-                      {pkg.summary}
-                    </p>
-
-                    <ul className="space-y-3.5 mb-8">
-                      {pkg.itinerary.map((step) => (
-                        <li
-                          key={step.day}
-                          className="text-sm text-slate-700 leading-relaxed"
-                        >
-                          <span className="font-bold text-[#123E63] tabular-nums">
-                            {step.day}:
-                          </span>{' '}
-                          <span>{step.plan}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {PROGRAM_ROUTES[pkg.id] && (
-                      <button
-                        type="button"
-                        onClick={() => openRoute(pkg.id)}
-                        className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-lg border border-[#123E63]/25 bg-white hover:bg-[#123E63] hover:text-white text-[#123E63] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
-                      >
-                        <MapIcon className="w-4 h-4" aria-hidden="true" />
-                        <span>{t.packages.route.cta}</span>
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      onClick={scrollToContact}
-                      className="w-full py-3 px-5 rounded-lg bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#123E63]"
-                    >
-                      {t.packages.bookTourCta}
-                    </button>
-                  </div>
-                </article>
+                  pkg={pkg}
+                  lang={lang}
+                  onDetails={() => setDetailsTourId(pkg.id)}
+                  onBook={scrollToContact}
+                />
               ))}
             </div>
           </div>
@@ -4055,6 +4007,21 @@ export default function App() {
       )}
 
       {/* Route Map Modal */}
+      {detailsTourId && t.packages.items.some((p) => p.id === detailsTourId) && (
+        <TourDetailsPage
+          pkg={t.packages.items.find((p) => p.id === detailsTourId)!}
+          lang={lang}
+          others={t.packages.items.filter((p) => p.id !== detailsTourId)}
+          onClose={() => setDetailsTourId(null)}
+          onOpenOther={(id) => setDetailsTourId(id)}
+          onOpenMap={() => openRoute(detailsTourId)}
+          onBook={() => {
+            setDetailsTourId(null);
+            setTimeout(scrollToContact, 50);
+          }}
+        />
+      )}
+
       {routeProgram && (
         <div
           role="dialog"
