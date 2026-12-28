@@ -107,8 +107,13 @@ export function OffersSection({ lang, onWhatsApp }: Props) {
                 {o.badge}
               </span>
               <div className={`p-5 sm:p-6 flex flex-col flex-1 ${o.image ? '' : 'pt-16'}`}>
-                <h3 className="text-xl font-bold text-[#123E63]">{o.title[lang]}</h3>
-                <p className="mt-2 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line flex-1">{o.text[lang]}</p>
+                {/* A poster already shows everything, so its card has only the button. */}
+                {!o.image && (
+                  <>
+                    <h3 className="text-xl font-bold text-[#123E63]">{o.title[lang]}</h3>
+                    <p className="mt-2 text-[15px] leading-relaxed text-slate-700 whitespace-pre-line flex-1">{o.text[lang]}</p>
+                  </>
+                )}
                 {o.until && (
                   <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-red-700">
                     <CalendarClock className="w-4 h-4" aria-hidden="true" />
@@ -118,7 +123,7 @@ export function OffersSection({ lang, onWhatsApp }: Props) {
                 <button
                   type="button"
                   onClick={() => onWhatsApp(`${ui.msg} ${o.badge} ${o.title[lang]}`)}
-                  className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] hover:bg-[#1EBE5A] text-white text-sm font-bold"
+                  className="mt-4 first:mt-0 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] hover:bg-[#1EBE5A] text-white text-sm font-bold"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
                   {o.cta?.[lang] || ui.cta}
