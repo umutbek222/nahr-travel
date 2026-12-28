@@ -26,6 +26,7 @@ import {
 import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
 import { OffersBar, OffersSection } from './Offers';
+import WeatherTicker from './WeatherTicker';
 import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, googleMapsRouteUrl, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -3179,6 +3180,8 @@ export default function App() {
             </button>
           </div>
         </div>
+
+        <WeatherTicker lang={lang} />
 
         {/* Mobile Navigation Drawer */}
         {mobileMenuOpen && (

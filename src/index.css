@@ -39,3 +39,13 @@
     }
   }
 }
+
+/* Running weather line */
+@keyframes weather-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.weather-track { animation: weather-scroll 45s linear infinite; }
+.weather-rtl { animation-direction: reverse; }
+.weather-track:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .weather-track { animation-duration: 120s; } }
