@@ -25,6 +25,7 @@ import {
 } from 'lucide-react';
 import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
+import { OffersBar, OffersSection } from './Offers';
 import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, googleMapsRouteUrl, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -3091,6 +3092,8 @@ export default function App() {
           : "font-['Plus_Jakarta_Sans','Manrope',sans-serif]"
       }`}
     >
+      <OffersBar lang={lang} />
+
       {/* Sticky Navigation Bar */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] lg:h-24 flex items-center justify-between gap-3 sm:gap-6">
@@ -3323,6 +3326,8 @@ export default function App() {
             </div>
           </div>
         </section>
+
+        <OffersSection lang={lang} onWhatsApp={(m) => openWhatsApp(buildWhatsAppUrl(m))} />
 
         {/* Top Destinations — Interactive 3D Orbit Carousel */}
         <section
