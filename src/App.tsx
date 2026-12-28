@@ -27,6 +27,7 @@ import Snowfall from './Snowfall';
 import { TourCard, TourDetailsPage } from './TourDetails';
 import { OffersBar, OffersSection } from './Offers';
 import WeatherTicker from './WeatherTicker';
+import AboutKyrgyzstan from './AboutKyrgyzstan';
 import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, googleMapsRouteUrl, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -315,7 +316,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'الرئيسية',
-      destinations: 'الوجهات',
+      destinations: 'قيرغيزستان',
       winter: 'رحلات الشتاء',
       packages: 'البرامج السياحية',
       whyUs: 'لماذا نحن',
@@ -793,7 +794,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'Home',
-      destinations: 'Destinations',
+      destinations: 'Kyrgyzstan',
       winter: 'Winter Tours',
       packages: 'Packages',
       whyUs: 'Why Us',
@@ -1273,7 +1274,7 @@ const TRANSLATIONS: Record<Language, TranslationDictionary> = {
     brand: 'Nahr Travel | النهر للسياحة',
     nav: {
       home: 'Главная',
-      destinations: 'Направления',
+      destinations: 'Кыргызстан',
       winter: 'Зимние туры',
       packages: 'Туры',
       whyUs: 'О нас',
@@ -3113,7 +3114,7 @@ export default function App() {
           >
             {[
               { href: '#home', label: t.nav.home },
-              { href: '#destinations', label: t.nav.destinations },
+              { href: '#kyrgyzstan', label: t.nav.destinations },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -3188,7 +3189,7 @@ export default function App() {
           <div className="lg:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2">
             {[
               { href: '#home', label: t.nav.home },
-              { href: '#destinations', label: t.nav.destinations },
+              { href: '#kyrgyzstan', label: t.nav.destinations },
               { href: '#packages', label: t.nav.packages },
               { href: '#why-us', label: t.nav.whyUs },
               { href: '#contact', label: t.nav.contact },
@@ -3330,76 +3331,10 @@ export default function App() {
           </div>
         </section>
 
+        <AboutKyrgyzstan lang={lang} />
+
         <OffersSection lang={lang} onWhatsApp={(m) => openWhatsApp(buildWhatsAppUrl(m))} />
 
-        {/* Top Destinations — Interactive 3D Orbit Carousel */}
-        <section
-          id="destinations"
-          className="relative isolate py-20 lg:py-24 bg-[#F9FAFB] overflow-x-clip"
-        >
-          {/* Atmospheric Tian Shan Mountain & Orbital Backdrop */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-          >
-            <img
-              src={DESTINATIONS_BACKDROP_IMAGE}
-              alt=""
-              referrerPolicy="no-referrer"
-              className="w-full h-full object-cover object-center opacity-50"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#F9FAFB] via-[#F9FAFB]/55 to-[#F9FAFB]" />
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_62%_46%_at_50%_46%,rgba(255,255,255,0.68),transparent_78%)]" />
-            <svg
-              viewBox="0 0 1200 520"
-              fill="none"
-              preserveAspectRatio="xMidYMid slice"
-              className="absolute inset-x-0 top-1/2 -translate-y-1/2 w-full h-[460px] opacity-70"
-            >
-              <ellipse
-                cx="600"
-                cy="260"
-                rx="470"
-                ry="120"
-                stroke="#123E63"
-                strokeOpacity="0.09"
-                strokeWidth="1"
-              />
-              <ellipse
-                cx="600"
-                cy="260"
-                rx="360"
-                ry="88"
-                stroke="#B8860B"
-                strokeOpacity="0.11"
-                strokeWidth="1"
-                strokeDasharray="4 6"
-              />
-            </svg>
-          </div>
-
-          <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-              <p className="text-sm font-semibold text-[#123E63] mb-2">
-                {t.destinations.kicker}
-              </p>
-              <h2
-                style={{ textWrap: 'balance' }}
-                className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
-              >
-                {t.destinations.heading}
-              </h2>
-              <p className="text-base text-slate-700 leading-relaxed">
-                {t.destinations.subheading}
-              </p>
-            </div>
-
-            <DestinationsOrbitCarousel
-              t={t}
-              onSelectTour={(dest) => setActiveModalDestId(dest.id)}
-            />
-          </div>
-        </section>
 
         {/* Tour Packages (4-Star & 5-Star) & Tour Programs (5 to 10 Days) — No Prices */}
         <section id="packages" className="py-20 lg:py-24 bg-white border-t border-slate-200/70">
@@ -3727,7 +3662,7 @@ export default function App() {
                   </a>
                 </li>
                 <li>
-                  <a href="#destinations" className="hover:text-[#D4AF37] transition-colors">
+                  <a href="#kyrgyzstan" className="hover:text-[#D4AF37] transition-colors">
                     {t.nav.destinations}
                   </a>
                 </li>
