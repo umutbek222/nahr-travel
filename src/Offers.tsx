@@ -12,6 +12,7 @@ export interface Offer {
   title: Text3;
   text: Text3;
   image?: string;
+  cta?: Text3; // button text; default "Get this offer"
 }
 
 const UI = {
@@ -97,7 +98,11 @@ export function OffersSection({ lang, onWhatsApp }: Props) {
         <div className={`grid gap-6 ${offers.length === 1 ? 'max-w-3xl' : 'md:grid-cols-2 lg:grid-cols-3'}`}>
           {offers.map((o) => (
             <article key={o.id} className="relative rounded-2xl overflow-hidden bg-white border-2 border-[#D4AF37] shadow-lg flex flex-col">
-              {o.image && <img src={o.image} alt="" className="w-full h-44 sm:h-52 object-cover" loading="lazy" />}
+              {o.image && (
+                <a href={o.image} target="_blank" rel="noopener noreferrer" className="block bg-slate-100">
+                  <img src={o.image} alt={o.title[lang]} className="w-full h-auto" loading="lazy" />
+                </a>
+              )}
               <span dir="ltr" className="absolute top-3 start-3 rounded-xl bg-[#D4AF37] text-[#0B2536] px-3 py-1.5 text-lg font-extrabold shadow-md">
                 {o.badge}
               </span>
@@ -116,7 +121,7 @@ export function OffersSection({ lang, onWhatsApp }: Props) {
                   className="mt-4 w-full inline-flex items-center justify-center gap-2 py-3 rounded-lg bg-[#25D366] hover:bg-[#1EBE5A] text-white text-sm font-bold"
                 >
                   <MessageCircle className="w-4 h-4" aria-hidden="true" />
-                  {ui.cta}
+                  {o.cta?.[lang] || ui.cta}
                 </button>
               </div>
             </article>
