@@ -28,6 +28,7 @@ import { TourCard, TourDetailsPage } from './TourDetails';
 import { OffersBar, OffersSection } from './Offers';
 import WeatherTicker from './WeatherTicker';
 import AboutKyrgyzstan from './AboutKyrgyzstan';
+import Stays from './Stays';
 import { PLACES, PROGRAM_ROUTES, dayLegs, dayMarks, googleMapsRouteUrl, routeStops } from './routes';
 
 const RouteMap = lazy(() => import('./RouteMap'));
@@ -3365,95 +3366,10 @@ export default function App() {
                 />
               ))}
             </div>
-
-            {/* Two Tour Packages: 4-Star & 5-Star */}
-            <div className="mt-16 pt-16 border-t border-slate-200/80">
-              <div className="max-w-2xl mb-10">
-                <p className="text-sm font-semibold text-[#123E63] mb-2">
-                  {t.packages.tiers.kicker}
-                </p>
-                <h2
-                  style={{ textWrap: 'balance' }}
-                  className="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight mb-3"
-                >
-                  {t.packages.tiers.heading}
-                </h2>
-                <p className="text-base text-slate-600 leading-relaxed">
-                  {t.packages.tiers.subheading}
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-                {t.packages.tiers.items.map((tier) => {
-                  const isFiveStar = tier.id === '5-star';
-                  return (
-                    <article
-                      key={tier.id}
-                      className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between border ${
-                        isFiveStar
-                          ? 'bg-[#123E63] border-[#123E63] text-white'
-                          : 'bg-[#F9FAFB] border-slate-200/90 text-slate-900'
-                      }`}
-                    >
-                      <div>
-                        <p
-                          className={`text-xs font-semibold mb-2 ${
-                            isFiveStar ? 'text-[#D4AF37]' : 'text-[#123E63]'
-                          }`}
-                        >
-                          {tier.kicker}
-                        </p>
-                        <h3 className="text-2xl sm:text-3xl font-bold mb-2">
-                          {tier.title}
-                        </h3>
-                        <p
-                          className={`text-sm leading-relaxed pb-6 mb-6 border-b ${
-                            isFiveStar
-                              ? 'text-sky-100/90 border-white/15'
-                              : 'text-slate-600 border-slate-200'
-                          }`}
-                        >
-                          {tier.subtitle}
-                        </p>
-
-                        <ul className="space-y-3.5 mb-8">
-                          {tier.features.map((feat) => (
-                            <li
-                              key={feat}
-                              className={`flex items-start gap-3 text-sm leading-relaxed ${
-                                isFiveStar ? 'text-sky-50' : 'text-slate-700'
-                              }`}
-                            >
-                              <Check
-                                className={`w-4 h-4 shrink-0 mt-1 ${
-                                  isFiveStar ? 'text-[#D4AF37]' : 'text-[#123E63]'
-                                }`}
-                                aria-hidden="true"
-                              />
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() => selectPackageTierAndScroll(tier.id)}
-                        className={`w-full py-3.5 px-5 rounded-lg text-sm font-bold transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 ${
-                          isFiveStar
-                            ? 'bg-[#D4AF37] hover:bg-[#C39B27] text-[#0B2536] focus-visible:ring-white'
-                            : 'bg-[#123E63] hover:bg-[#0B2536] text-white focus-visible:ring-[#123E63]'
-                        }`}
-                      >
-                        {tier.cta}
-                      </button>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
           </div>
         </section>
+
+        <Stays lang={lang} />
 
         {/* Why Us & Verified Guest Voices */}
         <section
