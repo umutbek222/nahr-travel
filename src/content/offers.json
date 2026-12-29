@@ -1,6 +1,26 @@
 {
   "items": [
     {
+      "id": "winter-5days-1200",
+      "badge": "$1200",
+      "image": "src/assets/images/offer_winter_5days_1200.jpg",
+      "title": {
+        "ru": "Зимнее предложение: 5 дней — 1200$ на двоих",
+        "en": "Winter offer: 5 days — $1200 for two",
+        "ar": "عرض الشتاء: 5 أيام — 1200$ لشخصين"
+      },
+      "text": {
+        "ru": "5 дней, 2 человека, один номер. Отель 4★ с завтраком, личный автомобиль с бензином, водитель-переводчик со знанием арабского, ежедневные экскурсии, оплата дорог и заповедников, сим-карта с интернетом.",
+        "en": "5 days, 2 people, one room. 4★ hotel with breakfast, private car with fuel, Arabic-speaking driver and translator, daily tours, road and park fees, SIM card with internet.",
+        "ar": "5 أيام، شخصان، غرفة واحدة. فندق 4 نجوم مع الإفطار، سيارة خاصة مع البنزين، سائق ومترجم يتكلم العربية، جولة يومية، دفع رسوم الطرقات والمحميات، بطاقة نت مفتوحة."
+      },
+      "cta": {
+        "ru": "Забронировать предложение в WhatsApp",
+        "en": "Book this offer on WhatsApp",
+        "ar": "احجز العرض عبر واتساب"
+      }
+    },
+    {
       "id": "winter-4star",
       "badge": "4★",
       "image": "src/assets/images/offer_winter_4star.jpg",
