@@ -1,3 +1,60 @@
 {
-  "items": []
+  "items": [
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_sofia_entrance.jpg",
+      "title": {
+        "ru": "Sofia International Hotel",
+        "en": "Sofia International Hotel",
+        "ar": "فندق صوفيا الدولي"
+      },
+      "place": {
+        "ru": "Бишкек",
+        "en": "Bishkek",
+        "ar": "بيشكك"
+      }
+    },
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_sofia_room_twin.jpg",
+      "title": {
+        "ru": "Sofia International Hotel",
+        "en": "Sofia International Hotel",
+        "ar": "فندق صوفيا الدولي"
+      },
+      "place": {
+        "ru": "Бишкек",
+        "en": "Bishkek",
+        "ar": "بيشكك"
+      }
+    },
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_sofia_bathroom.jpg",
+      "title": {
+        "ru": "Sofia International Hotel",
+        "en": "Sofia International Hotel",
+        "ar": "فندق صوفيا الدولي"
+      },
+      "place": {
+        "ru": "Бишкек",
+        "en": "Bishkek",
+        "ar": "بيشكك"
+      }
+    },
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_sofia_room_view.jpg",
+      "title": {
+        "ru": "Sofia International Hotel",
+        "en": "Sofia International Hotel",
+        "ar": "فندق صوفيا الدولي"
+      },
+      "place": {
+        "ru": "Бишкек",
+        "en": "Bishkek",
+        "ar": "بيشكك"
+      }
+    }
+  ]
 }
