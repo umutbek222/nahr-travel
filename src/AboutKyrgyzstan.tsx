@@ -1,5 +1,6 @@
 import { Users, MoonStar, Mountain, Landmark, Plane, Clock, Waves, Snowflake, Utensils, ShieldCheck, Tent, Banknote } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 type Lang = 'ar' | 'en' | 'ru';
 
@@ -14,6 +15,8 @@ interface Copy {
   tourism: { title: string; text: string }[];
   facts: { label: string; value: string }[];
   note: string;
+  more: string;
+  less: string;
 }
 
 const STAT_ICONS = [Users, MoonStar, Mountain, Landmark];
@@ -50,6 +53,8 @@ const COPY: Record<Lang, Copy> = {
       { label: 'Языки', value: 'кыргызский, русский' },
     ],
     note: 'Цифры приблизительные.',
+    more: 'Подробнее о Кыргызстане',
+    less: 'Свернуть',
   },
   en: {
     kicker: 'Meet the country',
@@ -80,6 +85,8 @@ const COPY: Record<Lang, Copy> = {
       { label: 'Languages', value: 'Kyrgyz, Russian' },
     ],
     note: 'Figures are approximate.',
+    more: 'Learn more about Kyrgyzstan',
+    less: 'Show less',
   },
   ar: {
     kicker: 'تعرّف على البلد',
@@ -110,6 +117,8 @@ const COPY: Record<Lang, Copy> = {
       { label: 'اللغات', value: 'القيرغيزية والروسية' },
     ],
     note: 'الأرقام تقريبية.',
+    more: 'اعرف المزيد عن قيرغيزستان',
+    less: 'إخفاء التفاصيل',
   },
 };
 
@@ -119,17 +128,34 @@ function Card({ children, className = '' }: { children: ReactNode; className?: s
 
 export default function AboutKyrgyzstan({ lang }: { lang: Lang }) {
   const c = COPY[lang];
+  const [open, setOpen] = useState(false);
   return (
-    <section id="kyrgyzstan" className="py-20 lg:py-24 bg-[#F9FAFB] border-t border-slate-200/70 scroll-mt-24">
+    <section id="kyrgyzstan" className="py-10 lg:py-14 bg-[#F9FAFB] border-t border-slate-200/70 scroll-mt-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-10">
-          <p className="text-sm font-semibold text-[#123E63] mb-2">{c.kicker}</p>
-          <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-4" style={{ textWrap: 'balance' }}>
-            {c.heading}
-          </h2>
-          <p className="text-base sm:text-lg text-slate-600 leading-relaxed">{c.intro}</p>
+        <div className="rounded-2xl bg-white border border-slate-200/80 shadow-sm p-5 sm:p-7">
+          <div className="flex items-start gap-4">
+            <span className="text-4xl leading-none shrink-0" aria-hidden="true">🇰🇬</span>
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#123E63] mb-1">{c.kicker}</p>
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900" style={{ textWrap: 'balance' }}>
+                {c.heading}
+              </h2>
+              <p className={`mt-2 text-[15px] text-slate-600 leading-relaxed ${open ? '' : 'line-clamp-2'}`}>{c.intro}</p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-expanded={open}
+            className="mt-4 w-full sm:w-auto inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-lg bg-[#123E63] hover:bg-[#0B2536] text-white text-sm font-bold"
+          >
+            {open ? c.less : c.more}
+            <ChevronDown className={`w-4 h-4 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
+          </button>
         </div>
 
+        {open && (
+        <div className="mt-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
           {c.stats.map((s, i) => {
             const Icon = STAT_ICONS[i];
@@ -145,7 +171,7 @@ export default function AboutKyrgyzstan({ lang }: { lang: Lang }) {
           })}
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-6 mb-12">
+        <div className="grid lg:grid-cols-2 gap-6">
           <Card className="overflow-hidden flex flex-col">
             <iframe
               title={c.whereTitle}
@@ -192,6 +218,8 @@ export default function AboutKyrgyzstan({ lang }: { lang: Lang }) {
             <p className="mt-3 text-xs text-slate-400">{c.note}</p>
           </div>
         </div>
+        </div>
+        )}
       </div>
     </section>
   );
