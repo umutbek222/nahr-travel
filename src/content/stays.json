@@ -55,6 +55,34 @@
         "en": "Bishkek",
         "ar": "بيشكك"
       }
+    },
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_aframe_alaarcha_1.jpg",
+      "title": {
+        "ru": "A-frame коттеджи",
+        "en": "A-frame cottages",
+        "ar": "أكواخ A-frame الجبلية"
+      },
+      "place": {
+        "ru": "Ала-Арча",
+        "en": "Ala-Archa",
+        "ar": "آلا-أرتشا"
+      }
+    },
+    {
+      "type": "image",
+      "src": "src/assets/images/stay_aframe_alaarcha_2.jpg",
+      "title": {
+        "ru": "A-frame коттеджи",
+        "en": "A-frame cottages",
+        "ar": "أكواخ A-frame الجبلية"
+      },
+      "place": {
+        "ru": "Ала-Арча",
+        "en": "Ala-Archa",
+        "ar": "آلا-أرتشا"
+      }
     }
   ]
 }
