@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BedDouble, Play, X, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import { BedDouble, Play, X, ChevronLeft, ChevronRight, MapPin, Images } from 'lucide-react';
 import data from './content/stays.json';
 
 type Lang = 'ar' | 'en' | 'ru';
@@ -14,21 +14,41 @@ export interface StayMedia {
 }
 
 const UI = {
-  ru: { kicker: 'Где вы будете жить', heading: 'Отели и коттеджи', sub: 'Фото и видео отелей и коттеджей, в которых мы размещаем наших гостей.' },
-  en: { kicker: 'Where you will stay', heading: 'Hotels & cottages', sub: 'Photos and videos of the hotels and cottages where our guests stay.' },
-  ar: { kicker: 'أين ستقيمون', heading: 'الفنادق والأكواخ', sub: 'صور وفيديوهات للفنادق والأكواخ التي نستضيف فيها ضيوفنا.' },
+  ru: { kicker: 'Где вы будете жить', heading: 'Отели и коттеджи', sub: 'Фото и видео отелей и коттеджей, в которых мы размещаем наших гостей.', view: 'Посмотреть', photos: 'фото' },
+  en: { kicker: 'Where you will stay', heading: 'Hotels & cottages', sub: 'Photos and videos of the hotels and cottages where our guests stay.', view: 'View', photos: 'photos' },
+  ar: { kicker: 'أين ستقيمون', heading: 'الفنادق والأكواخ', sub: 'صور وفيديوهات للفنادق والأكواخ التي نستضيف فيها ضيوفنا.', view: 'شاهد الصور', photos: 'صور' },
 } as const;
 
 export default function Stays({ lang }: { lang: Lang }) {
   const items = ((data as { items: StayMedia[] }).items ?? []).filter((x) => x.src);
   const [open, setOpen] = useState<number | null>(null);
+  // group photos of the same hotel / cottage into one card
+  const groups: { key: string; first: number; count: number }[] = [];
+  items.forEach((m, i) => {
+    const key = m.title?.en || m.src;
+    const g = groups.find((x) => x.key === key);
+    if (g) g.count += 1;
+    else groups.push({ key, first: i, count: 1 });
+  });
+  const groupOf = (i: number) => {
+    const key = items[i].title?.en || items[i].src;
+    return groups.find((g) => g.key === key)!;
+  };
+  // move inside the photos of the same hotel only
+  const step = (i: number | null, d: number) => {
+    if (i === null) return i;
+    const g = groupOf(i);
+    const idx = items.map((_, k) => k).filter((k) => (items[k].title?.en || items[k].src) === g.key);
+    const p = idx.indexOf(i);
+    return idx[(p + d + idx.length) % idx.length];
+  };
 
   useEffect(() => {
     if (open === null) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setOpen(null);
-      if (e.key === 'ArrowRight') setOpen((i) => (i === null ? i : (i + 1) % items.length));
-      if (e.key === 'ArrowLeft') setOpen((i) => (i === null ? i : (i - 1 + items.length) % items.length));
+      if (e.key === 'ArrowRight') setOpen((i) => step(i, 1));
+      if (e.key === 'ArrowLeft') setOpen((i) => step(i, -1));
     };
     document.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
@@ -53,43 +73,48 @@ export default function Stays({ lang }: { lang: Lang }) {
         <h2 className="text-3xl sm:text-4xl font-bold text-slate-900 mb-3">{ui.heading}</h2>
         <p className="text-base text-slate-600 mb-8 max-w-2xl">{ui.sub}</p>
 
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-          {items.map((m, i) => (
-            <button
-              key={m.src}
-              type="button"
-              onClick={() => setOpen(i)}
-              className="group relative aspect-[4/5] sm:aspect-[4/3] overflow-hidden rounded-2xl bg-slate-200 text-start"
-            >
-              {m.type === 'video' ? (
-                m.poster ? (
-                  <img src={m.poster} alt="" className="w-full h-full object-cover" loading="lazy" />
-                ) : (
-                  <video src={`${m.src}#t=0.5`} muted playsInline preload="metadata" className="w-full h-full object-cover" />
-                )
-              ) : (
-                <img src={m.src} alt={m.title?.[lang] ?? ''} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-              )}
-              {m.type === 'video' && (
-                <span className="absolute inset-0 flex items-center justify-center">
-                  <span className="w-14 h-14 rounded-full bg-black/45 backdrop-blur-sm flex items-center justify-center">
-                    <Play className="w-7 h-7 text-white fill-white ms-1" aria-hidden="true" />
-                  </span>
-                </span>
-              )}
-              {(m.title || m.place) && (
-                <span className="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/75 to-transparent text-white">
-                  {m.title && <span className="block text-sm font-bold leading-tight">{m.title[lang]}</span>}
-                  {m.place && (
-                    <span className="mt-0.5 flex items-center gap-1 text-xs text-white/85">
-                      <MapPin className="w-3 h-3" aria-hidden="true" />
-                      {m.place[lang]}
-                    </span>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {groups.map((g) => {
+            const m = items[g.first];
+            return (
+              <div key={g.key} className="rounded-2xl overflow-hidden bg-white border border-slate-200/80 shadow-sm">
+                <button type="button" onClick={() => setOpen(g.first)} className="relative block w-full aspect-[16/10] bg-slate-200">
+                  {m.type === 'video' ? (
+                    m.poster ? (
+                      <img src={m.poster} alt="" className="w-full h-full object-cover" loading="lazy" />
+                    ) : (
+                      <video src={`${m.src}#t=0.5`} muted playsInline preload="metadata" className="w-full h-full object-cover" />
+                    )
+                  ) : (
+                    <img src={m.src} alt={m.title?.[lang] ?? ''} className="w-full h-full object-cover" loading="lazy" />
                   )}
-                </span>
-              )}
-            </button>
-          ))}
+                  <span className="absolute top-3 end-3 inline-flex items-center gap-1 rounded-full bg-black/55 px-2.5 py-1 text-xs font-semibold text-white">
+                    <Images className="w-3.5 h-3.5" aria-hidden="true" />
+                    {g.count} {ui.photos}
+                  </span>
+                </button>
+                <div className="p-4 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    {m.title && <p className="font-bold text-slate-900 leading-tight">{m.title[lang]}</p>}
+                    {m.place && (
+                      <p className="mt-1 flex items-center gap-1 text-sm text-slate-500">
+                        <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
+                        {m.place[lang]}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setOpen(g.first)}
+                    className="shrink-0 inline-flex items-center gap-1.5 py-2 px-4 rounded-lg bg-[#123E63] hover:bg-[#0B2536] text-white text-sm font-bold"
+                  >
+                    <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
+                    {ui.view}
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
 
@@ -103,7 +128,7 @@ export default function Stays({ lang }: { lang: Lang }) {
           <button type="button" aria-label="close" className="absolute top-4 end-4 p-2 rounded-full bg-white/15 text-white" onClick={() => setOpen(null)}>
             <X className="w-6 h-6" />
           </button>
-          {items.length > 1 && (
+          {open !== null && groupOf(open).count > 1 && (
             <>
               <button
                 type="button"
@@ -111,7 +136,7 @@ export default function Stays({ lang }: { lang: Lang }) {
                 className="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/15 text-white"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setOpen((i) => (i === null ? i : (i - 1 + items.length) % items.length));
+                  setOpen((i) => step(i, -1));
                 }}
               >
                 <ChevronLeft className="w-7 h-7" />
@@ -122,7 +147,7 @@ export default function Stays({ lang }: { lang: Lang }) {
                 className="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-white/15 text-white"
                 onClick={(e) => {
                   e.stopPropagation();
-                  setOpen((i) => (i === null ? i : (i + 1) % items.length));
+                  setOpen((i) => step(i, 1));
                 }}
               >
                 <ChevronRight className="w-7 h-7" />
